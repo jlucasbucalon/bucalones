@@ -1,11 +1,11 @@
 // ---------- Mapas de recursos ----------
 export const imageMap = {
   foto: {
-    src: '/constant/images/foto_perfil.png',
-    dark: '/constant/images/foto_perfil.png',
+    src: '/constant/images/fotoperfil.png',
+    dark: '/constant/images/fotoperfil.png',
     set: {
-      src: '/constant/images/foto_perfil.png',
-      dark: '/constant/images/foto_perfil.png',
+      src: '/constant/images/fotoperfil.png',
+      dark: '/constant/images/fotoperfil.png',
       maxWidth: 768,
     },
   },
@@ -32,27 +32,53 @@ export const linkMap = {
 export const iconMap = {
   sun: {
     src: '/constant/icons/sun.svg',
+    mode: 'color',
   },
   moon: {
     src: '/constant/icons/moon.svg',
+    mode: 'color',
   },
   home: {
-    src: '/constant/icons/home.svg',
+    src: {
+      light: '/constant/icons/home.svg',
+      dark: '/constant/icons/home2.svg',
+    },
+    mode: 'color',
   },
   about: {
-    src: '/constant/icons/about.svg',
+    src: {
+      light: '/constant/icons/perfil.svg',
+      dark: '/constant/icons/perfil2.svg',
+    },
+    mode: 'color',
   },
-  work: {
-    src: '/constant/icons/work.svg',
+  book: {
+    src: {
+      light: '/constant/icons/book.svg',
+      dark: '/constant/icons/book2.svg',
+    },
+    mode: 'color',
   },
-  hobby: {
-    src: '/constant/icons/hooby.svg',
+  shop: {
+    src: {
+      light: '/constant/icons/shop.svg',
+      dark: '/constant/icons/shop2.svg',
+    },
+    mode: 'color',
   },
-  gallery: {
-    src: '/constant/icons/gallery.svg',
+  blog: {
+    src: {
+      light: '/constant/icons/lousa.svg',
+      dark: '/constant/icons/lousa2.svg',
+    },
+    mode: 'color',
   },
-  footer: {
-    src: '/constant/icons/footer.svg',
+  game: {
+    src: {
+      light: '/constant/icons/game.svg',
+      dark: '/constant/icons/game2.svg',
+    },
+    mode: 'color',
   },
   header: {
     src: '/constant/icons/header.svg',

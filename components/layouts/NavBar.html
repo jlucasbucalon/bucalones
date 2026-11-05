@@ -1,19 +1,17 @@
 <style>
   .box_menu {
-    background-color: var(--bg-menu);
+    background-color: var(--bg);
     border-radius: var(--box-radius);
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 12px 0;
     margin: 30px 0;
-
-    box-shadow: var(--box-shadow);
   }
 
   .box_menu a my-icon {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
   }
 
   .box_menu a {
@@ -26,12 +24,14 @@
 
   @media (hover: hover) and (pointer: fine) {
     .box_menu a:hover {
-      color: var(--hover);
+      background-color: white;
+      border-radius: 100%;
     }
   }
 
   .box_menu a.active {
-    color: var(--hover);
+    background-color: white;
+    border-radius: 100%;
   }
 
   @media (max-width: 800px) {
@@ -54,13 +54,13 @@
     ></a>
   </li>
   <li>
-    <a href="#/about" page data-tooltip="Sobre"
+    <a href="#/about" page data-tooltip="Perfil"
       ><my-icon data-icon="about"></my-icon
     ></a>
   </li>
   <li>
-    <a href="#/work" page data-tooltip="Trabalho"
-      ><my-icon data-icon="work"></my-icon
+    <a href="#/book" page data-tooltip="Livro"
+      ><my-icon data-icon="book"></my-icon
     ></a>
   </li>
   <li>
@@ -74,18 +74,18 @@
     </button>
   </li>
   <li>
-    <a href="#/hobby" page data-tooltip="Hobbies"
-      ><my-icon data-icon="hobby"></my-icon
+    <a href="#/shop" page data-tooltip="Mercador"
+      ><my-icon data-icon="shop"></my-icon
     ></a>
   </li>
   <li>
-    <a href="#/gallery" page data-tooltip="Galeria"
-      ><my-icon data-icon="gallery"></my-icon
+    <a href="#/blog" page data-tooltip="Quadro"
+      ><my-icon data-icon="blog"></my-icon
     ></a>
   </li>
   <li>
-    <a href="#footer" move data-tooltip="Rodapé"
-      ><my-icon data-icon="footer"></my-icon
+    <a href="#/game" page data-tooltip="Jogo"
+      ><my-icon data-icon="game"></my-icon
     ></a>
   </li>
 </ul>

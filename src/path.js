@@ -5,7 +5,8 @@
 export const childrens = [
   { path: /^\/home$/, page: '/pages/home' },
   { path: /^\/about$/, page: '/pages/about' },
-  { path: /^\/work$/, page: '/pages/work' },
-  { path: /^\/hobby$/, page: '/pages/hobby' },
-  { path: /^\/gallery$/, page: '/pages/gallery' },
+  { path: /^\/blog$/, page: '/pages/blog' },
+  { path: /^\/book$/, page: '/pages/book' },
+  { path: /^\/game$/, page: '/pages/game' },
+  { path: /^\/shop$/, page: '/pages/shop' },
 ]

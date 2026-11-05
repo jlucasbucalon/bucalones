@@ -46,11 +46,10 @@ body {
 
   overflow-x: hidden;
   overscroll-behavior-x: contain;
-
+  color: black;
   padding: 70px 20%;
 
   position: relative;
-  color: var(--font-color);
 }
 
 body::before {
@@ -85,6 +84,7 @@ body::before {
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 1.2rem;
+  color: var(--white-black) !important;
 
   left: 50%;
 
@@ -236,7 +236,6 @@ input[type='submit'] {
 input,
 textarea,
 select {
-  appearance: none;
   appearance: none;
 }
 

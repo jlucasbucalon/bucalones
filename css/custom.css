@@ -2,6 +2,15 @@
    CUSTOM
 -------------------------------------------------- */
 
+/* header {
+  background-color: var(--bg);
+  padding: 40px 0 20px 0;
+  border-radius: var(--box-radius);
+  max-width: 550px;
+  margin: 0 auto;
+  box-shadow: var(--box-shadow);
+} */
+
 hr {
   margin: 70px 0;
   border: none;
