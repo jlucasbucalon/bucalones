@@ -10,21 +10,19 @@
 }
 
 .toggle_track {
-  width: 75px;
-  height: 45px;
-  background: var(--track-bg);
-  border-radius: 999px;
+  /* width: 45px;
+  height: 45px; */
+  /* background: var(--white-black); */
+  border-radius: 10px;
   display: flex;
   align-items: center;
-  padding: 3px;
+  padding: 8px;
   transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: var(--box-shadow);
 }
 
 .toggle_thumb {
-  width: 36px;
-  height: 36px;
-  background: var(--thumb-bg);
+  width: 40px;
+  height: 40px;
   border-radius: 100%;
   position: relative;
   display: flex;
@@ -36,11 +34,18 @@
   pointer-events: none;
 }
 
-html[data-theme='dark'] .toggle_thumb {
-  transform: translateX(32px);
+@media (hover: hover) and (pointer: fine) {
+  .button-theme:hover {
+    background-color: var(--white-black);
+    border-radius: 10px;
+  }
 }
 
-.button-theme my-icon {
+/* html[data-theme='dark'] .toggle_thumb {
+  transform: translateX(32px);
+} */
+
+.button-theme [data-icon='moon'] {
   position: absolute;
   width: 4rem;
   height: 4rem;
@@ -50,14 +55,23 @@ html[data-theme='dark'] .toggle_thumb {
     transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.button-theme [data-icon='sun'] {
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  fill: currentColor;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 html[data-theme='light'] [data-icon='moon'] {
   opacity: 0;
-  transform: scale(0.6) rotate(45deg);
+  transform: scale(0.6) rotate(180deg);
 }
 
 html[data-theme='dark'] [data-icon='sun'] {
   opacity: 0;
-  transform: scale(0.6) rotate(-45deg);
+  transform: scale(0.6) rotate(-180deg);
 }
 
 [data-tooltip='Trocar Tema'] {

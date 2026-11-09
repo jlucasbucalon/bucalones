@@ -39,72 +39,87 @@ export const iconMap = {
     mode: 'color',
   },
   home: {
-    src: {
-      light: '/constant/icons/home.svg',
-      dark: '/constant/icons/home2.svg',
-    },
+    src: '/constant/icons/home.svg',
     mode: 'color',
+  },
+  home2: {
+    src: '/constant/icons/home2.svg',
   },
   about: {
-    src: {
-      light: '/constant/icons/perfil.svg',
-      dark: '/constant/icons/perfil2.svg',
-    },
+    src: '/constant/icons/perfil.svg',
     mode: 'color',
+  },
+  about2: {
+    src: '/constant/icons/perfil2.svg',
   },
   book: {
-    src: {
-      light: '/constant/icons/book.svg',
-      dark: '/constant/icons/book2.svg',
-    },
+    src: '/constant/icons/book.svg',
     mode: 'color',
+  },
+  book2: {
+    src: '/constant/icons/book2.svg',
   },
   shop: {
-    src: {
-      light: '/constant/icons/shop.svg',
-      dark: '/constant/icons/shop2.svg',
-    },
+    src: '/constant/icons/shop.svg',
     mode: 'color',
+  },
+  shop2: {
+    src: '/constant/icons/shop2.svg',
   },
   blog: {
-    src: {
-      light: '/constant/icons/lousa.svg',
-      dark: '/constant/icons/lousa2.svg',
-    },
+    src: '/constant/icons/lousa.svg',
     mode: 'color',
+  },
+  blog2: {
+    src: '/constant/icons/lousa2.svg',
   },
   game: {
-    src: {
-      light: '/constant/icons/game.svg',
-      dark: '/constant/icons/game2.svg',
-    },
+    src: '/constant/icons/game.svg',
     mode: 'color',
   },
-  header: {
-    src: '/constant/icons/header.svg',
+  game2: {
+    src: '/constant/icons/game2.svg',
   },
-  facebook: {
-    src: '/constant/icons/facebook.svg',
+  cima: {
+    src: '/constant/icons/cima.svg',
+    mode: 'color',
   },
-  instagram: {
-    src: '/constant/icons/instagram.svg',
+  cima2: {
+    src: '/constant/icons/cima2.svg',
+    mode: 'color',
   },
-  linkedin: {
-    src: '/constant/icons/linkedin.svg',
+  baixo: {
+    src: '/constant/icons/baixo.svg',
+    mode: 'color',
   },
-  whatsapp: {
-    src: '/constant/icons/whatsapp.svg',
+  baixo2: {
+    src: '/constant/icons/baixo2.svg',
+    mode: 'color',
   },
-  github: {
-    src: '/constant/icons/github.svg',
+  cima: {
+    src: '/constant/icons/baixo.svg',
   },
-  email: {
-    src: '/constant/icons/email.svg',
+  plus: {
+    src: '/constant/icons/plus.svg',
+    mode: 'color',
   },
-  doc: {
-    src: '/constant/icons/doc.svg',
+  plus2: {
+    src: '/constant/icons/plus2.svg',
+    mode: 'color',
+  },
+  plus3: {
+    src: '/constant/icons/plus2.svg',
+  },
+  faq: {
+    src: '/constant/icons/faq.svg',
+  },
+  youtube: {
+    src: '/constant/icons/youtube.svg',
   },
   tiktok: {
     src: '/constant/icons/tiktok.svg',
+  },
+  instagram: {
+    src: '/constant/icons/instagram.svg',
   },
 }

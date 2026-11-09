@@ -1,5 +1,147 @@
-<style></style>
+<style>
+  .profile {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    color: var(--color-theme);
+  }
+
+  .box1 {
+    border: 2px solid var(--color-theme);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 70%;
+    margin-right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .box2 {
+    border: 2px solid var(--color-theme);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    width: 30%;
+  }
+
+  .txt {
+    font-weight: 600;
+    font-size: large;
+  }
+
+  .num {
+    margin: 15px 0;
+  }
+
+  .social-icons {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid var(--color-theme);
+    padding-top: 15px;
+  }
+  .social-icons my-icon {
+    width: 2rem;
+    height: 2rem;
+    transition:
+      transform 0.3s ease,
+      color 0.3s ease;
+    cursor: pointer;
+  }
+  .icon:hover {
+    transform: scale(1.2);
+  }
+
+  /* Responsivo corrigido para as novas classes de menu */
+  @media (max-width: 700px) {
+    .profile {
+      flex-direction: column;
+    }
+
+    .box1 {
+      width: 100%;
+      margin-right: 0;
+      gap: 20px;
+    }
+
+    .box2 {
+      width: 100%;
+      margin-top: 20px;
+    }
+  }
+</style>
 
 <html>
-  <div></div>
+  <section class="profile">
+    <div class="box1">
+      <h1>O Bucalonês</h1>
+      <p class="txt">
+        Criando um universo de fantasia do zero.
+      </p>
+    </div>
+    <div class="box2">
+      <p class="txt">Total de membros</p>
+      <h1 class="num" id="total-geral">...</h1>
+      <div
+        class="status"
+        id="status"
+        aria-live="polite"
+      ></div>
+
+      <div class="social-icons">
+        <a
+          href="https://tiktok.com/@bucalones"
+          target="_blank"
+          data-tooltip="TikTok"
+          ><my-icon data-icon="tiktok"></my-icon
+        ></a>
+        <a
+          href="https://instagram.com/bucalones"
+          target="_blank"
+          data-tooltip="Instagram"
+          ><my-icon data-icon="instagram"></my-icon
+        ></a>
+        <a
+          href="https://youtube.com/@bucalones"
+          target="_blank"
+          data-tooltip="Youtube"
+          ><my-icon data-icon="youtube"></my-icon
+        ></a>
+      </div>
+    </div>
+  </section>
 </html>
+
+<script>
+  async function carregarSoma() {
+    const totalElement =
+      document.getElementById('total-geral')
+    const statusElement = document.getElementById('status')
+    totalElement.textContent = '...'
+    statusElement.textContent = ''
+
+    try {
+      const response = await fetch('/api/social-stats')
+      const result = await response.json()
+      if (!response.ok) {
+        throw new Error(
+          result.error || `HTTP ${response.status}`
+        )
+      }
+
+      totalElement.textContent =
+        result.total.toLocaleString('pt-BR')
+      statusElement.textContent = ''
+    } catch (error) {
+      console.error('Erro ao carregar seguidores:', error)
+      totalElement.textContent = 'Erro'
+      statusElement.textContent = error.message
+    }
+  }
+
+  carregarSoma()
+  setInterval(carregarSoma, 8 * 60 * 60 * 1000)
+</script>

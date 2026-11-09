@@ -77,14 +77,6 @@ window.Components['effect-marauders'] = (function () {
       name: 'Severus Snape',
     },
     {
-      id: 'hermione-granger',
-      name: 'Hermione Granger',
-    },
-    {
-      id: 'ron-weasley',
-      name: 'Ron Weasley',
-    },
-    {
       id: 'O-bucalones',
       name: 'O Bucalonês',
     },
@@ -235,7 +227,7 @@ window.Components['effect-marauders'] = (function () {
         max-width: 200px !important;
         height: 32px !important;
         padding: 0 12px !important;
-        background: rgba(229,222,202,0.90) !important;
+        background: rgba(189, 183, 169, 0.9) !important;
         border-top: 1px solid rgba(30,30,30,0.62) !important;
         border-bottom: 1px solid rgba(30,30,30,0.62) !important;
         box-shadow: 0 2px 5px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.55) !important;
@@ -297,7 +289,7 @@ window.Components['effect-marauders'] = (function () {
         top: 0 !important;
         width: 15px !important;
         height: 32px !important;
-        background: rgba(229,222,202,0.90) !important;
+        background: rgba(182, 176, 161, 0.9) !important;
         border-top: 1px solid rgba(30,30,30,0.58) !important;
         border-bottom: 1px solid rgba(30,30,30,0.58) !important;
         box-sizing: border-box !important;

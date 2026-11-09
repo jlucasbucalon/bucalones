@@ -1,107 +1,178 @@
 <style>
-  .box_menu {
-    background-color: var(--bg);
-    border-radius: var(--box-radius);
+  .container_box {
+    width: 100%;
+    display: flex;
+    margin: 20px 0;
+  }
+
+  .box_menu1 {
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 12px 0;
-    margin: 30px 0;
+    padding: 10px 0;
+    border: 2px solid var(--color-theme);
+    width: 30%;
   }
 
-  .box_menu a my-icon {
-    width: 3.5rem;
-    height: 3.5rem;
+  .box_menu2 {
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px 0;
+    border: 2px solid var(--color-theme);
+    width: 70%;
+    margin-left: 20px;
   }
 
-  .box_menu a {
+  .container_box a my-icon {
+    width: 3.8rem;
+    height: 3.8rem;
+    color: white;
+  }
+
+  /* Corrigido o seletor para aplicar nos links das duas caixas de menu */
+  .box_menu1 a,
+  .box_menu2 a {
     --tooltip-offset: -30px;
     padding: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border: 1px solid transparent;
   }
 
+  /* Efeito Hover corrigido */
   @media (hover: hover) and (pointer: fine) {
-    .box_menu a:hover {
-      background-color: white;
-      border-radius: 100%;
+    .box_menu1 a:hover,
+    .box_menu2 a:hover {
+      background-color: var(--white-black);
+      border-radius: 10px;
     }
   }
 
-  .box_menu a.active {
-    background-color: white;
-    border-radius: 100%;
+  /* Estado Ativo (.active) corrigido */
+  .box_menu1 a.active,
+  .box_menu2 a.active {
+    background-color: var(--white-black);
+    border-radius: 10px;
+    border: 1px solid var(--color-theme);
   }
 
-  @media (max-width: 800px) {
-    .box_menu {
-      margin: 30px 5%;
-    }
-  }
+  /* Responsivo corrigido para as novas classes de menu */
 
   @media (max-width: 500px) {
-    .box_menu {
-      margin: 30px 1%;
+    .container_box {
+      margin: 0 0;
+      flex-direction: column;
+    }
+
+    .box_menu1 {
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    .box_menu2 {
+      width: 100%;
+      margin: 0 0 20px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
   }
 </style>
 
-<ul class="box_menu effect-ripple">
-  <li>
-    <a href="#/home" page data-tooltip="Inicio"
-      ><my-icon data-icon="home"></my-icon
-    ></a>
-  </li>
-  <li>
-    <a href="#/about" page data-tooltip="Perfil"
-      ><my-icon data-icon="about"></my-icon
-    ></a>
-  </li>
-  <li>
-    <a href="#/book" page data-tooltip="Livro"
-      ><my-icon data-icon="book"></my-icon
-    ></a>
-  </li>
-  <li>
-    <button class="button-theme" aria-label="Alternar tema">
-      <span class="toggle_track" data-tooltip="Trocar Tema">
-        <span class="toggle_thumb">
-          <my-icon data-icon="sun"></my-icon>
-          <my-icon data-icon="moon"></my-icon>
+<section class="container_box">
+  <ul class="box_menu1">
+    <li>
+      <button
+        class="button-theme"
+        aria-label="Alternar tema"
+      >
+        <span
+          class="toggle_track"
+          data-tooltip="Trocar Tema"
+        >
+          <span class="toggle_thumb">
+            <my-icon data-icon="sun"></my-icon>
+            <my-icon data-icon="moon"></my-icon>
+          </span>
         </span>
-      </span>
-    </button>
-  </li>
-  <li>
-    <a href="#/shop" page data-tooltip="Mercador"
-      ><my-icon data-icon="shop"></my-icon
-    ></a>
-  </li>
-  <li>
-    <a href="#/blog" page data-tooltip="Quadro"
-      ><my-icon data-icon="blog"></my-icon
-    ></a>
-  </li>
-  <li>
-    <a href="#/game" page data-tooltip="Jogo"
-      ><my-icon data-icon="game"></my-icon
-    ></a>
-  </li>
-</ul>
+      </button>
+    </li>
+    <li>
+      <a href="" data-tooltip="Suporte">
+        <my-icon class="claro" data-icon="plus"></my-icon>
+        <my-icon class="escuro" data-icon="plus2"></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#footer" move data-tooltip="Descer">
+        <my-icon class="claro" data-icon="baixo"></my-icon>
+        <my-icon
+          class="escuro"
+          data-icon="baixo2"
+        ></my-icon>
+      </a>
+    </li>
+  </ul>
+
+  <ul class="box_menu2">
+    <li>
+      <a href="#/home" page data-tooltip="Inicio">
+        <my-icon class="claro" data-icon="home"></my-icon>
+        <my-icon class="escuro" data-icon="home2"></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#/about" page data-tooltip="Perfil">
+        <my-icon class="claro" data-icon="about"></my-icon>
+        <my-icon
+          class="escuro"
+          data-icon="about2"
+        ></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#/book" page data-tooltip="Livro">
+        <my-icon class="claro" data-icon="book"></my-icon>
+        <my-icon class="escuro" data-icon="book2"></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#/shop" page data-tooltip="Mercador">
+        <my-icon class="claro" data-icon="shop"></my-icon>
+        <my-icon class="escuro" data-icon="shop2"></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#/blog" page data-tooltip="Quadro">
+        <my-icon class="claro" data-icon="blog"></my-icon>
+        <my-icon class="escuro" data-icon="blog2"></my-icon>
+      </a>
+    </li>
+    <li>
+      <a href="#/game" page data-tooltip="Jogo">
+        <my-icon class="claro" data-icon="game"></my-icon>
+        <my-icon class="escuro" data-icon="game2"></my-icon>
+      </a>
+    </li>
+  </ul>
+</section>
 
 <script>
   function updateActiveMenu() {
-    const links = document.querySelectorAll(
-      '.box_menu a:not([href="#footer"])'
-    )
-
-    const currentHash = window.location.hash
+    const currentHash = window.location.hash || '#/home'
 
     // Não altera o active quando estiver no footer
     if (currentHash === '#footer') {
       return
     }
+
+    const links = document.querySelectorAll(
+      '.container_box a:not([href="#footer"])'
+    )
 
     links.forEach((link) => {
       if (link.getAttribute('href') === currentHash) {
@@ -113,17 +184,16 @@
   }
 
   window.addEventListener('hashchange', updateActiveMenu)
-
   document.addEventListener(
     'spa:pageLoaded',
     updateActiveMenu
   )
 
   window.addEventListener('load', () => {
+    // Corrige a URL de entrada inicial sem duplicar gatilhos de hash no histórico
     if (!window.location.hash) {
-      window.location.hash = '#/home'
+      window.history.replaceState(null, null, '#/home')
     }
-
     updateActiveMenu()
   })
 </script>

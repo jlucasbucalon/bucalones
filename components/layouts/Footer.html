@@ -6,6 +6,8 @@
   #footer {
     width: 100%;
     padding: 0;
+    margin: 20px 0 0 0;
+    color: var(--color-theme);
   }
 
   #footer .icons {
@@ -18,50 +20,63 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--bg-menu);
-    border-radius: var(--box-radius);
+    border-radius: 10px;
     padding: 10px;
-    box-shadow: var(--box-shadow);
     margin: 0;
+    border: 2px solid var(--color-theme);
   }
 
   #footer my-icon {
-    width: 2.7rem;
-    height: 2.7rem;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-theme);
+  }
+  .fim {
+    padding: 20px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+
+    p {
+      font-weight: 600;
+    }
   }
 
   .return {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
-    padding: 100px 0;
     align-items: center;
     position: relative;
+    margin-top: 20px;
   }
 
   .return a {
-    display: none;
+    display: flex;
     justify-content: center;
     align-items: center;
-    /* background-color: var(--bg-menu); */
-    background-color: var(--hover);
-    border-radius: var(--box-radius);
+    border-radius: 10px;
     padding: 10px;
-    box-shadow: var(--box-shadow);
-    position: fixed;
-    right: 20%;
-    bottom: 10%;
+    border: 2px solid var(--color-theme);
+    transform: rotate(180deg);
   }
 
-  .return a.active {
+  /* .return a.active {
     display: flex;
-  }
+  } */
 
   #footer .return i {
     width: 100%;
     display: block;
-    text-decoration: underline;
     text-underline-offset: 3px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 16px 0;
+    font-weight: 600;
+    margin: 0 20px 0 0;
   }
 
   img[data-image='logo'] {
@@ -75,17 +90,8 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    #footer a:hover my-icon {
-      transform: scale(1.08);
-      color: var(--hover);
-    }
-
     #footer a:hover {
-      transform: scale(1.08);
-    }
-
-    #footer .return a:hover {
-      background-color: var(--font-color);
+      background-color: var(--white-black);
     }
   }
 
@@ -112,41 +118,62 @@
 
 <section id="footer">
   <div class="icons">
-    <a href="/#" data-tooltip="Facebook"
-      ><my-icon data-icon="facebook"></my-icon
+    <a href="/#" data-tooltip="Suporte"
+      ><my-icon data-icon="plus3"></my-icon
     ></a>
-    <a href="/#" data-tooltip="Instagram"
+    <a href="/blog" page data-tooltip="Quadro"
+      ><my-icon data-icon="faq"></my-icon
+    ></a>
+    <a
+      href="https://instagram.com/bucalones"
+      target="_blank"
+      data-tooltip="Instagram"
       ><my-icon data-icon="instagram"></my-icon
     ></a>
-    <a href="/#" data-tooltip="WhatsApp"
-      ><my-icon data-icon="whatsapp"></my-icon
+    <a
+      href="https://tiktok.com/@bucalones"
+      target="_blank"
+      data-tooltip="TikTok"
+      ><my-icon data-icon="tiktok"></my-icon
     ></a>
-    <a href="/#" data-tooltip="LinkedIn"
-      ><my-icon data-icon="linkedin"></my-icon
+    <a
+      href="https://youtube.com/@bucalones"
+      target="_blank"
+      data-tooltip="Youtube"
+      ><my-icon data-icon="youtube"></my-icon
     ></a>
-    <a href="/#" data-tooltip="GitHub"
-      ><my-icon data-icon="github"></my-icon
-    ></a>
-    <a href="/#" data-tooltip="Email"
-      ><my-icon data-icon="email"></my-icon
-    ></a>
+  </div>
+
+  <div class="fim">
+    <p>
+      • Design e desenvolvimento totalmente concebidos por
+      mim, o próprio Bucalonês.
+    </p>
+    <p>
+      • Este espaço foi criado para expandir os horizontes
+      da sua imersão neste universo.
+    </p>
+    <p>
+      • Faça parte desta jornada e ajude a transformar este
+      grande sonho em realidade.
+    </p>
   </div>
 
   <div class="return">
     <i
-      >© 2022 Lucas Bucalon <br />- Todos os direitos
+      >© 2026 O Bucalonês <br />- Todos os direitos
       reservados.</i
     >
     <a href="#header" move data-tooltip="Subir"
       ><my-icon
-        data-icon="header"
+        data-icon="cima"
         class="icon_footer"
-      ></my-icon
-    ></a>
+      ></my-icon>
+    </a>
   </div>
 </section>
 
-<script>
+<!-- <script>
   const header = document.querySelector('#header')
   const returnButton = document.querySelector('.return a')
 
@@ -164,4 +191,4 @@
 
     observer.observe(header)
   }
-</script>
+</script> -->

@@ -2,40 +2,11 @@
    CUSTOM
 -------------------------------------------------- */
 
-/* header {
-  background-color: var(--bg);
-  padding: 40px 0 20px 0;
-  border-radius: var(--box-radius);
-  max-width: 550px;
-  margin: 0 auto;
-  box-shadow: var(--box-shadow);
-} */
-
 hr {
-  margin: 70px 0;
   border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-top: 2px solid var(--color-theme);
 }
 
-/* Botão com Efeito Ripple */
-
-.btn {
-  display: relative;
-  padding: 16px 0;
-  width: 100%;
-  font-size: 1.8rem;
-  background-color: var(--bg-btn);
-  border: 1px solid var(--bg-menu);
-  border-radius: var(--box-radius);
-  margin-top: 30px;
-  box-shadow: var(--box-shadow);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover {
-    background-color: var(--bg-menu);
-    border: 1px solid var(--hover);
-    transform: scale(1.01);
-    color: var(--hover);
-  }
+.space {
+  margin: 200px 0;
 }

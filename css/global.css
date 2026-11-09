@@ -9,13 +9,7 @@
 
 html {
   font-size: 62.5%;
-  font-family:
-    consolas,
-    system-ui,
-    -apple-system,
-    Arial,
-    sans-serif,
-    monospace;
+  font-family: 'Quicksand', sans-serif;
 
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
@@ -47,7 +41,7 @@ body {
   overflow-x: hidden;
   overscroll-behavior-x: contain;
   color: black;
-  padding: 70px 20%;
+  padding: 20px 20%;
 
   position: relative;
 }
@@ -80,11 +74,11 @@ body::before {
 
 .tooltip-global {
   position: fixed;
-  background: var(--bg-tip);
+  background: black;
   padding: 6px 10px;
   border-radius: 6px;
   font-size: 1.2rem;
-  color: var(--white-black) !important;
+  color: white !important;
 
   left: 50%;
 
@@ -137,7 +131,6 @@ img[src] {
 
 a[target='_blank']::after,
 [data-link][target='_blank']::after {
-  content: '↗';
   font-size: 0.75em;
   margin-left: 4px;
 }
@@ -273,7 +266,7 @@ a,
   }
 
   body {
-    padding: 70px 3%;
+    padding: 20px 3%;
   }
 
   img {
