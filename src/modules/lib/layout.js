@@ -18,6 +18,7 @@ import { config as globalConfig } from '../../main.js'
 const loadedStyles = new Set()
 const loadedScripts = new Set()
 const componentCache = new Map()
+const componentRequests = new Map()
 
 // --------------------------------------------------
 // PATH RESOLVER
@@ -70,24 +71,34 @@ export async function loadLayouts(
   let html = componentCache.get(componentName)
 
   if (!html) {
-    try {
-      const res = await fetch(
-        getComponentPath(componentName)
+    let request = componentRequests.get(componentName)
+
+    if (!request) {
+      request = fetch(getComponentPath(componentName)).then(
+        (res) => {
+          if (!res.ok) {
+            throw new Error(
+              `Componente ${componentName} não encontrado`
+            )
+          }
+
+          return res.text()
+        }
       )
+      componentRequests.set(componentName, request)
+    }
 
-      if (!res.ok) {
-        throw new Error(
-          `Componente ${componentName} não encontrado`
-        )
-      }
-
-      html = await res.text()
+    try {
+      html = await request
       componentCache.set(componentName, html)
     } catch (err) {
+      componentRequests.delete(componentName)
       container.innerHTML = `<p style="color:red">Erro ao carregar ${componentName}</p>`
       console.error(err)
       return
     }
+
+    componentRequests.delete(componentName)
   }
 
   const renderedHTML = renderProps(html, props)

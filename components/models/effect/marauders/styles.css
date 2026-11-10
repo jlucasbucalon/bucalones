@@ -167,7 +167,7 @@ html[data-theme='dark'] {
 
   transform-origin: center center;
 
-  will-change: transform, opacity;
+  will-change: transform;
 
   white-space: nowrap;
 

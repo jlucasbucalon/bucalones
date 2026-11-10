@@ -1,25 +1,21 @@
 // ---------- Mapas de recursos ----------
 export const imageMap = {
   foto: {
-    src: '/constant/images/fotoperfil.png',
-    dark: '/constant/images/fotoperfil.png',
+    src: '/constant/images/fotoperfil.webp',
+    dark: '/constant/images/fotoperfil.webp',
     set: {
-      src: '/constant/images/fotoperfil.png',
-      dark: '/constant/images/fotoperfil.png',
+      src: '/constant/images/fotoperfil.webp',
+      dark: '/constant/images/fotoperfil.webp',
       maxWidth: 768,
     },
   },
   arte: {
-    src: '/constant/images/arte.jpeg',
-    dark: '/constant/images/arte2.jpeg',
+    src: '/constant/images/arte.webp',
+    dark: '/constant/images/arte2.webp',
   },
 }
 
-export const linkMap = {
-  curriculo: {
-    href: '/constant/pdf/Curriculo.pdf',
-  },
-}
+export const linkMap = {}
 
 export const iconMap = {
   sun: {

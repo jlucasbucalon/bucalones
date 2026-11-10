@@ -183,6 +183,17 @@ if (isBrowser && typeof HTMLElement !== 'undefined') {
       const resolved = resolveIconSource(iconName)
       if (!resolved) return
 
+      const signature = `${resolved.mode}:${resolved.src}`
+      if (this.dataset.renderedIcon === signature) {
+        const existingImg = this.querySelector(
+          ':scope > img.nexo-icon'
+        )
+        if (existingImg) {
+          existingImg.alt = this.getAttribute('aria-label') || ''
+        }
+        return
+      }
+
       // Limpa imagem interna anterior se existir
       const existingImg = this.querySelector(
         ':scope > img.nexo-icon'
@@ -222,6 +233,8 @@ if (isBrowser && typeof HTMLElement !== 'undefined') {
           `url("${resolved.src}")`
         )
       }
+
+      this.dataset.renderedIcon = signature
     }
   }
 

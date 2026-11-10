@@ -50,9 +50,8 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -20;
-  pointer-events: none;
   z-index: -100;
+  pointer-events: none;
 
   width: 100%;
   min-height: 100%;
@@ -297,7 +296,9 @@ button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
-  transition: all 0.2s ease-in-out;
+  transition:
+    background-color 0.2s ease-in-out,
+    border-radius 0.2s ease-in-out;
 }
 
 /* --------------------------------------------------

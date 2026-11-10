@@ -37,6 +37,8 @@ window.Components['effect-marauders'] = (function () {
   let container = null
   let canvas = null
   let ctx = null
+  let staticCanvas = null
+  let staticCtx = null
   let ribbonLayer = null
   let animationId = null
   let resizeObserver = null
@@ -532,11 +534,16 @@ window.Components['effect-marauders'] = (function () {
     if (changed) {
       canvas.width = Math.max(1, Math.round(width * dpr))
       canvas.height = Math.max(1, Math.round(height * dpr))
+      if (staticCanvas) {
+        staticCanvas.width = canvas.width
+        staticCanvas.height = canvas.height
+      }
 
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      staticCtx?.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     if (ribbonLayer) {
@@ -1174,39 +1181,55 @@ window.Components['effect-marauders'] = (function () {
   // DRAW ARCHITECTURE
   // ==================================================
 
-  function drawArchitecture(time) {
+  function drawArchitecture(time, layer = 'all') {
     ctx.save()
 
     ctx.strokeStyle = config.ink
-    ctx.lineWidth = config.architectureWidth
-    ctx.globalAlpha = config.architectureOpacity
 
-    rooms.forEach(drawRoom)
+    if (layer !== 'dynamic') {
+      ctx.lineWidth = config.architectureWidth
+      ctx.globalAlpha = config.architectureOpacity
+      rooms.forEach(drawRoom)
 
-    ctx.globalAlpha = config.lineOpacity
+      ctx.globalAlpha = config.lineOpacity
 
-    corridors.forEach((path) => {
-      ctx.beginPath()
-      path.forEach((point, index) => {
-        if (index === 0) {
-          ctx.moveTo(point.x, point.y)
-        } else {
-          ctx.lineTo(point.x, point.y)
-        }
+      corridors.forEach((path) => {
+        ctx.beginPath()
+        path.forEach((point, index) => {
+          if (index === 0) {
+            ctx.moveTo(point.x, point.y)
+          } else {
+            ctx.lineTo(point.x, point.y)
+          }
+        })
+        ctx.stroke()
       })
-      ctx.stroke()
-    })
+    }
 
-    ctx.globalAlpha = config.detailOpacity
+    if (layer !== 'static') {
+      ctx.globalAlpha = config.detailOpacity
 
-    towers.forEach((tower) => drawTower(tower, time))
-    stairs.forEach(drawStairs)
-
-    ctx.globalAlpha = config.detailOpacity
-
-    symbols.forEach((symbol) => drawSymbol(symbol, time))
+      towers.forEach((tower) => drawTower(tower, time))
+      stairs.forEach(drawStairs)
+      symbols.forEach((symbol) => drawSymbol(symbol, time))
+    }
 
     ctx.restore()
+  }
+
+  function renderStaticScene() {
+    if (!ctx || !staticCtx) return
+
+    const activeContext = ctx
+    ctx = staticCtx
+
+    try {
+      ctx.clearRect(0, 0, width, height)
+      drawSecondaryLines()
+      drawArchitecture(0, 'static')
+    } finally {
+      ctx = activeContext
+    }
   }
 
   // ==================================================
@@ -1450,11 +1473,14 @@ window.Components['effect-marauders'] = (function () {
     }
 
     ctx.clearRect(0, 0, width, height)
+    if (staticCtx) {
+      ctx.drawImage(staticCanvas, 0, 0, width, height)
+    } else {
+      drawSecondaryLines()
+      drawArchitecture(time, 'static')
+    }
 
-    config = readConfig()
-
-    drawSecondaryLines()
-    drawArchitecture(time)
+    drawArchitecture(time, 'dynamic')
 
     characters.forEach((character, index) => {
       updateCharacter(character)
@@ -1488,7 +1514,7 @@ window.Components['effect-marauders'] = (function () {
       footprints = []
     }
 
-    animationId = config.animated
+    animationId = config.animated && !document.hidden
       ? requestAnimationFrame(render)
       : null
   }
@@ -1504,19 +1530,41 @@ window.Components['effect-marauders'] = (function () {
       return
     }
 
+    renderStaticScene()
+
+    if (document.hidden) {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId)
+        animationId = null
+      }
+      return
+    }
+
     if (config.animated) {
-      if (!animationId) {
+      if (animationId === null) {
         animationId = requestAnimationFrame(render)
       }
       return
     }
 
-    if (animationId) {
+    if (animationId !== null) {
       cancelAnimationFrame(animationId)
       animationId = null
     }
 
     render(performance.now())
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId)
+        animationId = null
+      }
+      return
+    }
+
+    syncAnimation()
   }
 
   function observeTheme() {
@@ -1581,6 +1629,9 @@ window.Components['effect-marauders'] = (function () {
       return
     }
 
+    staticCanvas = document.createElement('canvas')
+    staticCtx = staticCanvas.getContext('2d')
+
     config = readConfig()
 
     ribbonLayer = document.createElement('div')
@@ -1599,10 +1650,13 @@ window.Components['effect-marauders'] = (function () {
 
     updateSize()
     createMap()
+    renderStaticScene()
 
     resizeObserver = new ResizeObserver(() => {
       if (updateSize()) {
+        config = readConfig()
         createMap()
+        renderStaticScene()
 
         if (!config.animated) {
           render(performance.now())
@@ -1612,6 +1666,10 @@ window.Components['effect-marauders'] = (function () {
     resizeObserver.observe(container)
 
     observeTheme()
+    document.addEventListener(
+      'visibilitychange',
+      handleVisibilityChange
+    )
 
     syncAnimation()
 
@@ -1626,10 +1684,15 @@ window.Components['effect-marauders'] = (function () {
   // ==================================================
 
   function destroy() {
-    if (animationId) {
+    if (animationId !== null) {
       cancelAnimationFrame(animationId)
       animationId = null
     }
+
+    document.removeEventListener(
+      'visibilitychange',
+      handleVisibilityChange
+    )
 
     if (resizeObserver) {
       resizeObserver.disconnect()
@@ -1652,6 +1715,8 @@ window.Components['effect-marauders'] = (function () {
     }
 
     ctx = null
+    staticCanvas = null
+    staticCtx = null
     container = null
 
     architecture = []

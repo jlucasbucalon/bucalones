@@ -1,5 +1,65 @@
 const loadedCss = new Set()
 const loadedJs = new Set()
+const loadingCss = new Map()
+const loadingJs = new Map()
+
+function loadStylesheet(cssPath) {
+  if (loadedCss.has(cssPath)) return Promise.resolve()
+  if (loadingCss.has(cssPath)) return loadingCss.get(cssPath)
+
+  const promise = new Promise((resolve) => {
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = cssPath
+
+    link.onload = () => {
+      loadedCss.add(cssPath)
+      loadingCss.delete(cssPath)
+      resolve()
+    }
+
+    link.onerror = () => {
+      loadingCss.delete(cssPath)
+      resolve()
+    }
+
+    document.head.appendChild(link)
+  })
+
+  loadingCss.set(cssPath, promise)
+  return promise
+}
+
+function loadScript(jsPath, component) {
+  if (loadedJs.has(jsPath)) {
+    window.Components?.[component]?.init?.()
+    return Promise.resolve()
+  }
+  if (loadingJs.has(jsPath)) return loadingJs.get(jsPath)
+
+  const promise = new Promise((resolve) => {
+    const script = document.createElement('script')
+    script.src = jsPath
+    script.defer = true
+
+    script.onload = () => {
+      loadedJs.add(jsPath)
+      loadingJs.delete(jsPath)
+      window.Components?.[component]?.init?.()
+      resolve()
+    }
+
+    script.onerror = () => {
+      loadingJs.delete(jsPath)
+      resolve()
+    }
+
+    document.body.appendChild(script)
+  })
+
+  loadingJs.set(jsPath, promise)
+  return promise
+}
 
 export async function loadModels(root = document, config) {
   const classSet = new Set()
@@ -29,24 +89,7 @@ export async function loadModels(root = document, config) {
 
     const { category, name } = parsed
     const cssPath = `${config.dirs.models}/${category}/${name}/styles.css`
-
-    if (loadedCss.has(cssPath)) return Promise.resolve()
-
-    return new Promise((resolve) => {
-      const link = document.createElement('link')
-      link.rel = 'stylesheet'
-      link.href = cssPath
-
-      link.onload = () => {
-        loadedCss.add(cssPath)
-        resolve()
-      }
-
-      // Resolve mesmo se der erro para não travar o Promise.all
-      link.onerror = () => resolve()
-
-      document.head.appendChild(link)
-    })
+    return loadStylesheet(cssPath)
   })
 
   // Carregamento de JS
@@ -56,27 +99,7 @@ export async function loadModels(root = document, config) {
 
     const { category, name } = parsed
     const jsPath = `${config.dirs.models}/${category}/${name}/script.js`
-
-    if (loadedJs.has(jsPath)) {
-      window.Components?.[comp]?.init?.()
-      return Promise.resolve()
-    }
-
-    return new Promise((resolve) => {
-      const script = document.createElement('script')
-      script.src = jsPath
-      script.defer = true
-
-      script.onload = () => {
-        loadedJs.add(jsPath)
-        window.Components?.[comp]?.init?.()
-        resolve()
-      }
-
-      script.onerror = () => resolve()
-
-      document.body.appendChild(script)
-    })
+    return loadScript(jsPath, comp)
   })
 
   // Aguarda tanto os CSSs quanto os JSs serem baixados
