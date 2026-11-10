@@ -11,6 +11,8 @@
 :root {
   --marauders-ink: #000000;
 
+  --marauders-ribbon-paper: #e5dfcf;
+
   --marauders-line-opacity: 0.18;
 
   --marauders-architecture-opacity: 0.35;
@@ -67,7 +69,9 @@
    ================================================== */
 
 html[data-theme='dark'] {
-  --marauders-ink: #ffffff;
+  --marauders-ink: #f4edd2;
+
+  --marauders-ribbon-paper: #292821;
 }
 
 /* ==================================================

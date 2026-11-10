@@ -9,18 +9,10 @@ export const imageMap = {
       maxWidth: 768,
     },
   },
-  // arte: {
-  //   src: '/constant/images/arte_perfil.png',
-  //   dark: '/constant/images/arte_perfil.png',
-  //   set: {
-  //     src: '/constant/images/arte_perfil.png',
-  //     dark: '/constant/images/arte_perfil.png',
-  //     maxWidth: 768,
-  //   },
-  // },
-  // logo: {
-  //   src: '/constant/images/logo.png',
-  // },
+  arte: {
+    src: '/constant/images/arte.jpeg',
+    dark: '/constant/images/arte2.jpeg',
+  },
 }
 
 export const linkMap = {
@@ -37,6 +29,12 @@ export const iconMap = {
   moon: {
     src: '/constant/icons/moon.svg',
     mode: 'color',
+  },
+  sun3: {
+    src: '/constant/icons/sun.svg',
+  },
+  moon3: {
+    src: '/constant/icons/moon.svg',
   },
   home: {
     src: '/constant/icons/home.svg',

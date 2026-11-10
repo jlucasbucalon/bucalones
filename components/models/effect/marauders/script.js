@@ -197,8 +197,8 @@ window.Components['effect-marauders'] = (function () {
         transform: translateX(-50%) !important;
         background: linear-gradient(
           to bottom,
-          rgba(30,30,30,0.68),
-          rgba(30,30,30,0)
+          color-mix(in srgb, var(--marauders-ink) 68%, transparent),
+          transparent
         ) !important;
         opacity: 0.65 !important;
         pointer-events: none !important;
@@ -212,8 +212,8 @@ window.Components['effect-marauders'] = (function () {
         width: 4px !important;
         height: 4px !important;
         transform: translateX(-50%) rotate(45deg) !important;
-        border: 1px solid rgba(30,30,30,0.65) !important;
-        background: rgba(238,232,214,0.88) !important;
+        border: 1px solid color-mix(in srgb, var(--marauders-ink) 65%, transparent) !important;
+        background: var(--marauders-ribbon-paper, #e5dfcf) !important;
         box-sizing: border-box !important;
         z-index: -5 !important;
       }
@@ -227,10 +227,10 @@ window.Components['effect-marauders'] = (function () {
         max-width: 200px !important;
         height: 32px !important;
         padding: 0 12px !important;
-        background: rgba(189, 183, 169, 0.9) !important;
-        border-top: 1px solid rgba(30,30,30,0.62) !important;
-        border-bottom: 1px solid rgba(30,30,30,0.62) !important;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.55) !important;
+        background: color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 92%, transparent) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 62%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 62%, transparent) !important;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.14), inset 0 1px 0 color-mix(in srgb, var(--marauders-ink) 12%, transparent) !important;
         transform: skewX(-1deg) !important;
         white-space: nowrap !important;
       }
@@ -242,8 +242,8 @@ window.Components['effect-marauders'] = (function () {
         right: 7px !important;
         top: 4px !important;
         bottom: 4px !important;
-        border-top: 1px solid rgba(30,30,30,0.25) !important;
-        border-bottom: 1px solid rgba(30,30,30,0.25) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 25%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 25%, transparent) !important;
         pointer-events: none !important;
       }
 
@@ -254,8 +254,8 @@ window.Components['effect-marauders'] = (function () {
         width: 5px !important;
         height: 5px !important;
         transform: translateY(-50%) rotate(45deg) !important;
-        border: 1px solid rgba(0,0,0,1) !important;
-        background: rgba(0,0,0,1) !important;
+        border: 1px solid var(--marauders-ink) !important;
+        background: var(--marauders-ink) !important;
         box-sizing: border-box !important;
       }
 
@@ -271,7 +271,7 @@ window.Components['effect-marauders'] = (function () {
         position: relative !important;
         display: block !important;
         z-index: -50 !important;
-        color: rgb(0, 0, 0) !important;
+        color: var(--marauders-ink) !important;
         font-family: Georgia, "Times New Roman", serif !important;
         font-size: 10px !important;
         font-weight: 600 !important;
@@ -280,7 +280,7 @@ window.Components['effect-marauders'] = (function () {
         text-transform: uppercase !important;
         text-align: center !important;
         white-space: nowrap !important;
-        text-shadow: 0 1px 0 rgba(255,255,255,0.55) !important;
+        text-shadow: 0 1px 0 color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 80%, transparent) !important;
         transform: skewX(1deg) !important;
       }
 
@@ -289,9 +289,9 @@ window.Components['effect-marauders'] = (function () {
         top: 0 !important;
         width: 15px !important;
         height: 32px !important;
-        background: rgba(182, 176, 161, 0.9) !important;
-        border-top: 1px solid rgba(30,30,30,0.58) !important;
-        border-bottom: 1px solid rgba(30,30,30,0.58) !important;
+        background: color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 92%, transparent) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
         box-sizing: border-box !important;
         z-index: -1 !important;
       }
@@ -299,13 +299,13 @@ window.Components['effect-marauders'] = (function () {
       .marauders-map__ribbon-tail--left {
         right: calc(100% - 5px) !important;
         clip-path: polygon(100% 0, 0 50%, 100% 100%) !important;
-        border-left: 1px solid rgba(30,30,30,0.58) !important;
+        border-left: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
       }
 
       .marauders-map__ribbon-tail--right {
         left: calc(100% - 5px) !important;
         clip-path: polygon(0 0, 100% 50%, 0 100%) !important;
-        border-right: 1px solid rgba(30,30,30,0.58) !important;
+        border-right: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
       }
 
       .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-inner {
@@ -517,23 +517,34 @@ window.Components['effect-marauders'] = (function () {
 
     const rect = container.getBoundingClientRect()
 
-    width = rect.width || window.innerWidth
-    height = rect.height || window.innerHeight
+    const nextWidth = rect.width || window.innerWidth
+    const nextHeight = rect.height || window.innerHeight
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2)
+    const changed =
+      nextWidth !== width ||
+      nextHeight !== height ||
+      nextDpr !== dpr
 
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
+    width = nextWidth
+    height = nextHeight
+    dpr = nextDpr
 
-    canvas.width = Math.max(1, Math.round(width * dpr))
-    canvas.height = Math.max(1, Math.round(height * dpr))
+    if (changed) {
+      canvas.width = Math.max(1, Math.round(width * dpr))
+      canvas.height = Math.max(1, Math.round(height * dpr))
 
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
 
     if (ribbonLayer) {
       ribbonLayer.style.width = `${width}px`
       ribbonLayer.style.height = `${height}px`
     }
+
+    return changed
   }
 
   // ==================================================
@@ -1477,16 +1488,40 @@ window.Components['effect-marauders'] = (function () {
       footprints = []
     }
 
-    animationId = requestAnimationFrame(render)
+    animationId = config.animated
+      ? requestAnimationFrame(render)
+      : null
   }
 
   // ==================================================
   // THEME OBSERVER
   // ==================================================
 
+  function syncAnimation() {
+    config = readConfig()
+
+    if (!initialized) {
+      return
+    }
+
+    if (config.animated) {
+      if (!animationId) {
+        animationId = requestAnimationFrame(render)
+      }
+      return
+    }
+
+    if (animationId) {
+      cancelAnimationFrame(animationId)
+      animationId = null
+    }
+
+    render(performance.now())
+  }
+
   function observeTheme() {
     mutationObserver = new MutationObserver(() => {
-      config = readConfig()
+      syncAnimation()
     })
 
     mutationObserver.observe(document.documentElement, {
@@ -1513,7 +1548,6 @@ window.Components['effect-marauders'] = (function () {
     container = resolvedContainer
 
     ensureRibbonStyles()
-    config = readConfig()
 
     const oldRibbons = container.querySelector(
       '.marauders-map__ribbons'
@@ -1547,6 +1581,8 @@ window.Components['effect-marauders'] = (function () {
       return
     }
 
+    config = readConfig()
+
     ribbonLayer = document.createElement('div')
     ribbonLayer.className = 'marauders-map__ribbons'
     ribbonLayer.style.position = 'absolute'
@@ -1565,17 +1601,19 @@ window.Components['effect-marauders'] = (function () {
     createMap()
 
     resizeObserver = new ResizeObserver(() => {
-      updateSize()
+      if (updateSize()) {
+        createMap()
+
+        if (!config.animated) {
+          render(performance.now())
+        }
+      }
     })
     resizeObserver.observe(container)
 
     observeTheme()
 
-    if (config.animated) {
-      animationId = requestAnimationFrame(render)
-    } else {
-      render(performance.now())
-    }
+    syncAnimation()
 
     console.log('[Marauders] Mapa procedural iniciado.')
     console.log(

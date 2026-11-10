@@ -3,10 +3,10 @@
 // ------------------
 
 export const childrens = [
-  { path: /^\/home$/, page: '/pages/home' },
-  { path: /^\/about$/, page: '/pages/about' },
-  { path: /^\/blog$/, page: '/pages/blog' },
-  { path: /^\/book$/, page: '/pages/book' },
-  { path: /^\/game$/, page: '/pages/game' },
-  { path: /^\/shop$/, page: '/pages/shop' },
+  { path: /^\/inicio$/, page: '/pages/home' },
+  { path: /^\/perfil$/, page: '/pages/about' },
+  { path: /^\/quadro$/, page: '/pages/blog' },
+  { path: /^\/livro$/, page: '/pages/book' },
+  { path: /^\/jogo$/, page: '/pages/game' },
+  { path: /^\/mercador$/, page: '/pages/shop' },
 ]

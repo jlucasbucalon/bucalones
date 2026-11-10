@@ -48,7 +48,7 @@ export const config = {
     models: '/components/models',
   },
 
-  pageInit: '/home',
+  pageInit: '/inicio',
 }
 
 // ==================================================

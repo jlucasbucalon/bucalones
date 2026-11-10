@@ -37,12 +37,27 @@
     border-radius: 10px;
     margin-top: 20px;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    text-align: left;
 
-    p {
-      font-weight: 600;
+    .p_fim {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      text-align: left;
+      align-items: center;
+      justify-content: center;
+      width: 65%;
+
+      p {
+        font-weight: 600;
+        line-height: 1.75;
+      }
+    }
+
+    .img_fim {
+      width: 35%;
+      img {
+        min-height: 100%;
+      }
     }
   }
 
@@ -63,10 +78,6 @@
     border: 2px solid var(--color-theme);
     transform: rotate(180deg);
   }
-
-  /* .return a.active {
-    display: flex;
-  } */
 
   #footer .return i {
     width: 100%;
@@ -97,27 +108,45 @@
 
   @media (max-width: 500px) {
     #footer .icons {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px 0px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 40px;
     }
 
     br {
       display: block;
     }
 
-    .return {
-      justify-content: center;
-      gap: 15px;
-    }
-
     a[data-tooltip='Saber mais'] {
       width: 80%;
+    }
+
+    .fim {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 10px;
+    }
+
+    .p_fim {
+      width: 70%;
+
+      p {
+      }
+    }
+
+    .img_fim {
+      width: 100%;
     }
   }
 </style>
 
 <section id="footer">
   <div class="icons">
+    <a data-tooltip="Trocar Tema" class="themeButton">
+      <my-icon class="claro" data-icon="sun3"></my-icon>
+      <my-icon class="escuro" data-icon="moon3"></my-icon>
+    </a>
     <a href="/#" data-tooltip="Suporte"
       ><my-icon data-icon="plus3"></my-icon
     ></a>
@@ -145,18 +174,24 @@
   </div>
 
   <div class="fim">
-    <p>
-      • Design e desenvolvimento totalmente concebidos por
-      mim, o próprio Bucalonês.
-    </p>
-    <p>
-      • Este espaço foi criado para expandir os horizontes
-      da sua imersão neste universo.
-    </p>
-    <p>
-      • Faça parte desta jornada e ajude a transformar este
-      grande sonho em realidade.
-    </p>
+    <div class="p_fim">
+      <p>
+        • Design e desenvolvimento totalmente concebidos por
+        mim, o próprio Bucalonês.
+      </p>
+      <p>
+        • Este espaço foi criado para expandir os horizontes
+        da sua imersão neste universo.
+      </p>
+      <p>
+        • Faça parte desta jornada e ajude a transformar
+        este grande sonho em realidade.
+      </p>
+    </div>
+
+    <div class="img_fim">
+      <img data-image="arte" alt="Foto do perfil" />
+    </div>
   </div>
 
   <div class="return">
@@ -173,22 +208,70 @@
   </div>
 </section>
 
-<!-- <script>
-  const header = document.querySelector('#header')
-  const returnButton = document.querySelector('.return a')
+<script>
+  const isBrowser = typeof window !== 'undefined'
 
-  if (
-    header &&
-    returnButton &&
-    'IntersectionObserver' in window
-  ) {
-    const observer = new IntersectionObserver(([entry]) => {
-      returnButton.classList.toggle(
-        'active',
-        !entry.isIntersecting
-      )
+  function getSystemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)')
+      .matches
+      ? 'dark'
+      : 'light'
+  }
+
+  function getSavedTheme() {
+    return localStorage.getItem('theme')
+  }
+
+  function applyTheme(theme) {
+    const html = document.documentElement
+    const safeTheme = theme === 'dark' ? 'dark' : 'light'
+
+    html.dataset.theme = safeTheme
+    localStorage.setItem('theme', safeTheme)
+
+    document
+      .querySelectorAll('.themeButton')
+      .forEach((toggle) => {
+        toggle.setAttribute(
+          'aria-pressed',
+          String(safeTheme === 'dark')
+        )
+      })
+  }
+
+  function initTheme() {
+    const saved = getSavedTheme()
+    applyTheme(saved || getSystemTheme())
+  }
+
+  function bindThemeToggle(root = document) {
+    if (!root || !root.querySelectorAll) return
+
+    root
+      .querySelectorAll('.themeButton')
+      .forEach((toggle) => {
+        if (toggle.dataset.themeBound === 'true') return
+
+        toggle.addEventListener('click', () => {
+          const current =
+            document.documentElement.dataset.theme ||
+            'light'
+          const next = current === 'dark' ? 'light' : 'dark'
+          applyTheme(next)
+        })
+
+        toggle.dataset.themeBound = 'true'
+      })
+  }
+
+  if (isBrowser) {
+    document.addEventListener('DOMContentLoaded', () => {
+      bindThemeToggle()
+      initTheme()
     })
 
-    observer.observe(header)
+    document.addEventListener('spa:pageLoaded', (event) => {
+      bindThemeToggle(event?.target || document)
+    })
   }
-</script> -->
+</script>
