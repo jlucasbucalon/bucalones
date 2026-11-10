@@ -166,9 +166,9 @@ img[src] {
    DATA-LINK
 -------------------------------------------------- */
 
-[data-link] {
+/* [data-link] {
   cursor: pointer;
-}
+} */
 
 a[target='_blank']::after,
 [data-link][target='_blank']::after {
@@ -298,7 +298,6 @@ a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
   transition: all 0.2s ease-in-out;
-  will-change: transform;
 }
 
 /* --------------------------------------------------
