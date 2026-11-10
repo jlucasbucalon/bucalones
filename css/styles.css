@@ -13,8 +13,14 @@
 }
 
 html[data-theme='dark'] {
-  p {
-    font-weight: 500 !important;
+  p,
+  i,
+  u,
+  h1,
+  h2,
+  h3,
+  a {
+    font-weight: 100 !important;
   }
 
   .claro {
