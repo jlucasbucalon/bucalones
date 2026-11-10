@@ -16,17 +16,16 @@
     background: #fff;
 
     opacity: 1;
-    visibility: visible;
-
-    transition:
-      opacity 300ms ease,
-      visibility 300ms ease;
+    transition: opacity 300ms ease;
   }
 
   #nexo-loading.is-hidden {
     opacity: 0;
-    visibility: hidden;
     pointer-events: none;
+  }
+
+  #nexo-loading.is-hidden .nexo-loading-spinner {
+    animation-play-state: paused;
   }
 
   .nexo-loading-content {

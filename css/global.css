@@ -46,6 +46,44 @@ body {
   position: relative;
 }
 
+#header > [data-component='Hero'] {
+  height: min(100vh, 400px);
+}
+
+#header > [data-component='Profile'] {
+  min-height: 183px;
+}
+
+@media (max-width: 519px) {
+  #header > [data-component='Profile'] {
+    min-height: 327px;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 700px) {
+  #header > [data-component='Profile'] {
+    min-height: 305px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 777px) {
+  #header > [data-component='Profile'] {
+    min-height: 189px;
+  }
+}
+
+@media (min-width: 778px) and (max-width: 800px) {
+  #header > [data-component='Profile'] {
+    min-height: 167px;
+  }
+}
+
+@media (min-width: 1178px) {
+  #header > [data-component='Profile'] {
+    min-height: 161px;
+  }
+}
+
 body::before {
   content: '';
   position: fixed;
@@ -296,9 +334,7 @@ button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color 0.2s ease-in-out,
-    border-radius 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
 }
 
 /* --------------------------------------------------

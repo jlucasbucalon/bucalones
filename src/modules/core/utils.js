@@ -84,12 +84,12 @@ function applyImages(root = document) {
     const src = resolveImage(cfg)
     if (!src) return
 
+    if (cfg.srcset) img.srcset = cfg.srcset
+    if (cfg.sizes) img.sizes = cfg.sizes
+
     if (img.getAttribute('src') !== src) {
       img.setAttribute('src', src)
     }
-
-    if (cfg.srcset) img.srcset = cfg.srcset
-    if (cfg.sizes) img.sizes = cfg.sizes
   })
 }
 

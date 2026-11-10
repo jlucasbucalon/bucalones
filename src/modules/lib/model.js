@@ -62,16 +62,17 @@ function loadScript(jsPath, component) {
 }
 
 export async function loadModels(root = document, config) {
-  const classSet = new Set()
+  const componentSet = new Set()
 
-  // Coleta todas as classes contendo hífen
-  root.querySelectorAll("[class*='-']").forEach((el) => {
-    el.classList.forEach((c) => {
-      if (c.includes('-')) classSet.add(c)
-    })
+  root.querySelectorAll('[data-model]').forEach((el) => {
+    el.dataset.model
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .forEach((component) => componentSet.add(component))
   })
 
-  const components = [...classSet]
+  const components = [...componentSet]
 
   // Função auxiliar para dividir apenas no primeiro hífen
   const parseComponent = (comp) => {

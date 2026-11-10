@@ -3,6 +3,9 @@ export const imageMap = {
   foto: {
     src: '/constant/images/fotoperfil.webp',
     dark: '/constant/images/fotoperfil.webp',
+    srcset:
+      '/constant/images/optimized/fotoperfil.webp 256w, /constant/images/fotoperfil.webp 500w',
+    sizes: '250px',
     set: {
       src: '/constant/images/fotoperfil.webp',
       dark: '/constant/images/fotoperfil.webp',
@@ -10,8 +13,8 @@ export const imageMap = {
     },
   },
   arte: {
-    src: '/constant/images/arte.webp',
-    dark: '/constant/images/arte2.webp',
+    src: '/constant/images/optimized/arte.webp',
+    dark: '/constant/images/optimized/arte2.webp',
   },
 }
 
