@@ -19,6 +19,7 @@ const loadedStyles = new Set()
 const loadedScripts = new Set()
 const componentCache = new Map()
 const componentRequests = new Map()
+const componentLoads = new WeakMap()
 
 // --------------------------------------------------
 // PATH RESOLVER
@@ -173,27 +174,36 @@ export async function loadLayouts(
 // AUTO COMPONENT LOADER
 // --------------------------------------------------
 
-export function loadAllComponents(root = document) {
+export async function loadAllComponents(root = document) {
   if (!isDOM) return
 
-  root
-    .querySelectorAll('[data-component]')
-    .forEach((el) => {
-      if (el.dataset.initialized === 'true') return
+  const loads = []
 
-      const name = el.dataset.component
+  root.querySelectorAll('[data-component]').forEach((el) => {
+    let load = componentLoads.get(el)
+    if (load) {
+      loads.push(load)
+      return
+    }
 
-      let props = {}
-      if (el.dataset.props) {
-        try {
-          props = JSON.parse(el.dataset.props)
-        } catch {}
-      }
+    if (el.dataset.initialized === 'true') return
 
-      loadLayouts(name, el, props)
+    const name = el.dataset.component
 
-      el.dataset.initialized = 'true'
-    })
+    let props = {}
+    if (el.dataset.props) {
+      try {
+        props = JSON.parse(el.dataset.props)
+      } catch {}
+    }
+
+    load = loadLayouts(name, el, props)
+    componentLoads.set(el, load)
+    el.dataset.initialized = 'true'
+    loads.push(load)
+  })
+
+  await Promise.all(loads)
 }
 
 // --------------------------------------------------

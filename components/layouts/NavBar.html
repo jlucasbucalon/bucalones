@@ -41,6 +41,7 @@
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
+    border-radius: 10px;
   }
 
   /* Efeito Hover corrigido */
@@ -121,13 +122,23 @@
 
   <ul class="box_menu2">
     <li>
-      <a href="/inicio" page aria-label="Início" data-tooltip="Início">
+      <a
+        href="/inicio"
+        page
+        aria-label="Início"
+        data-tooltip="Início"
+      >
         <my-icon class="claro" data-icon="home"></my-icon>
         <my-icon class="escuro" data-icon="home2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="/perfil" page aria-label="Perfil" data-tooltip="Perfil">
+      <a
+        href="/perfil"
+        page
+        aria-label="Perfil"
+        data-tooltip="Perfil"
+      >
         <my-icon class="claro" data-icon="about"></my-icon>
         <my-icon
           class="escuro"
@@ -136,25 +147,45 @@
       </a>
     </li>
     <li>
-      <a href="/livro" page aria-label="Livro" data-tooltip="Livro">
+      <a
+        href="/livro"
+        page
+        aria-label="Livro"
+        data-tooltip="Livro"
+      >
         <my-icon class="claro" data-icon="book"></my-icon>
         <my-icon class="escuro" data-icon="book2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="/mercador" page aria-label="Loja" data-tooltip="Loja">
+      <a
+        href="/mercador"
+        page
+        aria-label="Loja"
+        data-tooltip="Loja"
+      >
         <my-icon class="claro" data-icon="shop"></my-icon>
         <my-icon class="escuro" data-icon="shop2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="/quadro" page aria-label="Novidades" data-tooltip="Novidades">
+      <a
+        href="/quadro"
+        page
+        aria-label="Novidades"
+        data-tooltip="Novidades"
+      >
         <my-icon class="claro" data-icon="blog"></my-icon>
         <my-icon class="escuro" data-icon="blog2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="/jogo" page aria-label="Jogo" data-tooltip="Jogo">
+      <a
+        href="/jogo"
+        page
+        aria-label="Jogo"
+        data-tooltip="Jogo"
+      >
         <my-icon class="claro" data-icon="game"></my-icon>
         <my-icon class="escuro" data-icon="game2"></my-icon>
       </a>
@@ -165,7 +196,8 @@
 <script>
   function updateActiveMenu() {
     const currentPath =
-      window.location.pathname.replace(/\/+$/, '') || '/inicio'
+      window.location.pathname.replace(/\/+$/, '') ||
+      '/inicio'
 
     const links = document.querySelectorAll(
       '.box_menu2 a[page]'

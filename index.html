@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="light" class="is-loading">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -128,10 +128,29 @@
 
     <div
       id="nexo-loading"
-      class="nexo-loading is-hidden"
-      aria-hidden="true"
+      class="nexo-loading"
+      role="status"
+      aria-live="polite"
+      aria-label="Carregando a aplicação"
     >
-      <div data-component="spinner"></div>
+      <div data-component="spinner">
+        <my-icon
+          class="nexo-loading-spinner"
+          data-icon="spinner"
+          aria-hidden="true"
+        ></my-icon>
+        <span class="nexo-loading-label" data-loading-label>
+          Carregando o universo...
+        </span>
+        <button
+          class="nexo-loading-retry"
+          data-loading-retry
+          type="button"
+          hidden
+        >
+          Tentar novamente
+        </button>
+      </div>
     </div>
 
     <!-- ==================================================

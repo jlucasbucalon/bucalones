@@ -53,6 +53,7 @@ export function showLoading() {
 
   loadingVisible = true
 
+  document.documentElement.classList.add('is-loading')
   loading.removeAttribute('aria-hidden')
   loading.classList.remove('is-hidden')
 }
@@ -72,6 +73,39 @@ export function hideLoading() {
 
   loading.classList.add('is-hidden')
   loading.setAttribute('aria-hidden', 'true')
+  document.documentElement.classList.remove('is-loading')
+}
+
+export function showLoadingError() {
+  const loading = getLoadingElement()
+
+  if (!loading) {
+    return
+  }
+
+  loading.querySelector('.nexo-loading-spinner')?.remove()
+
+  const label = loading.querySelector('[data-loading-label]')
+  if (label) {
+    label.textContent =
+      'Não foi possível iniciar a aplicação.'
+  }
+
+  const retry = loading.querySelector('[data-loading-retry]')
+  if (retry) {
+    retry.hidden = false
+    retry.addEventListener(
+      'click',
+      () => window.location.reload(),
+      { once: true }
+    )
+  }
+
+  loading.setAttribute('role', 'alert')
+  loading.setAttribute(
+    'aria-label',
+    'Falha ao carregar a aplicação'
+  )
 }
 
 // --------------------------------------------------
@@ -88,25 +122,4 @@ export function isLoadingVisible() {
 
 export function isLoadingConfigured() {
   return loadingConfigured
-}
-
-// --------------------------------------------------
-// AUTO HIDE ON LOAD & FALLBACK
-// --------------------------------------------------
-
-if (typeof window !== 'undefined') {
-  // Esconde o loader quando todos os recursos da página carregarem
-  window.addEventListener('load', () => {
-    hideLoading()
-  })
-
-  // Trava de segurança: Se a página demorar mais de 8 segundos por algum erro, esconde à força
-  setTimeout(() => {
-    if (isLoadingVisible()) {
-      console.warn(
-        '[Loading] Escondendo o loader por tempo limite (timeout).'
-      )
-      hideLoading()
-    }
-  }, 8000)
 }

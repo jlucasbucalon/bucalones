@@ -17,6 +17,7 @@ import {
   configureLoading,
   showLoading,
   hideLoading,
+  showLoadingError,
 } from './modules/core/loading.js'
 
 import { imageMap, linkMap, iconMap } from './assets.js'
@@ -150,35 +151,16 @@ async function bootstrapClient() {
   })
 
   // ------------------------------------------------
-  // APP READY
-  // ------------------------------------------------
-  //
-  // Este evento significa que a inicialização
-  // principal terminou.
-  // ------------------------------------------------
-
-  document.addEventListener(
-    'nexo:appReady',
-    () => {
-      hideLoading()
-
-      console.log('[Nexo] Aplicação pronta')
-    },
-    {
-      once: true,
-    }
-  )
-
-  // ------------------------------------------------
   // MOUNT
   // ------------------------------------------------
 
   try {
     await app.mount()
+    hideLoading()
+    console.log('[Nexo] Aplicação pronta')
   } catch (err) {
     console.error('[Nexo] Falha ao iniciar aplicação:', err)
-
-    hideLoading()
+    showLoadingError()
   }
 
   // ------------------------------------------------

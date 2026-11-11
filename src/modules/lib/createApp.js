@@ -5,7 +5,7 @@ import { loadAllComponents } from './layout.js'
 
 export function createApp({ childrens, config, root }) {
   return {
-    mount() {
+    async mount() {
       if (!root) return
 
       initOptimize()
@@ -16,18 +16,21 @@ export function createApp({ childrens, config, root }) {
         root,
       })
 
-      router.init()
-
-      // 🔥 PRIMEIRA EXECUÇÃO (FALTAVA ISSO)
-      loadModels(document, config)
-      loadAllComponents(document)
-
-      document.addEventListener('spa:pageLoaded', (e) => {
-        const container = document
-
-        loadModels(container, config)
-        loadAllComponents(container)
+      document.addEventListener('spa:pageLoaded', async () => {
+        try {
+          await loadModels(document, config)
+          await loadAllComponents(document)
+        } catch (error) {
+          console.error(
+            '[App] Falha ao preparar os componentes da página:',
+            error
+          )
+        }
       })
+
+      await router.init()
+      await loadModels(document, config)
+      await loadAllComponents(document)
     },
   }
 }

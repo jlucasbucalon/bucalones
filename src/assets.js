@@ -119,4 +119,8 @@ export const iconMap = {
   instagram: {
     src: '/constant/icons/instagram.svg',
   },
+  spinner: {
+    src: '/constant/icons/spinner.svg',
+    mode: 'color',
+  },
 }
