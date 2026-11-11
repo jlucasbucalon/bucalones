@@ -15,6 +15,12 @@ export const imageMap = {
   arte: {
     src: '/constant/images/optimized/arte.webp',
     dark: '/constant/images/optimized/arte2.webp',
+    srcset:
+      '/constant/images/optimized/arte-128.webp 128w, /constant/images/optimized/arte-256.webp 256w, /constant/images/optimized/arte.webp 500w',
+    darkSrcset:
+      '/constant/images/optimized/arte2-128.webp 128w, /constant/images/optimized/arte2-256.webp 256w, /constant/images/optimized/arte2.webp 500w',
+    sizes:
+      '(max-width: 500px) 250px, (max-width: 800px) 35vw, 21vw',
   },
 }
 

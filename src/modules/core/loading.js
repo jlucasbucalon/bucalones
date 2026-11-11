@@ -37,7 +37,7 @@ export function getSpinnerElement() {
     return null
   }
 
-  return loading.querySelector('[data-component="spinner"]')
+  return loading.querySelector('.nexo-loading-spinner')
 }
 
 // --------------------------------------------------

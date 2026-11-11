@@ -84,7 +84,12 @@ function applyImages(root = document) {
     const src = resolveImage(cfg)
     if (!src) return
 
-    if (cfg.srcset) img.srcset = cfg.srcset
+    const srcset =
+      getTheme() === 'dark'
+        ? cfg.darkSrcset || cfg.srcset
+        : cfg.srcset
+
+    if (srcset) img.srcset = srcset
     if (cfg.sizes) img.sizes = cfg.sizes
 
     if (img.getAttribute('src') !== src) {

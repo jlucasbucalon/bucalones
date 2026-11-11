@@ -125,16 +125,25 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px 10px;
     }
 
     .p_fim {
-      width: 70%;
-
+      width: 100%;
+      margin-bottom: 20px;
     }
 
     .img_fim {
+      width: min(100%, 25rem);
+      margin-inline: auto;
+    }
+
+    .fim .p_fim {
       width: 100%;
+      margin-inline: auto;
+    }
+
+    .fim .img_fim {
+      width: min(100%, 25rem);
     }
   }
 </style>
@@ -148,7 +157,11 @@
     <a href="/#" data-tooltip="Suporte"
       ><my-icon data-icon="plus3"></my-icon
     ></a>
-    <a href="/quadro" page aria-label="Novidades" data-tooltip="Novidades"
+    <a
+      href="/quadro"
+      page
+      aria-label="Novidades"
+      data-tooltip="Novidades"
       ><my-icon data-icon="faq"></my-icon
     ></a>
     <a
@@ -197,6 +210,7 @@
         width="500"
         height="615"
         loading="lazy"
+        fetchpriority="low"
         decoding="async"
       />
     </div>
@@ -221,8 +235,9 @@
     const isBrowser = typeof window !== 'undefined'
 
     function getSystemTheme() {
-      return window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
+      return window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      ).matches
         ? 'dark'
         : 'light'
     }
@@ -265,7 +280,8 @@
             const current =
               document.documentElement.dataset.theme ||
               'light'
-            const next = current === 'dark' ? 'light' : 'dark'
+            const next =
+              current === 'dark' ? 'light' : 'dark'
             applyTheme(next)
           })
 
@@ -279,9 +295,12 @@
         initTheme()
       })
 
-      document.addEventListener('spa:pageLoaded', (event) => {
-        bindThemeToggle(event?.target || document)
-      })
+      document.addEventListener(
+        'spa:pageLoaded',
+        (event) => {
+          bindThemeToggle(event?.target || document)
+        }
+      )
     }
   })()
 </script>

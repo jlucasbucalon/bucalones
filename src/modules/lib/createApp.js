@@ -29,8 +29,18 @@ export function createApp({ childrens, config, root }) {
       })
 
       await router.init()
-      await loadModels(document, config)
-      await loadAllComponents(document)
+
+      const initialRegions = [
+        document.getElementById('header'),
+        document.querySelector('nav'),
+        root,
+      ].filter(Boolean)
+
+      await Promise.all(
+        initialRegions.map((region) =>
+          loadAllComponents(region)
+        )
+      )
     },
   }
 }

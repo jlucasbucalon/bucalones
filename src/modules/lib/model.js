@@ -65,6 +65,14 @@ export async function loadModels(root = document, config) {
   const componentSet = new Set()
 
   root.querySelectorAll('[data-model]').forEach((el) => {
+    if (
+      el.hasAttribute('data-model-desktop-only') &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 700px)').matches
+    ) {
+      return
+    }
+
     el.dataset.model
       .trim()
       .split(/\s+/)

@@ -1,5 +1,6 @@
 import 'dotenv/config'
 import axios from 'axios'
+import compression from 'compression'
 import express from 'express'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import path from 'path'
@@ -184,6 +185,7 @@ async function refreshSocialStats() {
   }
 }
 
+app.use(compression())
 app.use(express.static(__dirname, { index: false }))
 
 app.get('/', (req, res) => {
