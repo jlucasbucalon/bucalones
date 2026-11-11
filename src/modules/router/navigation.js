@@ -81,17 +81,15 @@ export function handleNavigation(resolveRoute) {
     if (link.hasAttribute('page')) {
       event.preventDefault()
 
-      // --------------------------------------------------
-      // NEW ROUTE
-      // --------------------------------------------------
-
-      if (window.location.hash !== href) {
+      if (href.startsWith('#/')) {
         window.location.hash = href
       } else {
-        // --------------------------------------------------
-        // SAME ROUTE
-        // --------------------------------------------------
+        const target = new URL(href, window.location.href)
+        if (target.origin !== window.location.origin) return
 
+        if (target.pathname !== window.location.pathname) {
+          window.history.pushState(null, '', target.pathname)
+        }
         resolveRoute()
       }
 

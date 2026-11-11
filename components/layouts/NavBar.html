@@ -121,13 +121,13 @@
 
   <ul class="box_menu2">
     <li>
-      <a href="#/inicio" page data-tooltip="Inicio">
+      <a href="/inicio" page aria-label="Início" data-tooltip="Início">
         <my-icon class="claro" data-icon="home"></my-icon>
         <my-icon class="escuro" data-icon="home2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="#/perfil" page data-tooltip="Perfil">
+      <a href="/perfil" page aria-label="Perfil" data-tooltip="Perfil">
         <my-icon class="claro" data-icon="about"></my-icon>
         <my-icon
           class="escuro"
@@ -136,25 +136,25 @@
       </a>
     </li>
     <li>
-      <a href="#/livro" page data-tooltip="Livro">
+      <a href="/livro" page aria-label="Livro" data-tooltip="Livro">
         <my-icon class="claro" data-icon="book"></my-icon>
         <my-icon class="escuro" data-icon="book2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="#/mercador" page data-tooltip="Mercador">
+      <a href="/mercador" page aria-label="Loja" data-tooltip="Loja">
         <my-icon class="claro" data-icon="shop"></my-icon>
         <my-icon class="escuro" data-icon="shop2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="#/quadro" page data-tooltip="Quadro">
+      <a href="/quadro" page aria-label="Novidades" data-tooltip="Novidades">
         <my-icon class="claro" data-icon="blog"></my-icon>
         <my-icon class="escuro" data-icon="blog2"></my-icon>
       </a>
     </li>
     <li>
-      <a href="#/jogo" page data-tooltip="Jogo">
+      <a href="/jogo" page aria-label="Jogo" data-tooltip="Jogo">
         <my-icon class="claro" data-icon="game"></my-icon>
         <my-icon class="escuro" data-icon="game2"></my-icon>
       </a>
@@ -164,19 +164,15 @@
 
 <script>
   function updateActiveMenu() {
-    const currentHash = window.location.hash || '#/home'
-
-    // Não altera o active quando estiver no footer
-    if (currentHash === '#footer') {
-      return
-    }
+    const currentPath =
+      window.location.pathname.replace(/\/+$/, '') || '/inicio'
 
     const links = document.querySelectorAll(
-      '.container_box a:not([href="#footer"])'
+      '.box_menu2 a[page]'
     )
 
     links.forEach((link) => {
-      if (link.getAttribute('href') === currentHash) {
+      if (link.getAttribute('href') === currentPath) {
         link.classList.add('active')
       } else {
         link.classList.remove('active')
@@ -185,16 +181,10 @@
   }
 
   window.addEventListener('hashchange', updateActiveMenu)
+  window.addEventListener('popstate', updateActiveMenu)
   document.addEventListener(
     'spa:pageLoaded',
     updateActiveMenu
   )
-
-  window.addEventListener('load', () => {
-    // Corrige a URL de entrada inicial sem duplicar gatilhos de hash no histórico
-    if (!window.location.hash) {
-      window.history.replaceState(null, null, '#/home')
-    }
-    updateActiveMenu()
-  })
+  updateActiveMenu()
 </script>

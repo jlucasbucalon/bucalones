@@ -20,31 +20,23 @@ export function createRouter({ childrens, config, root }) {
     // HASH
     // --------------------------------------------------
 
-    let hash = window.location.hash
+    const hashRoute = window.location.hash.startsWith('#/')
+      ? window.location.hash.slice(1)
+      : null
 
-    // --------------------------------------------------
-    // DEFAULT ROUTE
-    // --------------------------------------------------
-
-    if (!hash) {
-      window.location.replace(`#${config.pageInit}`)
-
-      return
+    if (
+      !hashRoute &&
+      !window.location.hash &&
+      window.location.pathname === '/'
+    ) {
+      window.history.replaceState(null, '', config.pageInit)
     }
 
-    // --------------------------------------------------
-    // INVALID HASH
-    // --------------------------------------------------
-
-    if (!hash.startsWith('#/')) {
-      return
-    }
-
-    // --------------------------------------------------
-    // PATH
-    // --------------------------------------------------
-
-    const path = hash.slice(1)
+    const path =
+      hashRoute ||
+      (window.location.pathname === '/'
+        ? config.pageInit
+        : window.location.pathname.replace(/\/+$/, ''))
 
     // --------------------------------------------------
     // MATCH ROUTE
@@ -140,6 +132,7 @@ export function createRouter({ childrens, config, root }) {
     // --------------------------------------------------
 
     window.addEventListener('hashchange', resolveRoute)
+    window.addEventListener('popstate', resolveRoute)
 
     // --------------------------------------------------
     // FIRST ROUTE
