@@ -45,4 +45,15 @@ hr {
 
 .space {
   margin: 200px 0;
+  color: var(--color-theme);
+}
+
+br {
+  display: none;
+}
+
+@media (max-width: 500px) {
+  br {
+    display: block;
+  }
 }

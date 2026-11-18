@@ -1,0 +1,276 @@
+<style>
+  #suporte {
+    display: flex; /* Mantém sempre como flex */
+    position: fixed;
+    z-index: 999999;
+    top: 0px;
+    left: 20%;
+    right: 20%;
+    min-height: 90vh;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--color-theme);
+    flex-direction: column;
+    gap: 20px;
+    background: var(--bg-color);
+    color: var(--color-theme);
+    margin: 20px auto;
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  #suporte.ativo {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  #close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .titulo_suporte {
+    p {
+      margin-top: 20px;
+    }
+  }
+
+  .box {
+    display: flex;
+
+    img {
+      max-width: 30%;
+      max-height: 375px;
+      border-radius: 10px;
+      border: 2px solid var(--color-theme);
+    }
+  }
+
+  .item_box {
+    width: 100%;
+    margin: 0 0 0 20px;
+  }
+
+  .item {
+    padding: 20px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    display: flex;
+    margin: 0 0 20px 0;
+    justify-content: center;
+    align-items: center;
+
+    p {
+      text-align: left;
+      display: inline;
+      width: 90%;
+      margin-right: 20px;
+    }
+
+    div {
+      width: 10%;
+    }
+
+    button {
+      border: 2px solid var(--color-theme);
+      border-radius: 10px;
+      color: var(--color-theme);
+      padding: 15px;
+    }
+
+    a {
+      width: 100%;
+    }
+
+    my-icon {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button:hover {
+      background-color: var(--white-black);
+    }
+  }
+
+  @media (max-width: 800px) {
+    #suporte {
+      /* position: absolute; */
+      left: 3%;
+      right: 3%;
+      overflow-y: auto;
+      height: 90dvh;
+    }
+
+    .box {
+      flex-direction: column-reverse;
+      justify-content: center;
+
+      img {
+        margin: 0 auto;
+        min-width: 100%;
+        height: 100%;
+      }
+    }
+
+    .item_box {
+      margin: 0px;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .item {
+      padding: 15px;
+      flex-direction: column;
+
+      p {
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+      }
+
+      div {
+        width: 100%;
+        margin-top: 15px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+</style>
+
+<div id="suporte">
+  <button id="close" data-tooltip="Fechar">
+    <my-icon data-icon="letter"></my-icon>
+  </button>
+
+  <div class="titulo_suporte">
+    <h2>suporte</h2>
+    <p>
+      Escolha uma forma<br />
+      para ajudar o projeto !
+    </p>
+  </div>
+
+  <hr />
+
+  <div class="box">
+    <img src="/constant/icons/armor.gif" alt="" />
+
+    <div class="item_box">
+      <div class="item">
+        <p>
+          Ajude a expandir nossas fronteiras, compartilhe o
+          site e traga novos exploradores para este
+          universo.
+        </p>
+        <div>
+          <button
+            id="btn-compartilhar"
+            data-tooltip="Compartilhar"
+          >
+            <my-icon data-icon="share"></my-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="item">
+        <p>
+          Adquira um item oficial em nossa loja e
+          desbloqueie recompensas exclusivas para você.
+        </p>
+        <div>
+          <button data-tooltip="Ver Loja">
+            <a href="/mercador">
+              <my-icon data-icon="coin"></my-icon>
+            </a>
+          </button>
+        </div>
+      </div>
+
+      <div class="item">
+        <p>
+          Apoie a criação deste mundo com qualquer valor.
+          Cada contribuição ajuda a dar vida a novas
+          histórias.
+        </p>
+        <div>
+          <button data-tooltip="Doar">
+            <a
+              href="https://livepix.gg/bucalones"
+              target="_blank"
+            >
+              <my-icon data-icon="help"></my-icon>
+            </a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const botao = document.getElementById('btn-compartilhar')
+
+  botao.addEventListener('click', async () => {
+    // Dados que serão enviados para o menu nativo
+    const dadosCompartilhamento = {
+      title: 'Título da minha página',
+      text: 'Olha que conteúdo interessante que encontrei:',
+      url: window.location.href, // Pega o link atual da página automaticamente
+    }
+
+    // Verifica se o navegador do usuário suporta o menu nativo
+    if (navigator.share) {
+      try {
+        await navigator.share(dadosCompartilhamento)
+        console.log('Compartilhado com sucesso!')
+      } catch (erro) {
+        // Ocorre se o usuário fechar o menu sem compartilhar
+        console.log('Compartilhamento cancelado:', erro)
+      }
+    } else {
+      // Alternativa (Fallback) caso a pessoa acesse pelo computador (Desktop)
+      navigator.clipboard.writeText(window.location.href)
+      alert('Link copiado para a área de transferência!')
+    }
+  })
+
+  document.addEventListener('click', function (event) {
+    // Verifica se clicou em qualquer botão ou link com id="open" (ou no ícone dentro dele)
+    const btnOpen = event.target.closest('#open')
+    if (btnOpen) {
+      event.preventDefault()
+      const modalSuporte =
+        document.getElementById('suporte')
+      if (modalSuporte) {
+        modalSuporte.classList.add('ativo')
+      }
+      return
+    }
+
+    // Verifica se clicou em qualquer botão ou link com id="close" (ou no ícone dentro dele)
+    const btnClose = event.target.closest('#close')
+    if (btnClose) {
+      event.preventDefault()
+      const modalSuporte =
+        document.getElementById('suporte')
+      if (modalSuporte) {
+        modalSuporte.classList.remove('ativo')
+      }
+    }
+  })
+</script>

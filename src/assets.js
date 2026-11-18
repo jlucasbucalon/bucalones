@@ -129,4 +129,19 @@ export const iconMap = {
     src: '/constant/icons/spinner.svg',
     mode: 'color',
   },
+  letter: {
+    src: '/constant/icons/letter-x.svg',
+  },
+  share: {
+    src: '/constant/icons/share.svg',
+  },
+  coin: {
+    src: '/constant/icons/coin.svg',
+  },
+  help: {
+    src: '/constant/icons/help.svg',
+  },
+  armor: {
+    src: '/constant/icons/armor.gif',
+  },
 }

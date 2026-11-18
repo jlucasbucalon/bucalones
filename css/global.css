@@ -9,9 +9,7 @@
 
 html {
   font-size: 62.5%;
-  font-family:
-    Consolas, 'Andale Mono', 'Lucida Console',
-    'Courier New', monospace;
+  font-family: 'IM Fell English SC', serif;
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -229,7 +227,7 @@ html.is-loading body {
     opacity 0.2s ease,
     transform 0.2s ease;
 
-  z-index: 9999;
+  z-index: 999999999999999;
 }
 
 .tooltip-global.show {
@@ -393,7 +391,7 @@ button,
 a,
 [role='button'] {
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease-in-out;
+  transition: 0.1s ease;
 }
 
 /* --------------------------------------------------

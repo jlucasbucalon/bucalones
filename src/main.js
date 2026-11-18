@@ -71,7 +71,7 @@ export const animated = {
 
   fade: {
     enabled: true,
-    duration: 300,
+    duration: 70,
     useTranslate: true,
     translateValue: '5px',
   },
