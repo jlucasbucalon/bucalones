@@ -44,16 +44,8 @@ body {
   position: relative;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -100;
-  pointer-events: none;
-
-  width: 100%;
-  min-height: 100%;
-
+html,
+body {
   background:
     /* manchas suaves de envelhecimento */
     radial-gradient(
@@ -106,6 +98,16 @@ body::before {
   opacity: 1;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -100;
+  pointer-events: none;
+  width: 100%;
+  min-height: 100%;
+}
+
 #nexo-loading {
   position: fixed;
   inset: 0;
@@ -142,7 +144,6 @@ body::before {
   padding: 3.2rem 4rem;
   border: 1px solid rgba(117, 76, 35, 0.55);
   border-radius: 0.6rem;
-  background: rgba(255, 248, 231, 0.3);
   box-shadow:
     0 0 0 5px rgba(117, 76, 35, 0.08),
     0 1.8rem 5rem rgba(52, 33, 13, 0.16);
@@ -152,8 +153,6 @@ body::before {
   display: block;
   width: 8rem;
   height: 8rem;
-  color: #8a5a20;
-  filter: drop-shadow(0 0 0.8rem rgba(177, 129, 55, 0.45));
   animation: nexo-loading-spin 1.8s linear infinite;
 }
 
@@ -266,14 +265,14 @@ img[src] {
 
 a[target='_blank']::after,
 [data-link][target='_blank']::after {
-  font-size: 0.75em;
+  font-size: 0.75rem;
   margin-left: 4px;
 }
 
 a[download]::after,
 [data-link][download]::after {
   content: '⬇';
-  font-size: 0.75em;
+  font-size: 0.75rem;
   margin-left: 4px;
 }
 
@@ -311,6 +310,10 @@ my-icon {
   mask-size: contain;
 
   transform-origin: center center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   transition:
     color 0.2s ease-in-out,
     transform 0.2s ease,
@@ -328,10 +331,6 @@ my-icon {
 /* --------------------------------------------------
    RESET
 -------------------------------------------------- */
-p {
-  font-size: large !important;
-}
-
 p,
 b,
 img,
@@ -399,16 +398,18 @@ a,
 -------------------------------------------------- */
 
 @media (max-width: 800px) {
-  html {
-    font-size: 70%;
-  }
-
   body {
     padding: 20px 3%;
   }
 
   img {
     contain: content;
+  }
+}
+
+@media (max-width: 500px) {
+  html {
+    font-size: 70% !important;
   }
 }
 

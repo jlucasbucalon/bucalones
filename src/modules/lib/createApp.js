@@ -16,17 +16,20 @@ export function createApp({ childrens, config, root }) {
         root,
       })
 
-      document.addEventListener('spa:pageLoaded', async () => {
-        try {
-          await loadModels(document, config)
-          await loadAllComponents(document)
-        } catch (error) {
-          console.error(
-            '[App] Falha ao preparar os componentes da página:',
-            error
-          )
+      document.addEventListener(
+        'spa:pageLoaded',
+        async () => {
+          try {
+            await loadModels(document, config)
+            await loadAllComponents(document)
+          } catch (error) {
+            console.error(
+              '[App] Falha ao preparar os componentes da página:',
+              error
+            )
+          }
         }
-      })
+      )
 
       await router.init()
 

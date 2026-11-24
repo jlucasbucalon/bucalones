@@ -1,7 +1,340 @@
-<section class="space">
-  <h1>Sobre Lucas Bucalon e O Bucalonês</h1>
+<style>
+  .title_about {
+    margin: 50px auto;
+    text-align: center;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 20px 0;
+
+    p {
+      margin-top: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .link_about {
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+
+    p {
+      font-size: 2rem;
+    }
+  }
+
+  .faq_about {
+    margin-bottom: 50px;
+
+    .faqbox_about {
+      margin-top: 20px;
+      display: flex;
+      border: 2px solid var(--color-theme);
+      border-radius: 10px;
+      justify-content: center;
+
+      h2 {
+        margin-bottom: 20px;
+      }
+    }
+
+    .perguntas_about {
+      width: 50%;
+      padding: 15px;
+    }
+
+    .respostas_about {
+      width: 50%;
+      padding: 15px;
+    }
+
+    #lista-perguntas li {
+      margin-bottom: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+      border-bottom: 1px solid var(--color-theme);
+      border-left: 1px solid var(--color-theme);
+      border-right: 1px solid var(--color-theme);
+      border-radius: 10px;
+      padding: 5px 0 5px 10px;
+    }
+
+    #lista-perguntas li:hover {
+      transform: translateX(5px);
+    }
+
+    #lista-perguntas li.ativa {
+      font-weight: bold;
+    }
+
+    #campo-resposta {
+      resize: none;
+      width: 100%;
+      height: 100%;
+      color: var(--color-theme);
+      background-color: var(--bg-color);
+      border-radius: 10px;
+      padding: 15px;
+      font-size: large;
+    }
+
+    #campo-resposta::placeholder {
+      color: var(--color-theme);
+      font-style: italic;
+    }
+  }
+
+  .mask_title {
+    display: flex;
+    align-items: center;
+
+    h2 {
+      width: 100%;
+    }
+
+    hr {
+      width: 100%;
+      height: 2px;
+      background-color: black;
+    }
+  }
+
+  .autor_about {
+    margin-bottom: 50px;
+
+    .box_autor {
+      display: flex;
+      border: 2px solid var(--color-theme);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .title_autor {
+      width: 55%;
+      text-align: left;
+
+      li {
+        margin-bottom: 20px;
+        p {
+          margin-left: 10px;
+          font-weight: 100;
+        }
+      }
+    }
+
+    .image_autor {
+      max-width: 45%;
+      margin-right: 20px;
+      background-color: var(--color-theme);
+      border-radius: 10px;
+
+      img {
+        min-width: 100%;
+        max-height: 95%;
+        border-radius: 10px;
+        border: 1px solid var(--color-theme);
+      }
+    }
+  }
+
+  @media (max-width: 500px) {
+    .faqbox_about {
+      flex-direction: column;
+
+      .perguntas_about {
+        width: 100%;
+      }
+
+      .respostas_about {
+        width: 100%;
+
+        #campo-resposta {
+          min-height: 300px;
+        }
+      }
+    }
+
+    .box_autor {
+      flex-direction: column;
+    }
+
+    .title_autor {
+      min-width: 100%;
+    }
+
+    .image_autor {
+      min-width: 60%;
+      margin-right: 0;
+      margin-bottom: 10px;
+    }
+  }
+</style>
+
+<section class="title_about">
+  <h2>Sobre o Bucalonês</h2>
   <p>
-    O Bucalonês é um projeto independente de criação de um
-    universo de fantasia, desenvolvido por Lucas Bucalon.
+    O Bucalonês é um universo de fantasia original,<br
+      class="desk"
+    />
+    criado do zero de forma independente.
   </p>
 </section>
+
+<section class="faq_about">
+  <div class="mask_title">
+    <hr />
+    <h2>Curiosidades</h2>
+    <hr />
+  </div>
+
+  <div class="faqbox_about">
+    <div class="perguntas_about">
+      <h2>Escolha o que quer saber</h2>
+      <ul id="lista-perguntas">
+        <li
+          data-resposta="O nome 'Bucalonês' vem de um trocadilho com o sobrenome do autor, que é 'Bucalon'. A ideia é brincar com a sonoridade, como se fossem os habitantes de um lugar, fazendo ligação com o local onde reside o universo do autor."
+        >
+          <p>Qual é a origem do nome "Bucalonês"?</p>
+        </li>
+
+        <li
+          data-resposta="Me inspiro muito em filmes e séries como Harry Potter, Game of Thrones, As Crônicas de Nárnia, Star Wars e Grimm. Nos jogos, bebo muito de fontes como The Witcher, The Elder Scrolls, Horizon e God of War. Além disso, gosto muito de animes como Naruto, One Piece, Dragon Ball, Black Clover, Demon Slayer e Shangri-La Frontier."
+        >
+          <p>Quais são as fontes de sua inspiração?</p>
+        </li>
+
+        <li
+          data-resposta="Novas histórias serão lançadas conforme o universo for se desenvolvendo. Porém, as notas, lendas, mapas e o bestiário receberão atualizações com muito mais frequência."
+        >
+          <p>Como se seguirá a continuidade do universo?</p>
+        </li>
+
+        <li
+          data-resposta="Na literatura, de longe é J.R.R. Tolkien e toda a sua obra. Como livro de cabeceira, a Bíblia, pois é o que mais leio. Além disso, procuro ter muitas referências científicas modernas de diversas áreas, e a história da humanidade desde o início até o que vemos hoje, e mergulhar em suas mitologias, culturas e conflitos."
+        >
+          <p>Quais são as suas principais referências?</p>
+        </li>
+        <li
+          data-resposta="Bom, desde criança eu costumava me imaginar dentro dos desenhos e filmes que assistia, criando um personagem meu para fazer parte de cada história. Com o tempo, essa brincadeira cresceu e acabei criando o meu próprio mundo."
+        >
+          <p>Como surgiu a ideia do seu universo?</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="respostas_about">
+      <textarea
+        id="campo-resposta"
+        readonly
+        placeholder="Clique em uma pergunta ao lado para revelar a resposta..."
+      ></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="autor_about">
+  <div class="mask_title">
+    <hr />
+    <h2>Quem é o autor ?</h2>
+    <hr />
+  </div>
+  <div class="box_autor">
+    <div class="image_autor">
+      <img
+        data-image="lucas"
+        alt="Lucas Bucalon, criador do projeto O Bucalonês"
+      />
+    </div>
+
+    <ul class="title_autor">
+      <li>
+        <h3>Nome:</h3>
+        <p>João Lucas Bucalon</p>
+      </li>
+      <li>
+        <h3>Descrição:</h3>
+        <p>
+          Para mim, a escrita começou como um hobby, mas meu
+          sonho é levar este projeto muito mais além. Depois
+          de adulto, comecei a organizar minhas ideias de
+          infância e, hoje, estou canonizando cada uma delas
+          para dar origem ao meu próprio universo.
+          Atualmente trabalho na área de tecnologia e quero
+          trazer essa bagagem para a minha obra. Meu
+          objetivo é dar estrutura e detalhes ao meu mundo
+          com a minha cosmovisão de adulto, mas sem nunca
+          deixar de fantasiá-los com a minha imaginação de
+          criança.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="link_about">
+  <div class="mask_title">
+    <hr />
+    <h2>Redes sociais do autor</h2>
+    <hr />
+  </div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}'
+  ></div>
+</section>
+
+<script>
+  ;(function () {
+    if (window.__aboutFaqBound) return
+    window.__aboutFaqBound = true
+    let intervaloDigitacao
+    document.addEventListener('click', (e) => {
+      const item = e.target.closest('#lista-perguntas li')
+      if (!item) return
+      const campoResposta = document.getElementById(
+        'campo-resposta'
+      )
+      if (!campoResposta) return
+      document
+        .querySelectorAll('#lista-perguntas li')
+        .forEach((p) => p.classList.remove('ativa'))
+      item.classList.add('ativa')
+      const textoResposta =
+        item.getAttribute('data-resposta') || ''
+      clearInterval(intervaloDigitacao)
+      campoResposta.value = ''
+      let i = 0
+      intervaloDigitacao = setInterval(() => {
+        if (i < textoResposta.length) {
+          campoResposta.value += textoResposta.charAt(i)
+          i++
+        } else {
+          clearInterval(intervaloDigitacao)
+        }
+      }, 20)
+    })
+  })()
+</script>

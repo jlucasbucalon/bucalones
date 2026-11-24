@@ -6,10 +6,29 @@
     display: block;
   }
 
+  p,
+  i,
+  u,
+  h1,
+  h2,
+  h3,
+  a {
+    font-weight: 600;
+    color: var(--color-theme);
+  }
+
+  i,
+  u,
+  a,
+  p {
+    font-size: large;
+  }
+
   --white-black: white;
   --track-bg: #ffffff;
   --color-theme: #000000;
   --bg-color: #eacb9a;
+  --hover: cfc7be;
 }
 
 html[data-theme='dark'] {
@@ -52,8 +71,18 @@ br {
   display: none;
 }
 
+.desk {
+  display: block !important;
+}
+
+@media (max-width: 800px) {
+  .tab {
+    display: block;
+  }
+}
+
 @media (max-width: 500px) {
-  br {
+  .cel {
     display: block;
   }
 }

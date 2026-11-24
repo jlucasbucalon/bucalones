@@ -22,6 +22,9 @@ export const imageMap = {
     sizes:
       '(max-width: 500px) 250px, (max-width: 800px) 35vw, 21vw',
   },
+  lucas: {
+    src: '/constant/images/lucas.webp',
+  },
 }
 
 export const linkMap = {}
@@ -143,5 +146,14 @@ export const iconMap = {
   },
   armor: {
     src: '/constant/icons/armor.gif',
+  },
+  git: {
+    src: '/constant/icons/github.svg',
+  },
+  in: {
+    src: '/constant/icons/linkedin.svg',
+  },
+  face: {
+    src: '/constant/icons/facebook.svg',
   },
 }

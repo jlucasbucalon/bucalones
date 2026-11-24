@@ -1,0 +1,39 @@
+<style>
+  .link_box {
+    display: flex;
+    border-radius: 10px;
+    border: 2px solid var(--color-theme);
+    justify-content: center;
+    align-items: center;
+
+    a {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      align-items: center;
+      padding: 15px;
+      border-radius: 10px;
+
+      my-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+    }
+
+    a:hover {
+      background-color: var(--white-black);
+    }
+  }
+</style>
+
+<div class="link_box">
+  <a
+    href="{{url}}"
+    target="_blank"
+    data-tooltip="{{tooltip}}"
+  >
+    <my-icon data-icon="{{icon}}"></my-icon>
+    <p>{{text}}</p>
+    <p>{{sinal}}</p>
+  </a>
+</div>

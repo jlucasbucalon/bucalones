@@ -71,8 +71,8 @@ window.Components['effect-marauders'] = (function () {
       name: 'Harry Potter',
     },
     {
-      id: 'albus-dumbledore',
-      name: 'Albus Dumbledore',
+      id: 'alvo-dumbledore',
+      name: 'Alvo Dumbledore',
     },
     {
       id: 'severus-snape',
@@ -521,7 +521,10 @@ window.Components['effect-marauders'] = (function () {
 
     const nextWidth = rect.width || window.innerWidth
     const nextHeight = rect.height || window.innerHeight
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2)
+    const nextDpr = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    )
     const changed =
       nextWidth !== width ||
       nextHeight !== height ||
@@ -1514,9 +1517,10 @@ window.Components['effect-marauders'] = (function () {
       footprints = []
     }
 
-    animationId = config.animated && !document.hidden
-      ? requestAnimationFrame(render)
-      : null
+    animationId =
+      config.animated && !document.hidden
+        ? requestAnimationFrame(render)
+        : null
   }
 
   // ==================================================

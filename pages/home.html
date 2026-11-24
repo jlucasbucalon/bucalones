@@ -1,7 +1,135 @@
-<section class="space">
-  <h1>O Bucalonês: um universo de fantasia original</h1>
+<style>
+  .title_home {
+    margin: 50px auto;
+    text-align: center;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 20px 0;
+
+    p {
+      margin-top: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .link_home {
+    margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+
+    p {
+      font-size: 2rem;
+    }
+  }
+
+  .mask_title {
+    display: flex;
+    align-items: center;
+
+    h2 {
+      width: 100%;
+    }
+
+    hr {
+      width: 100%;
+      height: 2px;
+      background-color: black;
+    }
+  }
+</style>
+
+<section class="title_home">
+  <h2>Bem-vindo(a) à página de links</h2>
+
   <p>
-    Um projeto autoral de Lucas Bucalon para criar um universo
-    de fantasia do zero e compartilhar essa jornada.
+    Esta é a página inicial do site.<br class="cel" />
+    Aqui você encontra acesso a toda a rede<br
+      class="desk"
+    />
+    onde este universo chegou.
   </p>
+</section>
+
+<section class="link_home">
+  <div class="mask_title">
+    <hr />
+    <h2>Redes sociais</h2>
+    <hr />
+  </div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Instagram", "icon":"instagram", "url":"https://instagram.com/bucalones", "tooltip":"Instagram", "sinal":"⇗"}'
+  ></div>
+  <div
+    data-component="Link"
+    data-props='{"text":"TikTok", "icon":"tiktok", "url":"https://tiktok.com/@bucalones", "tooltip":"TikTok", "sinal":"⇗"}'
+  ></div>
+  <div
+    data-component="Link"
+    data-props='{"text":"Youtube", "icon":"youtube", "url":"https://youtube.com/@bucalones", "tooltip":"Youtube", "sinal":"⇗"}'
+  ></div>
+</section>
+
+<section class="link_home">
+  <div class="mask_title">
+    <hr />
+    <h2>Redes sociais do autor</h2>
+    <hr />
+  </div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}'
+  ></div>
+</section>
+
+<section class="link_home">
+  <div class="mask_title">
+    <hr />
+    <h2>Navegação Interna</h2>
+    <hr />
+  </div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Mais sobre o Bucalonês", "icon":"about2", "url":"/perfil", "tooltip":"Perfil", "sinal":"⇌"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Explore o univero", "icon":"book2", "url":"/livro", "tooltip":"Livro", "sinal":"⇌"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Conheça a nossa loja", "icon":"shop2", "url":"/mercador", "tooltip":"Loja", "sinal":"⇌"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Fique atualizado", "icon":"blog2", "url":"/quadro", "tooltip":"Novidades", "sinal":"⇌"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Participar do jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
+  ></div>
 </section>
