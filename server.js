@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000
 
 app.use(express.static(path.join(__dirname)))
 
-app.get('/api/seguidores', (req, res) => {
+app.get('/api/social-stats', (req, res) => {
   const cachePath = path.join(__dirname, 'cache', 'api-contador-seguidores.json')
   if (fs.existsSync(cachePath)) {
     res.type('json').send(fs.readFileSync(cachePath, 'utf8'))
@@ -20,7 +20,7 @@ app.get('/api/seguidores', (req, res) => {
   }
 })
 
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'))
 })
 
