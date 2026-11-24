@@ -20,12 +20,15 @@ app.get('/api/social-stats', (req, res) => {
   }
 })
 
-app.get('/src/main.js', (req, res) => {
-  res.type('application/javascript')
-  res.sendFile(path.join(__dirname, 'src', 'main.js'))
-})
-
 app.use((req, res) => {
+  if (
+    req.method !== 'GET' ||
+    path.extname(req.path) ||
+    req.path.startsWith('/api/')
+  ) {
+    return res.sendStatus(404)
+  }
+
   res.sendFile(path.join(__dirname, 'index.html'))
 })
 
