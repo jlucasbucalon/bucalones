@@ -1,11 +1,15 @@
 {
   "version": 2,
+  "build": {
+    "command": "npm run build",
+    "outputDirectory": "dist"
+  },
   "builds": [
     {
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": "{index.html,robots.txt,src/**,css/**,components/**,pages/**,constant/**,cache/**}"
+        "includeFiles": "{index.html,robots.txt,src/**,css/**,components/**,pages/**,constant/**,cache/**,dist/**}"
       }
     }
   ],
