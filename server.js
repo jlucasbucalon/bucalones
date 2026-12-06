@@ -2,6 +2,15 @@ import express from 'express'
 import path from 'path'
 import fs from 'fs'
 import { fileURLToPath } from 'url'
+import dotenv from 'dotenv'
+
+import {
+  updateCache,
+  isCacheStale,
+  readCache,
+} from './src/modules/core/social-stats.js'
+
+dotenv.config()
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -9,15 +18,54 @@ const __dirname = path.dirname(__filename)
 const app = express()
 const PORT = process.env.PORT || 3000
 const isDev = process.env.NODE_ENV === 'development'
+const REFRESH_SECRET_TOKEN = process.env.REFRESH_SECRET_TOKEN
 
-app.get('/api/social-stats', (req, res) => {
-  const cachePath = path.join(__dirname, 'cache', 'api-contador-seguidores.json')
-  if (fs.existsSync(cachePath)) {
-    res.type('json').send(fs.readFileSync(cachePath, 'utf8'))
-  } else {
-    res.status(404).json({ error: 'cache not found' })
+// --------------------------------------------------
+// GET /api/social-stats — Retorna cache, atualiza se estiver desatualizado
+// --------------------------------------------------
+
+app.get('/api/social-stats', async (req, res) => {
+  const cache = readCache()
+
+  if (cache && !isCacheStale(cache)) {
+    return res.type('json').send(JSON.stringify(cache))
+  }
+
+  // Cache está desatualizado ou não existe: tenta atualizar
+  try {
+    const updated = await updateCache()
+    return res.type('json').send(JSON.stringify(updated))
+  } catch (error) {
+    // Se falhar completamente, serve o cache antigo se existir
+    if (cache) {
+      return res.type('json').send(JSON.stringify(cache))
+    }
+    return res.status(500).json({ error: 'cache not available' })
   }
 })
+
+// --------------------------------------------------
+// POST /api/social-stats/refresh — Força atualização do cache (protegido)
+// --------------------------------------------------
+
+app.post('/api/social-stats/refresh', (req, res) => {
+  const authHeader = req.headers['authorization']
+  const expected = `Bearer ${REFRESH_SECRET_TOKEN}`
+
+  if (!REFRESH_SECRET_TOKEN || authHeader !== expected) {
+    return res.status(401).json({ error: 'unauthorized' })
+  }
+
+  updateCache()
+    .then((cache) => res.type('json').send(JSON.stringify(cache)))
+    .catch((error) =>
+      res.status(500).json({ error: error.message || 'refresh failed' })
+    )
+})
+
+// --------------------------------------------------
+// DEV: middleware do Vite (pula rotas /api/)
+// --------------------------------------------------
 
 if (isDev) {
   const { createServer: createViteServer } = await import('vite')
