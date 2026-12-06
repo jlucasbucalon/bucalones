@@ -1,66 +1,76 @@
-# Plano: Contador de seguidores — cache e atualização
+# Plano: Corrigir erros 500 no servidor (server.js) na Vercel
 
-## Contexto
+## Erros observados
 
-O frontend (`Profile.html:139`) chama `GET /api/social-stats` a cada 8h. O servidor (`server.js:13`) apenas lê o arquivo `cache/api-contador-seguidores.json` e retorna JSON estático, sem nunca atualizar. O cache está desatualizado desde 05/nov/2026.
+| Erro | Contexto | Provável causa |
+|------|----------|----------------|
+| `(índice):1 500` | Carregamento da página raiz | `dist/` não existe na Vercel → `res.sendFile(path.join(__dirname, 'dist', 'index.html'))` lança ENOENT não capturado |
+| `/favicon.ico 500` | Requisição do favicon | Mesmo problema acima — rota catch-all tenta servir `dist/index.html` que não existe |
+| `net::ERR_BLOCKED_BY_CLIENT` | requisições do Google Translate | Bloqueador de anúncios (ad blocker), não relacionado ao servidor |
 
-## Configuração (`.env`)
+## Problemas identificados no código
 
-| Variável | Valor |
-|----------|-------|
-| `RAPIDAPI_KEY` | `b0993e1668msh761881a06b9c3b9p129ab4jsn765ec14acfe6` |
-| `RAPIDAPI_HOST` | `instagram-statistics-api.p.rapidapi.com` |
-| `INSTAGRAM_URL` | `https://www.instagram.com/bucalones` |
-| `TIKTOK_URL` | `https://www.tiktok.com/@bucalones` |
-| `YOUTUBE_URL` | `https://www.youtube.com/@bucalones` |
-| `PORT` | `3000` |
+### 1. `dist/` não é gerado/deployado na Vercel
+- `.gitignore` ignora `dist/` → não está no repositório
+- `vercel.json` não especifica um build command para gerar `dist/`
+- `package.json` tem `postinstall: npm run build`, mas o Vercel pode não executá-lo com o builder `@vercel/node`
+- Sem `dist/`, o catch-all de produção lança ENOENT → 500
 
-Endpoints RapidAPI disponíveis:
-- `/community` — Perfil por URL (informações completas, inclui seguidores)
-- `/community2` — Perfil por ID
-- `/posts`, `/posts/one`, `/rating/tags`, `/search`, etc.
+### 2. Variáveis de ambiente não definidas na Vercel
+- `.env` está no `.gitignore` → não é enviado para a Vercel
+- `RAPIDAPI_KEY`, `RAPIDAPI_HOST`, `INSTAGRAM_URL`, etc. precisam estar nas configurações do projeto na Vercel
+- Sem essas variáveis, `updateCache()` pode falhar ou retornar valores zerados
 
-## Problemas
+### 3. `__dirname` incorreto em `social-stats.js`
+- Linha 10: `path.dirname(path.resolve())` → `path.resolve()` sem argumentos retorna `process.cwd()`, que na Vercel pode não ser a raiz do projeto
+- Deveria usar `path.dirname(fileURLToPath(import.meta.url))` igual ao `server.js`
 
-1. Cache nunca é atualizado (servidor só lê, nunca escreve)
-2. Dados desatualizados desde 05/nov/2026
-3. Sem verificação de staleness
-4. Sem endpoint de refresh
-5. Rate limit HTTP 429 não tratado
+### 4. Nenhum tratamento de erro global no Express
+- Se `server.js` lançar exceção não capturada em qualquer rota, o resultado é 500 sem corpo útil
 
-## Decisões
+## Decisões de design
 
-1. Criar `src/modules/core/social-stats.js` com `fetchSocialStats(url)` e `updateCache()`
-2. `POST /api/social-stats/refresh` — atualiza o cache, protegido por `Authorization: Bearer <REFRESH_SECRET_TOKEN>`
-3. `GET /api/social-stats` — se cache > 24h, tenta atualizar antes de servir; se falhar (429), serve cache antigo
-4. Usar endpoint `/community?url=<perfil>` para buscar seguidores de cada rede social
+1. **Gerar `dist/` no build da Vercel**: adicionar `"build": {"command": "npm run build"}` nas Build Settings do painel Vercel (ou usar `vercel.json` com config correta se suportado). Como o `vercel.json` usa `@vercel/node`, o build command deve ser configurado no painel da Vercel em Settings → Build & Development Settings.
+
+2. **Definir env vars na Vercel**: adicionar `RAPIDAPI_KEY`, `RAPIDAPI_HOST`, `INSTAGRAM_URL`, `TIKTOK_URL`, `YOUTUBE_URL`, `REFRESH_SECRET_TOKEN`, `CACHE_STALE_HOURS` nas Environment Variables do projeto Vercel.
+
+3. **Corrigir `__dirname` em `social-stats.js`**: usar `fileURLToPath(import.meta.url)` para caminho absoluto correto.
+
+4. **Adicionar middleware de tratamento de erro no Express**: capturar exceções não capturadas e retornar JSON em vez de 500 vazio.
+
+5. **Fallback para favicon**: adicionar rota `GET /favicon.ico` que retorna 204 ou serve o arquivo existente, evitando 500.
 
 ## Tarefas (ordem de execução)
 
-1. Criar `src/modules/core/social-stats.js`:
-   - `fetchSocialStats(url)` — chama `GET https://<RAPIDAPI_HOST>/community?url=<url>` com header `x-rapidapi-key` e `x-rapidapi-host`
-   - `updateCache()` — agrega seguidores de Instagram, TikTok, YouTube; escreve `cache/api-contador-seguidores.json` com `total`, `followers`, `updatedAt`, `lastAttemptAt`, `usageMonth`, `monthlyRefreshes`
-   - Tratamento de HTTP 429: não tentar novamente até o dia seguinte
+1. **Corrigir `src/modules/core/social-stats.js`**:
+   - Alterar linha 10: `const __dirname = path.dirname(fileURLToPath(import.meta.url))`
+   - Importar `fileURLToPath` de `url`
 
-2. Atualizar `server.js`:
-   - Carregar `.env` com `dotenv`
-   - Adicionar `POST /api/social-stats/refresh` com auth `Authorization: Bearer <REFRESH_SECRET_TOKEN>`
-   - Em `GET /api/social-stats`, verificar staleness (>24h) e atualizar automaticamente se necessário
+2. **Corrigir `server.js`**:
+   - Adicionar import de `fileURLToPath` (já existe)
+   - Adicionar middleware de erro no final (após todas as rotas)
+   - Adicionar rota `GET /favicon.ico` retornando 204 No Content
+   - Envolver o catch-all de produção em try/catch para evitar 500 se `dist/index.html` não existir
 
-3. Adicionar ao `.env`: `REFRESH_SECRET_TOKEN` (gerar token aleatório), `CACHE_STALE_HOURS=24`
+3. **Configurar a Vercel**:
+   - No painel da Vercel, ir em Settings → Build & Development Settings
+   - Definir Build Command: `npm run build`
+   - Definir Output Directory: `dist`
+   - Adicionar Environment Variables: `RAPIDAPI_KEY`, `RAPIDAPI_HOST`, `INSTAGRAM_URL`, `TIKTOK_URL`, `YOUTUBE_URL`, `REFRESH_SECRET_TOKEN`, `CACHE_STALE_HOURS`
 
-4. Garantir `.gitignore` já inclui `.env` (já inclui)
+4. **Atualizar `.gitignore`** (opcional): garantir que `dist/` continue ignorado (será gerado no build)
 
-## Pergunta em aberto (confirmar durante implementação)
+## Perguntas em aberto
 
-O formato exato da resposta do endpoint `/community` precisa ser confirmado. Assumir que retorna JSON com campo `followers` (número). Se retornar aninhado (ex: `data.followers`), ajustar o parse em `fetchSocialStats`.
+1. **O Vercel está executando `postinstall: npm run build`?** Se não, o build command deve ser configurado no painel da Vercel.
+2. **As variáveis de ambiente da RapidAPI estão configuradas no painel da Vercel?** Elas não estão no repositório (`.env` é gitignorado).
 
-## Validação
+## Validação esperada
 
 | Teste | Resultado esperado |
 |-------|-------------------|
-| `GET /api/social-stats` | Retorna JSON válido com `total` (soma dos 3 perfis), não HTML |
-| `POST /api/social-stats/refresh` + token válido | Atualiza o cache, retorna sucesso |
-| `POST /api/social-stats/refresh` sem token | Retorna 401 Unauthorized |
-| Cache >24h + GET | Tenta atualizar da RapidAPI; se falhar (429), serve cache antigo |
-| Frontend `total-geral` | Mostra número atualizado, não "Erro" |
+| `GET /` na Vercel | Retorna `index.html` (200), não 500 |
+| `GET /favicon.ico` na Vercel | Retorna 204 ou o arquivo do favicon, não 500 |
+| `GET /api/social-stats` na Vercel | Retorna JSON válido com `total` |
+| `npm run build` local | Gera `dist/` com sucesso |
+| `npm run dev` local | Servidor inicia na porta 3000 sem erros |

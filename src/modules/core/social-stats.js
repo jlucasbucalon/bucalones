@@ -6,8 +6,10 @@
 import axios from 'axios'
 import path from 'path'
 import fs from 'fs'
+import { fileURLToPath } from 'url'
 
-const __dirname = path.dirname(path.resolve())
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY
 const RAPIDAPI_HOST = process.env.RAPIDAPI_HOST

@@ -64,6 +64,14 @@ app.post('/api/social-stats/refresh', (req, res) => {
 })
 
 // --------------------------------------------------
+// Favicon — evita 500 quando navegador solicita /favicon.ico
+// --------------------------------------------------
+
+app.get('/favicon.ico', (req, res) => {
+  res.status(204).end()
+})
+
+// --------------------------------------------------
 // DEV: middleware do Vite (pula rotas /api/)
 // --------------------------------------------------
 
@@ -89,9 +97,22 @@ if (isDev) {
       return res.sendStatus(404)
     }
 
-    res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+    try {
+      res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+    } catch {
+      res.status(404).json({ error: 'not found' })
+    }
   })
 }
+
+// --------------------------------------------------
+// Middleware de erro global — nunca retorna 500 vazio
+// --------------------------------------------------
+
+app.use((err, req, res, next) => {
+  console.error('Erro não tratado:', err)
+  res.status(500).json({ error: 'internal server error' })
+})
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT} (${isDev ? 'dev' : 'prod'})`)
