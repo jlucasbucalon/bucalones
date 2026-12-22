@@ -5,13 +5,15 @@
     "light": {
       "--marauders-ink": "#1e1e1e",
 
-      "--marauders-ribbon-paper": "#e5dfcf",
+      "--marauders-ribbon-paper": "#dfd0ad",
+
+      "--marauders-ribbon-ink": "#49391f",
 
       "--marauders-line-opacity": "0.20",
 
-      "--marauders-architecture-opacity": "0.30",
+      "--marauders-architecture-opacity": "0.36",
 
-      "--marauders-detail-opacity": "0.34",
+      "--marauders-detail-opacity": "0.42",
 
       "--marauders-route-opacity": "0.52",
 
@@ -21,9 +23,9 @@
 
       "--marauders-particle-opacity": "0.13",
 
-      "--marauders-ribbon-opacity": "0.68",
+      "--marauders-ribbon-opacity": "0.84",
 
-      "--marauders-ribbon-text-opacity": "0.86",
+      "--marauders-ribbon-text-opacity": "0.96",
 
       "--marauders-line-width": "0.72",
 
@@ -61,13 +63,15 @@
     "dark": {
       "--marauders-ink": "#f4edd2",
 
-      "--marauders-ribbon-paper": "#292821",
+      "--marauders-ribbon-paper": "#c4ab76",
+
+      "--marauders-ribbon-ink": "#3b2c17",
 
       "--marauders-line-opacity": "0.16",
 
-      "--marauders-architecture-opacity": "0.24",
+      "--marauders-architecture-opacity": "0.29",
 
-      "--marauders-detail-opacity": "0.28",
+      "--marauders-detail-opacity": "0.34",
 
       "--marauders-route-opacity": "0.44",
 
@@ -77,8 +81,8 @@
 
       "--marauders-particle-opacity": "0.1",
 
-      "--marauders-ribbon-opacity": "0.82",
-      "--marauders-ribbon-text-opacity": "0.94",
+      "--marauders-ribbon-opacity": "0.88",
+      "--marauders-ribbon-text-opacity": "0.98",
 
       "--marauders-line-width": "0.72",
 

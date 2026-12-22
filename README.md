@@ -1,42 +1,54 @@
-<!-- NEXO - Página de Apresentação -->
+# O Bucalonês
 
-<h1># SPA</h1>
-<br/>
-<br/>
-<p>
-  A <strong>SPA</strong> construída com HTML, CSS e JavaScript puro, focada na criação de uma biblioteca/framework personalizável para aplicações leves. O projeto inclui otimização via pré-renderização, uma build tool simplificada e um servidor próprio com Node.js e Express para implementar um pseudo-SSR.
-</p>
-<br/>
-    <h2>⚠️ Avisos Importantes</h2>
-    <ul>
-      <li>O desenvolvimento do projeto ocorrerá nos meus momentos livres.</li>
-      <li>Eu serei o único responsável pelo design e pela programação.</li>
-      <li>A criação do site está semdo criada com a minha propria biblioteca/framework.</li>
-    </ul>
-    <br />
-    <h2>🛠️ Tecnologias e Ferramentas</h2>
-    <ul>
-      <li>
-        <strong>HTML, CSS, JavaScript</strong> (todas as linguagens utilizadas
-        sem frameworks ou bibliotecas)
-      </li>
-      <li>
-        <strong>VS Code, GitHub</strong> (para codificação, controle de
-        versão)
-      </li>
-       <li>
-        <strong>Estou ultilizando uma Biblioteca SPA com um Framework criados por mim mesmo</strong> (para criação e base do projeto)
-      </li>
-    </ul>
-    <br />
-    <h2>⏳ Futuramente</h2>
-    <ul>
-    <li>Desenvolverei um cms para gerenciar o site.</li>
-    <li>O projeto será automatizado.</li>
-    <li>E sera implementado APIs de escalabilidade e segurança.</li>
-    <li>E terá vinculação com canais de venda, midias e outros serviços.</li>
-    </ul>
-# bucalones
-# bucalones
-# bucalones
-# bucalones
+Site SPA autoral feito com HTML, CSS e JavaScript, usando o framework próprio do projeto. O Vite fornece o servidor de desenvolvimento e a compilação de produção; Express mantém a API do site.
+
+## Requisitos
+
+- Node.js e npm
+- Dependências instaladas com `npm install`
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run dev
+```
+
+O comando inicia o Express com o middleware do Vite, disponibilizando o site com HMR e mantendo as rotas `/api` no mesmo servidor. O servidor usa a porta `3000` por padrão.
+
+## Build e execução de produção
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run preview` serve o conteúdo compilado por meio do Express e também disponibiliza a API. Para executar em produção, use `npm start` depois do build.
+
+O build gera os arquivos da aplicação em `dist/`. Como o SPA carrega páginas HTML, layouts, modelos e assets por URL durante a execução, o Vite preserva os diretórios `pages/`, `components/` e `constant/` dentro do build com seus caminhos relativos.
+
+## API
+
+- `GET /api/social-stats` retorna as estatísticas sociais armazenadas em cache e tenta atualizá-las quando necessário.
+- `POST /api/social-stats/refresh` força a atualização e exige `Authorization: Bearer <REFRESH_SECRET_TOKEN>`.
+
+Configure `REFRESH_SECRET_TOKEN` no ambiente do servidor para habilitar a rota de atualização protegida. Não versionar segredos ou o arquivo `.env`.
+
+### Cache em produção
+
+Localmente, sem Redis configurado, o contador é lido e atualizado em `cache/api-contador-seguidores.json`. Em funções serverless da Vercel, esse arquivo é apenas um fallback de leitura: alterações no filesystem da função não são persistentes. Para manter os valores atualizados entre execuções, configure um banco Redis compatível com a API REST da Upstash usando:
+
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+
+Com essas variáveis, Redis guarda o valor atual e o JSON versionado continua como fallback. Se o Redis estiver indisponível, a API serve o JSON e não dispara novas consultas externas na Vercel. Sem Redis configurado na Vercel, o contador também continua sendo servido do JSON, mas não será atualizado.
+
+## Estrutura principal
+
+- `src/`: runtime do SPA, roteador, carregadores e módulos do framework próprio.
+- `pages/`: templates HTML das rotas.
+- `components/`: layouts e modelos carregados pelo runtime.
+- `constant/`: imagens e ícones estáticos.
+- `css/`: estilos globais e da aplicação.
+- `server.js`: integração Express, API e servidor de desenvolvimento/produção.
+- `vite.config.js`: configuração do Vite e preservação dos arquivos carregados em runtime.

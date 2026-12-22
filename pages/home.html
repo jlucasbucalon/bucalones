@@ -1,10 +1,10 @@
 <style>
   .title_home {
-    margin: 50px auto;
-    text-align: center;
-    border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 20px 0;
+    margin: 0 auto 40px;
+    width: 98%;
+    border-left: 2px solid var(--color-theme);
+    border-right: 2px solid var(--color-theme);
+    padding: 40px 0;
 
     p {
       margin-top: 20px;
@@ -38,7 +38,262 @@
       background-color: black;
     }
   }
+
+  /* Container da torre */
+  .torre {
+    padding: 20px 0 0 0;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Fileira das ameias: |-|_|-|_|-|_|-| */
+  .ameias {
+    width: 98%;
+    height: 44px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  /* Merlão (parte alta |-|) com cantos superiores arredondados */
+  .merlao {
+    width: 60px;
+    height: 50px;
+    border: 2px solid var(--color-theme);
+    border-bottom: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+  }
+
+  /* Cova (vão baixo _) */
+  .cova {
+    flex: 1;
+    height: 20px;
+    border-top: 2px solid var(--color-theme);
+  }
+
+  .cornija {
+    width: 100%;
+    height: 50px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+  }
+
+  /* Container da bandeira */
+  #bandeiraCanvas {
+    position: absolute;
+    top: 40px;
+    left: 50.5%;
+    transform: translateX(0);
+    display: block;
+    width: 200px !important;
+    height: 100px !important;
+    z-index: 5;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* Mastro */
+  .mastro {
+    position: relative;
+    z-index: 2;
+    width: 8px;
+    height: 150px;
+    border: 2px solid var(--color-theme);
+    bottom: 0px;
+    top: 26px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  /* Orbe no topo */
+  .mastro::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+  }
+
+  .base-torre {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 98%;
+    height: 204px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-top: 0;
+    border-bottom: 0;
+    border-left: 2px solid var(--color-theme);
+    border-right: 2px solid var(--color-theme);
+  }
+
+  .janela-torre {
+    position: absolute;
+    top: 8px;
+    left: 35%;
+    z-index: 1;
+    width: 60px;
+    height: 52px;
+    transform: translateX(-50%);
+    border: 2px solid var(--color-theme);
+    border-radius: 30px 30px 2px 2px;
+    box-shadow: 0 4px 0 -1px var(--color-theme);
+  }
+
+  .janela-torre::before {
+    content: '';
+    position: absolute;
+    inset: 5px 5px 3px;
+    border: 2px solid var(--color-theme);
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    pointer-events: none;
+  }
+
+  .janela-torre::after {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 17px;
+    left: 5px;
+    border-top: 2px solid var(--color-theme);
+  }
+
+  .janela-torre__divisao {
+    position: absolute;
+    top: 6px;
+    bottom: 0;
+    left: 50%;
+    border-left: 2px solid var(--color-theme);
+  }
+
+  .porta-torre {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: clamp(84px, 17vw, 120px);
+    height: 132px;
+    transform: translateX(50%);
+    border: 2px solid var(--color-theme);
+    border-bottom: 0;
+    border-radius: 62px 62px 0 0;
+  }
+
+  .porta-torre::before {
+    content: '';
+    position: absolute;
+    inset: 8px 8px 0;
+    border: 2px solid var(--color-theme);
+    border-bottom: 0;
+    border-radius: 54px 54px 0 0;
+    pointer-events: none;
+  }
+
+  .porta-torre::after {
+    content: '';
+    position: absolute;
+    inset: 27px 12px 8px;
+    border-radius: 40px 40px 0 0;
+    background:
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        12% 14% / 28% 1px no-repeat,
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        58% 23% / 34% 1px no-repeat,
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        25% 38% / 23% 1px no-repeat,
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        8% 53% / 36% 1px no-repeat,
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        55% 68% / 29% 1px no-repeat,
+      linear-gradient(
+          var(--color-theme),
+          var(--color-theme)
+        )
+        20% 83% / 25% 1px no-repeat;
+
+    pointer-events: none;
+  }
+
+  .porta-torre__puxador {
+    position: absolute;
+    top: 60%;
+    left: 75%;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+  }
+
+  .borda_baixo {
+    width: 100%;
+    height: 40px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    margin: 0 auto 40px;
+  }
 </style>
+
+<div class="torre">
+  <div class="bandeira-container">
+    <div class="mastro"></div>
+
+    <canvas
+      id="bandeiraCanvas"
+      width="180"
+      height="80"
+    ></canvas>
+  </div>
+
+  <!-- Ameias -->
+  <div class="ameias">
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+    <div class="cova"></div>
+    <div class="merlao"></div>
+  </div>
+
+  <!-- Borda -->
+  <div class="cornija"></div>
+</div>
 
 <section class="title_home">
   <h2>Bem-vindo(a) à página de links</h2>
@@ -133,3 +388,220 @@
     data-props='{"text":"Participar do jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
   ></div>
 </section>
+
+<section class="link_home">
+  <div class="mask_title">
+    <hr />
+    <h2>Ações do Site</h2>
+    <hr />
+  </div>
+
+  <div
+    data-component="Link2"
+    data-props='{"text":"Compartilhar", "icon":"share", "tooltip":"Compartilhar", "sinal":"⇎"}'
+  ></div>
+
+  <div
+    data-component="Link"
+    data-props='{"text":"Doação", "icon":"help", "url":"https://livepix.gg/bucalones", "tooltip":"Doar", "sinal":"⇎"}'
+  ></div>
+</section>
+
+<div class="base-torre" aria-hidden="true">
+  <div class="janela-torre">
+    <span class="janela-torre__divisao"></span>
+  </div>
+  <div class="porta-torre">
+    <span class="porta-torre__puxador"></span>
+  </div>
+</div>
+<div class="borda_baixo"></div>
+
+<script>
+  ;(() => {
+    window.__bucalonesHomeFlag?.destroy()
+
+    const canvas = document.getElementById('bandeiraCanvas')
+    if (!canvas) return
+
+    const ctx = canvas.getContext('2d')
+    const container = canvas.closest('.bandeira-container')
+    if (!ctx || !container) return
+
+    let t = 0
+    let rajadaVento = 1.0
+    let animationFrame = null
+
+    function getThemeColor() {
+      return (
+        getComputedStyle(document.documentElement)
+          .getPropertyValue('--color-theme')
+          .trim() || '#000'
+      )
+    }
+
+    function handleMouseEnter() {
+      rajadaVento = 1.8
+    }
+
+    const controller = {
+      destroy() {
+        if (animationFrame !== null) {
+          cancelAnimationFrame(animationFrame)
+          animationFrame = null
+        }
+
+        container.removeEventListener(
+          'mouseenter',
+          handleMouseEnter
+        )
+
+        if (window.__bucalonesHomeFlag === controller) {
+          delete window.__bucalonesHomeFlag
+        }
+      },
+    }
+
+    window.__bucalonesHomeFlag = controller
+    container.addEventListener(
+      'mouseenter',
+      handleMouseEnter
+    )
+
+    function desenharBandeira() {
+      if (!canvas.isConnected) {
+        controller.destroy()
+        return
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      t += 0.055 * rajadaVento
+      rajadaVento += (1.0 - rajadaVento) * 0.03
+
+      const comp = 135
+      const alt = 48
+      const baseY = 16
+      const raio = 10
+
+      function onda(x) {
+        const fator = x / comp
+        return (
+          Math.sin(x * 0.055 - t) * (6.5 * fator) +
+          Math.cos(x * 0.11 - t * 1.4) * (2.0 * fator)
+        )
+      }
+
+      ctx.strokeStyle = getThemeColor()
+      ctx.lineWidth = 2
+      ;[baseY + 8, baseY + alt - 8].forEach((ry) => {
+        ctx.beginPath()
+        ctx.arc(2, ry, 3, 0, Math.PI * 2)
+        ctx.stroke()
+      })
+
+      ctx.beginPath()
+      ctx.strokeStyle = getThemeColor()
+      ctx.lineWidth = 2
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+
+      ctx.moveTo(4, baseY + raio)
+      ctx.quadraticCurveTo(
+        4,
+        baseY,
+        4 + raio,
+        baseY + onda(raio)
+      )
+
+      for (let x = 4 + raio; x <= comp - raio; x += 3) {
+        ctx.lineTo(x, baseY + onda(x))
+      }
+
+      const yTopFim = baseY + onda(comp)
+      const yBotFim = baseY + alt + onda(comp)
+      const yMeioPonta = (yTopFim + yBotFim) / 2
+
+      ctx.quadraticCurveTo(
+        comp,
+        yTopFim,
+        comp - 2,
+        yTopFim + raio
+      )
+      ctx.lineTo(comp - 14, yMeioPonta)
+      ctx.lineTo(comp - 2, yBotFim - raio)
+      ctx.quadraticCurveTo(
+        comp,
+        yBotFim,
+        comp - raio,
+        yBotFim
+      )
+
+      for (let x = comp - raio; x >= 4 + raio; x -= 3) {
+        ctx.lineTo(x, baseY + alt + onda(x))
+      }
+
+      ctx.quadraticCurveTo(
+        4,
+        baseY + alt,
+        4,
+        baseY + alt - raio
+      )
+      ctx.closePath()
+      ctx.stroke()
+
+      ctx.beginPath()
+      ctx.strokeStyle = getThemeColor()
+      ctx.lineWidth = 1.2
+      for (let x = 10; x <= comp - 18; x += 4) {
+        const y = baseY + 6 + onda(x)
+        if (x === 10) ctx.moveTo(x, y)
+        else ctx.lineTo(x, y)
+      }
+      ctx.stroke()
+
+      const rx = 44
+      const ry = baseY + alt / 2 + onda(rx)
+      const inclinacao =
+        (onda(rx + 6) - onda(rx - 6)) * 0.08
+
+      ctx.save()
+      ctx.translate(rx, ry)
+      ctx.rotate(inclinacao)
+
+      ctx.strokeStyle = getThemeColor()
+      ctx.lineWidth = 1.8
+      ctx.shadowBlur = 6
+      ctx.beginPath()
+      ctx.moveTo(0, -11)
+      ctx.lineTo(11, 0)
+      ctx.lineTo(0, 11)
+      ctx.lineTo(-11, 0)
+      ctx.closePath()
+      ctx.stroke()
+
+      ctx.beginPath()
+      ctx.arc(0, 0, 3, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.restore()
+
+      ctx.strokeStyle = getThemeColor()
+      ctx.lineWidth = 1.5
+      ;[16, 32].forEach((offsetY) => {
+        ctx.beginPath()
+        for (let x = 72; x <= comp - 20; x += 3) {
+          const y = baseY + offsetY + onda(x)
+          if (x === 72) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        }
+        ctx.stroke()
+      })
+
+      animationFrame = requestAnimationFrame(
+        desenharBandeira
+      )
+    }
+
+    desenharBandeira()
+  })()
+</script>

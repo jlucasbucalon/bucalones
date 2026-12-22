@@ -127,7 +127,7 @@ function setupLazyObserver() {
         }
 
         if (el.dataset.lazy) {
-          import(el.dataset.lazy)
+          import(/* @vite-ignore */ el.dataset.lazy)
             .then((m) => m.init?.(el))
             .catch(() => {})
         }
@@ -161,7 +161,7 @@ export async function lazyLoadRoute() {
   if (!isDOM) return
 
   document.querySelectorAll('[data-lazy]').forEach((el) => {
-    import(el.dataset.lazy)
+    import(/* @vite-ignore */ el.dataset.lazy)
       .then((m) => m.init?.(el))
       .catch(() => {})
   })

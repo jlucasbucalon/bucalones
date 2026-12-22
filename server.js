@@ -4,20 +4,23 @@ import fs from 'fs'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 
-import {
-  updateCache,
-  isCacheStale,
-  readCache,
-} from './src/modules/core/social-stats.js'
-
-dotenv.config()
-
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+dotenv.config({ path: path.join(__dirname, '.env') })
+
+const {
+  updateCache,
+  isCacheStale,
+  readCache,
+} = await import('./src/modules/core/social-stats.js')
+
 const app = express()
 const PORT = process.env.PORT || 3000
-const isDev = process.env.NODE_ENV === 'development'
+const isDev =
+  process.argv.includes('--dev') ||
+  (!process.argv.includes('--production') &&
+    process.env.NODE_ENV === 'development')
 const REFRESH_SECRET_TOKEN = process.env.REFRESH_SECRET_TOKEN
 
 // --------------------------------------------------
@@ -25,10 +28,20 @@ const REFRESH_SECRET_TOKEN = process.env.REFRESH_SECRET_TOKEN
 // --------------------------------------------------
 
 app.get('/api/social-stats', async (req, res) => {
-  const cache = readCache()
+  const { cache, canRefresh } = await readCache()
 
   if (cache && !isCacheStale(cache)) {
     return res.type('json').send(JSON.stringify(cache))
+  }
+
+  if (!canRefresh) {
+    console.warn(
+      '[social-stats] Refresh skipped; persistent cache is unavailable'
+    )
+    if (cache) {
+      return res.type('json').send(JSON.stringify(cache))
+    }
+    return res.status(503).json({ error: 'persistent cache unavailable' })
   }
 
   // Cache está desatualizado ou não existe: tenta atualizar
@@ -48,7 +61,7 @@ app.get('/api/social-stats', async (req, res) => {
 // POST /api/social-stats/refresh — Força atualização do cache (protegido)
 // --------------------------------------------------
 
-app.post('/api/social-stats/refresh', (req, res) => {
+app.post('/api/social-stats/refresh', async (req, res) => {
   const authHeader = req.headers['authorization']
   const expected = `Bearer ${REFRESH_SECRET_TOKEN}`
 
@@ -56,11 +69,21 @@ app.post('/api/social-stats/refresh', (req, res) => {
     return res.status(401).json({ error: 'unauthorized' })
   }
 
-  updateCache()
-    .then((cache) => res.type('json').send(JSON.stringify(cache)))
-    .catch((error) =>
-      res.status(500).json({ error: error.message || 'refresh failed' })
-    )
+  try {
+    const { canRefresh } = await readCache()
+    if (!canRefresh) {
+      return res
+        .status(503)
+        .json({ error: 'persistent cache unavailable' })
+    }
+
+    const cache = await updateCache()
+    return res.type('json').send(JSON.stringify(cache))
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ error: error.message || 'refresh failed' })
+  }
 })
 
 // --------------------------------------------------

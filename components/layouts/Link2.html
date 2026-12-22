@@ -1,0 +1,145 @@
+<style>
+  .link_box {
+    display: flex;
+    border-radius: 10px;
+    border: 2px solid var(--color-theme);
+    justify-content: center;
+    align-items: center;
+
+    button {
+      all: unset;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      align-items: center;
+      padding: 15px;
+      border-radius: 10px;
+      color: inherit;
+      cursor: pointer;
+
+      my-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        color: var(--color-theme);
+      }
+    }
+
+    button:hover {
+      background-color: var(--white-black);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--color-theme);
+      outline-offset: -4px;
+    }
+  }
+</style>
+
+<div class="link_box">
+  <button
+    type="button"
+    data-share-button
+    data-tooltip="{{tooltip}}"
+  >
+    <my-icon data-icon="{{icon}}"></my-icon>
+    <p>{{text}}</p>
+    <p>{{sinal}}</p>
+  </button>
+</div>
+
+<script>
+  ;(() => {
+    if (window.__link2ShareHandler) return
+
+    window.__link2ShareHandler = true
+
+    async function copiarTexto(texto) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(texto)
+          return
+        } catch (error) {
+          console.warn(
+            '[Compartilhar] A API da área de transferência falhou:',
+            error
+          )
+        }
+      }
+
+      if (typeof document.execCommand !== 'function') {
+        throw new Error(
+          'Cópia para a área de transferência indisponível.'
+        )
+      }
+
+      const campo = document.createElement('textarea')
+      campo.value = texto
+      campo.setAttribute('readonly', '')
+      campo.setAttribute('aria-hidden', 'true')
+      campo.style.position = 'fixed'
+      campo.style.left = '-9999px'
+      document.body.appendChild(campo)
+
+      let copiado = false
+      try {
+        campo.select()
+        copiado = document.execCommand('copy')
+      } finally {
+        campo.remove()
+      }
+
+      if (!copiado) {
+        throw new Error(
+          'O navegador não conseguiu copiar o link.'
+        )
+      }
+    }
+
+    document.addEventListener('click', async (event) => {
+      const botao =
+        event.target instanceof Element
+          ? event.target.closest('[data-share-button]')
+          : null
+
+      if (!botao) return
+
+      event.preventDefault()
+
+      const url = window.location.href
+
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({
+            title: document.title || 'O Bucalonês',
+            text: 'Confira esta página de O Bucalonês:',
+            url,
+          })
+          return
+        } catch (error) {
+          if (error?.name === 'AbortError') return
+
+          console.warn(
+            '[Compartilhar] O compartilhamento nativo falhou:',
+            error
+          )
+        }
+      }
+
+      try {
+        await copiarTexto(url)
+        window.alert(
+          'Link copiado para a área de transferência!'
+        )
+      } catch (error) {
+        console.error(
+          '[Compartilhar] Não foi possível compartilhar:',
+          error
+        )
+        window.alert(
+          'Não foi possível compartilhar nem copiar o link. Tente copiar o endereço da página manualmente.'
+        )
+      }
+    })
+  })()
+</script>

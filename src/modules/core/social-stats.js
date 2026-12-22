@@ -5,8 +5,8 @@
 
 import axios from 'axios'
 import path from 'path'
-import fs from 'fs'
 import { fileURLToPath } from 'url'
+import { createCacheStore } from './cache-store.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -14,7 +14,11 @@ const __dirname = path.dirname(__filename)
 const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY
 const RAPIDAPI_HOST = process.env.RAPIDAPI_HOST
 const CACHE_STALE_HOURS = parseInt(process.env.CACHE_STALE_HOURS || '24', 10)
-const CACHE_PATH = path.join(__dirname, 'cache', 'api-contador-seguidores.json')
+const CACHE_PATH = path.resolve(
+  __dirname,
+  '../../../cache/api-contador-seguidores.json'
+)
+const cacheStore = createCacheStore({ cachePath: CACHE_PATH })
 
 const PROFILES = [
   { name: 'instagram', url: process.env.INSTAGRAM_URL },
@@ -35,9 +39,20 @@ const axiosInstance = axios.create({
 // BUSCA SEGUIDORES DE UM PERFIL
 // --------------------------------------------------
 
-export async function fetchSocialStats(profileUrl) {
+export async function fetchSocialStats(
+  profileUrl,
+  client = axiosInstance
+) {
+  if (!RAPIDAPI_KEY || !RAPIDAPI_HOST) {
+    return { success: false, error: 'missing_rapidapi_config' }
+  }
+
+  if (!profileUrl) {
+    return { success: false, error: 'missing_profile_url' }
+  }
+
   try {
-    const response = await axiosInstance.get('/community', {
+    const response = await client.get('/community', {
       params: { url: profileUrl },
     })
 
@@ -65,7 +80,15 @@ export async function fetchSocialStats(profileUrl) {
 // ATUALIZA CACHE COM DADOS DE TODOS OS PERFIS
 // --------------------------------------------------
 
-export async function updateCache() {
+export async function updateCache({
+  fetchProfile = fetchSocialStats,
+  cachePath = CACHE_PATH,
+  delay = 500,
+} = {}) {
+  if (!cacheStore.canRefresh()) {
+    throw new Error('Persistent cache is not configured for Vercel')
+  }
+
   const now = new Date()
   const results = {}
   let total = 0
@@ -79,27 +102,45 @@ export async function updateCache() {
   // Ler cache existente para preservar monthlyRefreshes se não mudou o mês
   let existingCache = {}
   try {
-    if (fs.existsSync(CACHE_PATH)) {
-      existingCache = JSON.parse(fs.readFileSync(CACHE_PATH, 'utf8'))
-      if (existingCache.usageMonth === usageMonth) {
-        monthlyRefreshes = existingCache.monthlyRefreshes || 0
-      }
+    const stored = await cacheStore.read(cachePath)
+    existingCache = stored.cache || {}
+    if (existingCache.usageMonth === usageMonth) {
+      monthlyRefreshes = existingCache.monthlyRefreshes || 0
     }
   } catch {}
 
   for (const profile of PROFILES) {
-    const result = await fetchSocialStats(profile.url)
+    console.info(
+      `[social-stats] Requesting follower stats for ${profile.name}`
+    )
+    const result = await fetchProfile(profile.url)
 
-    if (!result.success && result.status === 429) {
-      rateLimited = true
-      break
+    if (!result.success) {
+      const reason =
+        result.error === 'missing_rapidapi_config'
+          ? 'missing RapidAPI configuration'
+          : result.error === 'missing_profile_url'
+            ? 'missing profile URL'
+            : result.status
+              ? `HTTP ${result.status}`
+              : 'network error'
+      console.warn(
+        `[social-stats] ${profile.name} request failed (${reason})`
+      )
+      throw new Error(
+        `RapidAPI request failed for ${profile.name} (${reason})`
+      )
     }
+
+    console.info(
+      `[social-stats] ${profile.name} request succeeded`
+    )
 
     results[profile.name] = result.followers || 0
     total += result.followers || 0
 
     // Pequena pausa entre requisições para evitar rate limit
-    await new Promise((resolve) => setTimeout(resolve, 500))
+    await new Promise((resolve) => setTimeout(resolve, delay))
   }
 
   monthlyRefreshes += 1
@@ -114,7 +155,7 @@ export async function updateCache() {
     rateLimited,
   }
 
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(cacheData, null, 2))
+  await cacheStore.write(cacheData, cachePath)
 
   return cacheData
 }
@@ -137,11 +178,6 @@ export function isCacheStale(cacheData) {
 // LÊ O CACHE ATUAL
 // --------------------------------------------------
 
-export function readCache() {
-  try {
-    if (fs.existsSync(CACHE_PATH)) {
-      return JSON.parse(fs.readFileSync(CACHE_PATH, 'utf8'))
-    }
-  } catch {}
-  return null
+export async function readCache() {
+  return cacheStore.read()
 }

@@ -4,9 +4,10 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "dev": "vite",
+    "dev": "node server.js --dev",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "node server.js --production",
+    "test": "npm run build && node --test",
     "postinstall": "npm run build",
     "start": "node server.js"
   },

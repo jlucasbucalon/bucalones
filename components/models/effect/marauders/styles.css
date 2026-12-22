@@ -11,7 +11,9 @@
 :root {
   --marauders-ink: #000000;
 
-  --marauders-ribbon-paper: #e5dfcf;
+  --marauders-ribbon-paper: #dfd0ad;
+
+  --marauders-ribbon-ink: #49391f;
 
   --marauders-line-opacity: 0.18;
 
@@ -27,9 +29,9 @@
 
   --marauders-particle-opacity: 0.15;
 
-  --marauders-ribbon-opacity: 1;
+  --marauders-ribbon-opacity: 0.88;
 
-  --marauders-ribbon-text-opacity: 1;
+  --marauders-ribbon-text-opacity: 0.96;
 
   --marauders-line-width: 0.72;
 
@@ -71,7 +73,9 @@
 html[data-theme='dark'] {
   --marauders-ink: #f4edd2;
 
-  --marauders-ribbon-paper: #292821;
+  --marauders-ribbon-paper: #c4ab76;
+
+  --marauders-ribbon-ink: #3b2c17;
 }
 
 /* ==================================================
@@ -163,7 +167,7 @@ html[data-theme='dark'] {
 
   opacity: 0;
 
-  color: var(--marauders-ink);
+  color: var(--marauders-ribbon-ink, var(--marauders-ink));
 
   transform-origin: center center;
 
@@ -191,7 +195,7 @@ html[data-theme='dark'] {
 
   width: 100%;
 
-  height: 100%;
+  height: 38px;
 
   display: flex;
 
@@ -201,34 +205,57 @@ html[data-theme='dark'] {
 
   gap: 18px;
 
-  padding: 0 22px;
+  padding: 0 14px;
 
-  opacity: var(--marauders-ribbon-opacity);
+  opacity: 1;
 
   border-top: 1px solid
     color-mix(
       in srgb,
-      var(--marauders-ink) 24%,
+      var(--marauders-ribbon-ink, var(--marauders-ink)) 55%,
       transparent
     );
 
   border-bottom: 1px solid
     color-mix(
       in srgb,
-      var(--marauders-ink) 24%,
+      var(--marauders-ribbon-ink, var(--marauders-ink)) 55%,
       transparent
     );
 
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--marauders-ink) 2%, transparent)
-      15%,
-    color-mix(in srgb, var(--marauders-ink) 5%, transparent)
-      50%,
-    color-mix(in srgb, var(--marauders-ink) 2%, transparent)
-      85%,
-    transparent 100%
+  background:
+    repeating-linear-gradient(
+      174deg,
+      transparent 0 4px,
+      color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 3%, transparent)
+        4.5px 5px
+    ),
+    radial-gradient(
+      ellipse at 18% 20%,
+      color-mix(in srgb, white 35%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--marauders-ribbon-paper) 96%, white),
+      var(--marauders-ribbon-paper) 52%,
+      color-mix(
+        in srgb,
+        var(--marauders-ribbon-paper) 88%,
+        var(--marauders-ribbon-ink, var(--marauders-ink))
+      )
+    );
+
+  filter: drop-shadow(0 2px 3px rgba(28, 20, 9, 0.2));
+
+  clip-path: polygon(
+    0 8%, 3% 5%, 6% 7%, 9% 3%, 13% 6%, 18% 4%, 23% 7%,
+    28% 4%, 35% 6%, 42% 3%, 49% 6%, 56% 4%, 63% 7%,
+    70% 4%, 78% 6%, 84% 3%, 90% 6%, 94% 4%, 97% 7%,
+    100% 4%, 99% 94%, 95% 91%, 91% 96%, 86% 92%,
+    80% 95%, 73% 91%, 67% 96%, 60% 92%, 54% 95%,
+    47% 91%, 40% 96%, 33% 92%, 26% 95%, 20% 91%,
+    14% 95%, 9% 92%, 5% 96%, 2% 92%, 0 95%
   );
 }
 
@@ -241,14 +268,14 @@ html[data-theme='dark'] {
 
   z-index: -1;
 
-  color: var(--marauders-ink);
+  color: var(--marauders-ribbon-ink, var(--marauders-ink));
 
   opacity: var(--marauders-ribbon-text-opacity);
 
   text-shadow: 0 0 1px
     color-mix(
       in srgb,
-      var(--marauders-ink) 18%,
+      var(--marauders-ribbon-ink, var(--marauders-ink)) 18%,
       transparent
     );
 }
@@ -266,7 +293,7 @@ html[data-theme='dark'] {
 
   opacity: 0.32;
 
-  background: var(--marauders-ink);
+  background: var(--marauders-ribbon-ink, var(--marauders-ink));
 }
 
 /* ==================================================
@@ -278,21 +305,21 @@ html[data-theme='dark'] {
 
   position: absolute;
 
-  inset: 9px 70px;
+  inset: 8px 10px;
 
   border-top: 1px dotted
     color-mix(
       in srgb,
-      var(--marauders-ink) 16%,
+      var(--marauders-ribbon-ink, var(--marauders-ink)) 24%,
       transparent
     );
 
   border-bottom: 1px dotted
     color-mix(
       in srgb,
-      var(--marauders-ink) 16%,
+      var(--marauders-ribbon-ink, var(--marauders-ink)) 24%,
       transparent
     );
 
-  opacity: 0.55;
+  opacity: 0.7;
 }

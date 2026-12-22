@@ -16,7 +16,7 @@ function getObserver() {
         const el = entry.target
 
         if (el.dataset.lazy) {
-          import(el.dataset.lazy)
+          import(/* @vite-ignore */ el.dataset.lazy)
             .then((m) => m.init?.(el))
             .catch(() => {})
         }
@@ -52,7 +52,7 @@ export function lazyLoadRoute() {
   if (!isBrowser) return
 
   document.querySelectorAll('[data-lazy]').forEach((el) => {
-    import(el.dataset.lazy)
+    import(/* @vite-ignore */ el.dataset.lazy)
       .then((m) => m.init?.(el))
       .catch(() => {})
   })

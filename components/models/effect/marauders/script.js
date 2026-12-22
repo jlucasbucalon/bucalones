@@ -199,7 +199,7 @@ window.Components['effect-marauders'] = (function () {
         transform: translateX(-50%) !important;
         background: linear-gradient(
           to bottom,
-          color-mix(in srgb, var(--marauders-ink) 68%, transparent),
+          color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 68%, transparent),
           transparent
         ) !important;
         opacity: 0.65 !important;
@@ -214,7 +214,7 @@ window.Components['effect-marauders'] = (function () {
         width: 4px !important;
         height: 4px !important;
         transform: translateX(-50%) rotate(45deg) !important;
-        border: 1px solid color-mix(in srgb, var(--marauders-ink) 65%, transparent) !important;
+        border: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 65%, transparent) !important;
         background: var(--marauders-ribbon-paper, #e5dfcf) !important;
         box-sizing: border-box !important;
         z-index: -5 !important;
@@ -227,12 +227,17 @@ window.Components['effect-marauders'] = (function () {
         justify-content: center !important;
         box-sizing: border-box !important;
         max-width: 200px !important;
-        height: 32px !important;
-        padding: 0 12px !important;
-        background: color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 92%, transparent) !important;
-        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 62%, transparent) !important;
-        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 62%, transparent) !important;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.14), inset 0 1px 0 color-mix(in srgb, var(--marauders-ink) 12%, transparent) !important;
+        height: 38px !important;
+        padding: 0 14px !important;
+        background:
+          repeating-linear-gradient(174deg, transparent 0 4px, color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 3%, transparent) 4.5px 5px),
+          radial-gradient(ellipse at 18% 20%, color-mix(in srgb, white 35%, transparent), transparent 55%),
+          linear-gradient(180deg, color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 96%, white), var(--marauders-ribbon-paper, #e5dfcf) 52%, color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 88%, var(--marauders-ribbon-ink, var(--marauders-ink)))) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 55%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 55%, transparent) !important;
+        box-shadow: inset 0 1px 0 color-mix(in srgb, white 30%, transparent), inset 0 -2px 3px color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 12%, transparent) !important;
+        filter: drop-shadow(0 2px 3px rgba(28, 20, 9, 0.2)) !important;
+        clip-path: polygon(0 8%, 3% 5%, 6% 7%, 9% 3%, 13% 6%, 18% 4%, 23% 7%, 28% 4%, 35% 6%, 42% 3%, 49% 6%, 56% 4%, 63% 7%, 70% 4%, 78% 6%, 84% 3%, 90% 6%, 94% 4%, 97% 7%, 100% 4%, 99% 94%, 95% 91%, 91% 96%, 86% 92%, 80% 95%, 73% 91%, 67% 96%, 60% 92%, 54% 95%, 47% 91%, 40% 96%, 33% 92%, 26% 95%, 20% 91%, 14% 95%, 9% 92%, 5% 96%, 2% 92%, 0 95%) !important;
         transform: skewX(-1deg) !important;
         white-space: nowrap !important;
       }
@@ -244,8 +249,9 @@ window.Components['effect-marauders'] = (function () {
         right: 7px !important;
         top: 4px !important;
         bottom: 4px !important;
-        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 25%, transparent) !important;
-        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 25%, transparent) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 25%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 25%, transparent) !important;
+        opacity: 0.68 !important;
         pointer-events: none !important;
       }
 
@@ -256,8 +262,8 @@ window.Components['effect-marauders'] = (function () {
         width: 5px !important;
         height: 5px !important;
         transform: translateY(-50%) rotate(45deg) !important;
-        border: 1px solid var(--marauders-ink) !important;
-        background: var(--marauders-ink) !important;
+        border: 1px solid var(--marauders-ribbon-ink, var(--marauders-ink)) !important;
+        background: var(--marauders-ribbon-ink, var(--marauders-ink)) !important;
         box-sizing: border-box !important;
       }
 
@@ -273,7 +279,7 @@ window.Components['effect-marauders'] = (function () {
         position: relative !important;
         display: block !important;
         z-index: -50 !important;
-        color: var(--marauders-ink) !important;
+        color: var(--marauders-ribbon-ink, var(--marauders-ink)) !important;
         font-family: Georgia, "Times New Roman", serif !important;
         font-size: 10px !important;
         font-weight: 600 !important;
@@ -290,24 +296,27 @@ window.Components['effect-marauders'] = (function () {
         position: absolute !important;
         top: 0 !important;
         width: 15px !important;
-        height: 32px !important;
-        background: color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 92%, transparent) !important;
-        border-top: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
-        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
+        height: 38px !important;
+        background:
+          repeating-linear-gradient(174deg, transparent 0 4px, color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 3%, transparent) 4.5px 5px),
+          linear-gradient(180deg, color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 96%, white), var(--marauders-ribbon-paper, #e5dfcf) 52%, color-mix(in srgb, var(--marauders-ribbon-paper, #e5dfcf) 88%, var(--marauders-ribbon-ink, var(--marauders-ink)))) !important;
+        border-top: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 58%, transparent) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 58%, transparent) !important;
         box-sizing: border-box !important;
         z-index: -1 !important;
+        filter: drop-shadow(0 2px 2px rgba(28, 20, 9, 0.16)) !important;
       }
 
       .marauders-map__ribbon-tail--left {
         right: calc(100% - 5px) !important;
         clip-path: polygon(100% 0, 0 50%, 100% 100%) !important;
-        border-left: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
+        border-left: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 58%, transparent) !important;
       }
 
       .marauders-map__ribbon-tail--right {
         left: calc(100% - 5px) !important;
         clip-path: polygon(0 0, 100% 50%, 0 100%) !important;
-        border-right: 1px solid color-mix(in srgb, var(--marauders-ink) 58%, transparent) !important;
+        border-right: 1px solid color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 58%, transparent) !important;
       }
 
       .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-inner {
@@ -607,30 +616,7 @@ window.Components['effect-marauders'] = (function () {
   // ==================================================
 
   function createRoom(seed, x, y, w, h, rotation) {
-    const corners = []
-
-    const hw = w / 2
-    const hh = h / 2
-
-    const raw = [
-      { x: -hw, y: -hh },
-      { x: hw, y: -hh },
-      { x: hw, y: hh },
-      { x: -hw, y: hh },
-    ]
-
-    const cos = Math.cos(rotation)
-    const sin = Math.sin(rotation)
-
-    raw.forEach((point) => {
-      corners.push({
-        x: x + point.x * cos - point.y * sin,
-        y: y + point.x * sin + point.y * cos,
-      })
-    })
-
     return {
-      corners,
       x,
       y,
       w,
@@ -647,22 +633,15 @@ window.Components['effect-marauders'] = (function () {
   function createRoomDetails(room) {
     const details = []
 
-    const count =
-      2 + Math.floor(seededRandom(room.seed) * 5)
+    const count = 1 + Math.floor(seededRandom(room.seed) * 3)
 
     for (let i = 0; i < count; i++) {
-      const angle =
-        seededRandom(room.seed + i * 23) * Math.PI * 2
-
-      const radius = random(
-        5,
-        Math.min(room.w, room.h) * 0.28
-      )
-
       details.push({
-        x: room.x + Math.cos(angle) * radius,
-        y: room.y + Math.sin(angle) * radius,
-        r: random(3, 9),
+        x: (seededRandom(room.seed + i * 23) - 0.5) * room.w * 0.38,
+        y: (seededRandom(room.seed + i * 31 + 5) - 0.5) * room.h * 0.32,
+        w: Math.min(room.w * 0.28, 12 + seededRandom(room.seed + i * 37) * 12),
+        h: Math.min(room.h * 0.2, 8 + seededRandom(room.seed + i * 43) * 8),
+        type: i % 3,
       })
     }
 
@@ -984,75 +963,91 @@ window.Components['effect-marauders'] = (function () {
   // ==================================================
 
   function drawRoom(room) {
+    ctx.save()
+    ctx.translate(room.x, room.y)
+    ctx.rotate(room.rotation)
+
+    const left = -room.w / 2
+    const top = -room.h / 2
+
     ctx.beginPath()
-
-    room.corners.forEach((point, index) => {
-      if (index === 0) {
-        ctx.moveTo(point.x, point.y)
-      } else {
-        ctx.lineTo(point.x, point.y)
-      }
-    })
-
-    ctx.closePath()
+    ctx.rect(left, top, room.w, room.h)
     ctx.stroke()
 
-    const center = {
-      x: room.x,
-      y: room.y,
-    }
+    ctx.lineWidth *= 0.55
+    ctx.strokeRect(left + 4, top + 4, room.w - 8, room.h - 8)
+    ctx.lineWidth /= 0.55
 
-    const vertical = room.w > room.h
+    const verticalDivider = room.w > room.h
+    const halfDoor = Math.min(room.h, room.w) * 0.11
 
     ctx.beginPath()
-
-    if (vertical) {
-      ctx.moveTo(
-        center.x - room.w * 0.18,
-        center.y - room.h * 0.5
-      )
-      ctx.lineTo(
-        center.x - room.w * 0.18,
-        center.y + room.h * 0.5
-      )
+    if (verticalDivider) {
+      ctx.moveTo(0, top)
+      ctx.lineTo(0, -halfDoor)
+      ctx.moveTo(0, halfDoor)
+      ctx.lineTo(0, room.h / 2)
     } else {
-      ctx.moveTo(
-        center.x - room.w * 0.5,
-        center.y - room.h * 0.12
-      )
-      ctx.lineTo(
-        center.x + room.w * 0.5,
-        center.y - room.h * 0.12
-      )
+      ctx.moveTo(left, 0)
+      ctx.lineTo(-halfDoor, 0)
+      ctx.moveTo(halfDoor, 0)
+      ctx.lineTo(room.w / 2, 0)
     }
+    ctx.stroke()
 
+    ctx.lineWidth *= 0.7
+    ctx.beginPath()
+    if (verticalDivider) {
+      ctx.arc(0, -halfDoor, halfDoor, 0, Math.PI / 2)
+      ctx.moveTo(halfDoor, -halfDoor)
+      ctx.lineTo(halfDoor, -halfDoor + 1)
+    } else {
+      ctx.arc(-halfDoor, 0, halfDoor, 0, Math.PI / 2)
+      ctx.moveTo(-halfDoor, halfDoor)
+      ctx.lineTo(-halfDoor + 1, halfDoor)
+    }
+    ctx.stroke()
+    ctx.lineWidth /= 0.7
+
+    const windowSize = Math.min(room.w, room.h) * 0.22
+    ctx.beginPath()
+    ctx.moveTo(-windowSize / 2, top)
+    ctx.lineTo(windowSize / 2, top)
+    ctx.moveTo(-windowSize / 2, top + 2)
+    ctx.lineTo(windowSize / 2, top + 2)
+    ctx.moveTo(left, -windowSize / 2)
+    ctx.lineTo(left, windowSize / 2)
+    ctx.moveTo(left + 2, -windowSize / 2)
+    ctx.lineTo(left + 2, windowSize / 2)
     ctx.stroke()
 
     room.details.forEach((detail) => {
+      ctx.save()
+      ctx.translate(detail.x, detail.y)
       ctx.beginPath()
-      ctx.arc(detail.x, detail.y, detail.r, 0, Math.PI * 2)
+      if (detail.type === 0) {
+        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        ctx.moveTo(-detail.w / 2, 0)
+        ctx.lineTo(detail.w / 2, 0)
+        ctx.moveTo(0, -detail.h / 2)
+        ctx.lineTo(0, detail.h / 2)
+      } else if (detail.type === 1) {
+        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        for (let mark = -1; mark <= 1; mark++) {
+          ctx.moveTo(detail.w * mark / 4, -detail.h / 2)
+          ctx.lineTo(detail.w * mark / 4, detail.h / 2)
+        }
+      } else {
+        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        ctx.moveTo(-detail.w / 2, -detail.h / 2)
+        ctx.lineTo(detail.w / 2, detail.h / 2)
+        ctx.moveTo(detail.w / 2, -detail.h / 2)
+        ctx.lineTo(-detail.w / 2, detail.h / 2)
+      }
       ctx.stroke()
-
-      ctx.beginPath()
-      ctx.moveTo(detail.x - detail.r, detail.y)
-      ctx.lineTo(detail.x + detail.r, detail.y)
-      ctx.moveTo(detail.x, detail.y - detail.r)
-      ctx.lineTo(detail.x, detail.y + detail.r)
-      ctx.stroke()
+      ctx.restore()
     })
 
-    ctx.save()
-    ctx.lineWidth = config.architectureWidth * 2
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.beginPath()
-    ctx.arc(
-      room.x + room.w * 0.5,
-      room.y,
-      7,
-      -Math.PI / 2,
-      Math.PI / 2
-    )
-    ctx.stroke()
     ctx.restore()
   }
 
@@ -1066,6 +1061,10 @@ window.Components['effect-marauders'] = (function () {
 
     ctx.beginPath()
     ctx.arc(tower.x, tower.y, tower.radius, 0, Math.PI * 2)
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.arc(tower.x, tower.y, tower.radius * 0.88, 0, Math.PI * 2)
     ctx.stroke()
 
     ctx.beginPath()
@@ -1088,13 +1087,13 @@ window.Components['effect-marauders'] = (function () {
     )
     ctx.stroke()
 
-    for (let i = 0; i < 8; i++) {
-      const angle = (Math.PI * 2 * i) / 8
+    for (let i = 0; i < 12; i++) {
+      const angle = (Math.PI * 2 * i) / 12
 
       ctx.beginPath()
       ctx.moveTo(
-        tower.x + Math.cos(angle) * tower.radius * 0.72,
-        tower.y + Math.sin(angle) * tower.radius * 0.72
+        tower.x + Math.cos(angle) * tower.radius * 0.82,
+        tower.y + Math.sin(angle) * tower.radius * 0.82
       )
       ctx.lineTo(
         tower.x + Math.cos(angle) * tower.radius,
@@ -1102,6 +1101,21 @@ window.Components['effect-marauders'] = (function () {
       )
       ctx.stroke()
     }
+
+    ctx.beginPath()
+    ctx.moveTo(tower.x, tower.y - tower.radius * 0.25)
+    ctx.lineTo(tower.x + tower.radius * 0.22, tower.y)
+    ctx.lineTo(tower.x, tower.y + tower.radius * 0.25)
+    ctx.lineTo(tower.x - tower.radius * 0.22, tower.y)
+    ctx.closePath()
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.moveTo(tower.x, tower.y - tower.radius * 0.16)
+    ctx.lineTo(tower.x, tower.y + tower.radius * 0.16)
+    ctx.moveTo(tower.x - tower.radius * 0.14, tower.y)
+    ctx.lineTo(tower.x + tower.radius * 0.14, tower.y)
+    ctx.stroke()
   }
 
   // ==================================================
@@ -1115,6 +1129,13 @@ window.Components['effect-marauders'] = (function () {
 
     const count = Math.floor(stair.height / 6)
 
+    ctx.beginPath()
+    ctx.moveTo(-stair.width / 2 - 3, -stair.height / 2)
+    ctx.lineTo(-stair.width / 2 - 3, stair.height / 2)
+    ctx.moveTo(stair.width / 2 + 3, -stair.height / 2)
+    ctx.lineTo(stair.width / 2 + 3, stair.height / 2)
+    ctx.stroke()
+
     for (let i = 0; i < count; i++) {
       const y = -stair.height / 2 + i * 6
 
@@ -1123,6 +1144,15 @@ window.Components['effect-marauders'] = (function () {
       ctx.lineTo(stair.width / 2, y)
       ctx.stroke()
     }
+
+    ctx.beginPath()
+    ctx.moveTo(0, stair.height * 0.28)
+    ctx.lineTo(0, -stair.height * 0.28)
+    ctx.moveTo(0, -stair.height * 0.28)
+    ctx.lineTo(-4, -stair.height * 0.16)
+    ctx.moveTo(0, -stair.height * 0.28)
+    ctx.lineTo(4, -stair.height * 0.16)
+    ctx.stroke()
 
     ctx.restore()
   }
@@ -1197,6 +1227,7 @@ window.Components['effect-marauders'] = (function () {
       ctx.globalAlpha = config.lineOpacity
 
       corridors.forEach((path) => {
+        ctx.lineWidth = config.architectureWidth * 1.8
         ctx.beginPath()
         path.forEach((point, index) => {
           if (index === 0) {
@@ -1206,6 +1237,14 @@ window.Components['effect-marauders'] = (function () {
           }
         })
         ctx.stroke()
+
+        ctx.save()
+        ctx.lineWidth = config.lineWidth * 0.55
+        ctx.globalAlpha = config.lineOpacity * 0.75
+        ctx.setLineDash([2, 5])
+        ctx.stroke()
+        ctx.setLineDash([])
+        ctx.restore()
       })
     }
 
