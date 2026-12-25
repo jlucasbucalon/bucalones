@@ -9,19 +9,19 @@
 
       "--marauders-ribbon-ink": "#49391f",
 
-      "--marauders-line-opacity": "0.20",
+      "--marauders-line-opacity": "0",
 
-      "--marauders-architecture-opacity": "0.36",
+      "--marauders-architecture-opacity": "0",
 
-      "--marauders-detail-opacity": "0.42",
+      "--marauders-detail-opacity": "0",
 
-      "--marauders-route-opacity": "0.52",
+      "--marauders-route-opacity": "0",
 
-      "--marauders-marker-opacity": "0.34",
+      "--marauders-marker-opacity": "0",
 
       "--marauders-footstep-opacity": "0.72",
 
-      "--marauders-particle-opacity": "0.13",
+      "--marauders-particle-opacity": "0",
 
       "--marauders-ribbon-opacity": "0.84",
 
@@ -33,19 +33,19 @@
 
       "--marauders-route-width": "0.95",
 
-      "--marauders-room-count": "34",
+      "--marauders-room-count": "0",
 
-      "--marauders-corridor-count": "18",
+      "--marauders-corridor-count": "0",
 
-      "--marauders-tower-count": "8",
+      "--marauders-tower-count": "0",
 
-      "--marauders-stair-count": "12",
+      "--marauders-stair-count": "0",
 
-      "--marauders-symbol-count": "36",
+      "--marauders-symbol-count": "0",
 
-      "--marauders-route-count": "7",
+      "--marauders-route-count": "6",
 
-      "--marauders-particle-count": "42",
+      "--marauders-particle-count": "0",
 
       "--marauders-footstep-count": "180",
 
@@ -67,19 +67,19 @@
 
       "--marauders-ribbon-ink": "#3b2c17",
 
-      "--marauders-line-opacity": "0.16",
+      "--marauders-line-opacity": "0",
 
-      "--marauders-architecture-opacity": "0.29",
+      "--marauders-architecture-opacity": "0",
 
-      "--marauders-detail-opacity": "0.34",
+      "--marauders-detail-opacity": "0",
 
-      "--marauders-route-opacity": "0.44",
+      "--marauders-route-opacity": "0",
 
-      "--marauders-marker-opacity": "0.26",
+      "--marauders-marker-opacity": "0",
 
       "--marauders-footstep-opacity": "0.5",
 
-      "--marauders-particle-opacity": "0.1",
+      "--marauders-particle-opacity": "0",
 
       "--marauders-ribbon-opacity": "0.88",
       "--marauders-ribbon-text-opacity": "0.98",
@@ -90,19 +90,19 @@
 
       "--marauders-route-width": "0.95",
 
-      "--marauders-room-count": "34",
+      "--marauders-room-count": "0",
 
-      "--marauders-corridor-count": "18",
+      "--marauders-corridor-count": "0",
 
-      "--marauders-tower-count": "8",
+      "--marauders-tower-count": "0",
 
-      "--marauders-stair-count": "12",
+      "--marauders-stair-count": "0",
 
-      "--marauders-symbol-count": "36",
+      "--marauders-symbol-count": "0",
 
-      "--marauders-route-count": "7",
+      "--marauders-route-count": "6",
 
-      "--marauders-particle-count": "42",
+      "--marauders-particle-count": "0",
 
       "--marauders-footstep-count": "180",
 
@@ -119,17 +119,17 @@
   },
 
   "features": {
-    "architecture": true,
+    "architecture": false,
 
-    "rooms": true,
+    "rooms": false,
 
-    "corridors": true,
+    "corridors": false,
 
-    "towers": true,
+    "towers": false,
 
-    "stairs": true,
+    "stairs": false,
 
-    "cartographicSymbols": true,
+    "cartographicSymbols": false,
 
     "movingCharacters": true,
 
@@ -137,10 +137,10 @@
 
     "ribbons": true,
 
-    "particles": true,
+    "particles": false,
 
-    "organicLines": true,
+    "organicLines": false,
 
-    "animatedRoutes": true
+    "animatedRoutes": false
   }
 }

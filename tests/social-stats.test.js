@@ -71,6 +71,35 @@ test('sends a community request through the injected client', async () => {
   assert.deepEqual(result, { success: true, followers: 42 })
 })
 
+test('rejects API responses without a supported follower field', async () => {
+  const client = {
+    get: async () => ({
+      data: { community: { followers: 42 }, username: 'profile' },
+    }),
+  }
+
+  const result = await fetchSocialStats(profileUrls[0], client)
+
+  assert.deepEqual(result, {
+    success: false,
+    error: 'missing_follower_count',
+    responseKeys: ['community', 'username'],
+  })
+})
+
+test('rejects invalid follower counts instead of converting them to zero', async () => {
+  const client = {
+    get: async () => ({ data: { followers: 'unknown' } }),
+  }
+
+  const result = await fetchSocialStats(profileUrls[0], client)
+
+  assert.deepEqual(result, {
+    success: false,
+    error: 'invalid_follower_count',
+  })
+})
+
 test('attempts each configured profile and writes the refreshed cache', async () => {
   const temporaryDirectory = await mkdtemp(
     path.join(os.tmpdir(), 'social-stats-test-')

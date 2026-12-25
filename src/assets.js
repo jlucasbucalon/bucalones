@@ -9,6 +9,10 @@ export const imageMap = {
       maxWidth: 768,
     },
   },
+  mapa: {
+    src: '/constant/images/mapa.jpg',
+    dark: '/constant/images/mapa2.jpg',
+  },
   arte: {
     src: '/constant/images/optimized/arte.webp',
     dark: '/constant/images/optimized/arte2.webp',

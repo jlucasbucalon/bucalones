@@ -9,11 +9,8 @@ const __dirname = path.dirname(__filename)
 
 dotenv.config({ path: path.join(__dirname, '.env') })
 
-const {
-  updateCache,
-  isCacheStale,
-  readCache,
-} = await import('./src/modules/core/social-stats.js')
+const { updateCache, isCacheStale, readCache } =
+  await import('./src/modules/core/social-stats.js')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -21,7 +18,8 @@ const isDev =
   process.argv.includes('--dev') ||
   (!process.argv.includes('--production') &&
     process.env.NODE_ENV === 'development')
-const REFRESH_SECRET_TOKEN = process.env.REFRESH_SECRET_TOKEN
+const REFRESH_SECRET_TOKEN =
+  process.env.REFRESH_SECRET_TOKEN
 
 // --------------------------------------------------
 // GET /api/social-stats — Retorna cache, atualiza se estiver desatualizado
@@ -41,7 +39,9 @@ app.get('/api/social-stats', async (req, res) => {
     if (cache) {
       return res.type('json').send(JSON.stringify(cache))
     }
-    return res.status(503).json({ error: 'persistent cache unavailable' })
+    return res
+      .status(503)
+      .json({ error: 'persistent cache unavailable' })
   }
 
   // Cache está desatualizado ou não existe: tenta atualizar
@@ -49,11 +49,20 @@ app.get('/api/social-stats', async (req, res) => {
     const updated = await updateCache()
     return res.type('json').send(JSON.stringify(updated))
   } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'unknown error'
+    console.error(
+      `[social-stats] Automatic refresh failed: ${message}`
+    )
+
     // Se falhar completamente, serve o cache antigo se existir
     if (cache) {
+      res.set('X-Social-Stats-Stale', 'true')
       return res.type('json').send(JSON.stringify(cache))
     }
-    return res.status(500).json({ error: 'cache not available' })
+    return res
+      .status(500)
+      .json({ error: 'cache not available', details: message })
   }
 })
 
@@ -99,7 +108,8 @@ app.get('/favicon.ico', (req, res) => {
 // --------------------------------------------------
 
 if (isDev) {
-  const { createServer: createViteServer } = await import('vite')
+  const { createServer: createViteServer } =
+    await import('vite')
   const vite = await createViteServer({
     server: { middlewareMode: 'html' },
   })
@@ -121,7 +131,9 @@ if (isDev) {
     }
 
     try {
-      res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+      res.sendFile(
+        path.join(__dirname, 'dist', 'index.html')
+      )
     } catch {
       res.status(404).json({ error: 'not found' })
     }
@@ -138,5 +150,7 @@ app.use((err, req, res, next) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} (${isDev ? 'dev' : 'prod'})`)
+  console.log(
+    `Server running on port ${PORT} (${isDev ? 'dev' : 'prod'})`
+  )
 })

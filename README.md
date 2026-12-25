@@ -32,7 +32,14 @@ O build gera os arquivos da aplicação em `dist/`. Como o SPA carrega páginas 
 - `GET /api/social-stats` retorna as estatísticas sociais armazenadas em cache e tenta atualizá-las quando necessário.
 - `POST /api/social-stats/refresh` força a atualização e exige `Authorization: Bearer <REFRESH_SECRET_TOKEN>`.
 
-Configure `REFRESH_SECRET_TOKEN` no ambiente do servidor para habilitar a rota de atualização protegida. Não versionar segredos ou o arquivo `.env`.
+Configure estas variáveis no `.env` local para `npm run dev` e `npm start`, ou no painel do provedor para produção:
+
+- `RAPIDAPI_KEY` e `RAPIDAPI_HOST`: credenciais da API de estatísticas.
+- `INSTAGRAM_URL`, `TIKTOK_URL` e `YOUTUBE_URL`: URLs dos perfis consultados.
+- `REFRESH_SECRET_TOKEN`: segredo para habilitar a rota de atualização protegida.
+- `CACHE_STALE_HOURS`: idade máxima do cache em horas (padrão: `24`).
+
+Use `.env.example` como referência. Não versionar segredos ou o arquivo `.env`. Se uma consulta falhar enquanto houver cache, a API ainda retorna os dados antigos e marca a resposta com `X-Social-Stats-Stale: true`; verifique os logs do servidor para ver a causa.
 
 ### Cache em produção
 

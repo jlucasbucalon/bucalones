@@ -1,13 +1,13 @@
 {
   "followers": {
-    "instagram": 0,
-    "tiktok": 0,
-    "youtube": 0
+    "instagram": 100,
+    "tiktok": 170,
+    "youtube": 65
   },
-  "total": 0,
-  "updatedAt": "2026-12-21T22:13:30.216Z",
-  "lastAttemptAt": "2026-12-21T22:13:30.216Z",
+  "total": 335,
+  "updatedAt": "2026-12-25T15:54:34.735Z",
+  "lastAttemptAt": "2026-12-25T15:54:34.735Z",
   "usageMonth": "2026-12",
-  "monthlyRefreshes": 2,
+  "monthlyRefreshes": 4,
   "rateLimited": false
 }

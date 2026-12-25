@@ -57,17 +57,34 @@ export async function fetchSocialStats(
     })
 
     const data = response.data
+    const rawFollowers =
+      data?.followers ??
+      data?.data?.followers ??
+      data?.follower_count ??
+      data?.followers_count
 
-    // O endpoint /community retorna informações completas do perfil.
-    // Assumir que o campo de seguidores pode estar em data.followers ou diretamente followers.
+    if (rawFollowers === undefined || rawFollowers === null) {
+      return {
+        success: false,
+        error: 'missing_follower_count',
+        responseKeys:
+          data && typeof data === 'object'
+            ? Object.keys(data)
+            : [],
+      }
+    }
+
     const followers =
-      data.followers ??
-      data.data?.followers ??
-      data.follower_count ??
-      data.followers_count ??
-      0
+      typeof rawFollowers === 'number' ||
+      (typeof rawFollowers === 'string' && rawFollowers.trim())
+        ? Number(rawFollowers)
+        : Number.NaN
 
-    return { success: true, followers: Number(followers) || 0 }
+    if (!Number.isSafeInteger(followers) || followers < 0) {
+      return { success: false, error: 'invalid_follower_count' }
+    }
+
+    return { success: true, followers }
   } catch (error) {
     if (error.response && error.response.status === 429) {
       return { success: false, error: 'rate_limited', status: 429 }
@@ -115,15 +132,22 @@ export async function updateCache({
     )
     const result = await fetchProfile(profile.url)
 
-    if (!result.success) {
+    if (!result?.success) {
+      const reasonByError = {
+        missing_rapidapi_config: 'missing RapidAPI configuration',
+        missing_profile_url: 'missing profile URL',
+        missing_follower_count: `API response missing follower count${
+          result?.responseKeys?.length
+            ? ` (top-level keys: ${result.responseKeys.join(', ')})`
+            : ''
+        }`,
+        invalid_follower_count: 'API returned an invalid follower count',
+      }
       const reason =
-        result.error === 'missing_rapidapi_config'
-          ? 'missing RapidAPI configuration'
-          : result.error === 'missing_profile_url'
-            ? 'missing profile URL'
-            : result.status
-              ? `HTTP ${result.status}`
-              : 'network error'
+        reasonByError[result?.error] ||
+        (result?.status
+          ? `HTTP ${result.status}`
+          : result?.error || 'network error')
       console.warn(
         `[social-stats] ${profile.name} request failed (${reason})`
       )
@@ -132,12 +156,21 @@ export async function updateCache({
       )
     }
 
+    if (
+      !Number.isSafeInteger(result.followers) ||
+      result.followers < 0
+    ) {
+      throw new Error(
+        `RapidAPI request failed for ${profile.name} (invalid follower count)`
+      )
+    }
+
     console.info(
       `[social-stats] ${profile.name} request succeeded`
     )
 
-    results[profile.name] = result.followers || 0
-    total += result.followers || 0
+    results[profile.name] = result.followers
+    total += result.followers
 
     // Pequena pausa entre requisições para evitar rate limit
     await new Promise((resolve) => setTimeout(resolve, delay))

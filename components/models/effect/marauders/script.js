@@ -58,6 +58,8 @@ window.Components['effect-marauders'] = (function () {
   let characters = []
   let particles = []
   let footprints = []
+  let characterOrder = []
+  let nextCharacterIndex = 0
 
   let initialized = false
 
@@ -65,22 +67,63 @@ window.Components['effect-marauders'] = (function () {
   // OFFICIAL CHARACTERS
   // ==================================================
 
+  const MAX_ACTIVE_CHARACTERS = 6
+
   const MARAUDERS_CHARACTERS = [
-    {
-      id: 'harry-potter',
-      name: 'Harry Potter',
-    },
     {
       id: 'alvo-dumbledore',
       name: 'Alvo Dumbledore',
+      image: '/constant/person/alvo.png',
     },
     {
-      id: 'severus-snape',
-      name: 'Severus Snape',
+      id: 'aslan',
+      name: 'Aslan',
+      image: '/constant/person/aslan.png',
+    },
+    {
+      id: 'prince-caspian',
+      name: 'Príncipe Caspian',
+      image: '/constant/person/caspian.png',
+    },
+    {
+      id: 'dobby',
+      name: 'Dobby',
+      image: '/constant/person/dobby.png',
     },
     {
       id: 'O-bucalones',
       name: 'O Bucalonês',
+      image: '/constant/person/eu.png',
+    },
+    {
+      id: 'frodo-baggins',
+      name: 'Frodo Baggins',
+      image: '/constant/person/frodo.png',
+    },
+    {
+      id: 'gollum',
+      name: 'Gollum',
+      image: '/constant/person/gollun.png',
+    },
+    {
+      id: 'harry-potter',
+      name: 'Harry Potter',
+      image: '/constant/person/harry.png',
+    },
+    {
+      id: 'jack-sparrow',
+      name: 'Capitão Jack Sparrow',
+      image: '/constant/person/jack.png',
+    },
+    {
+      id: 'severus-snape',
+      name: 'Severo Snape',
+      image: '/constant/person/severus.png',
+    },
+    {
+      id: 'tommas',
+      name: 'Tommas',
+      image: '/constant/person/tommas.png',
     },
   ]
 
@@ -90,6 +133,47 @@ window.Components['effect-marauders'] = (function () {
 
   function random(min, max) {
     return Math.random() * (max - min) + min
+  }
+
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      const item = items[i]
+      items[i] = items[j]
+      items[j] = item
+    }
+
+    return items
+  }
+
+  function shuffleCharacterOrder() {
+    characterOrder = shuffle([...MARAUDERS_CHARACTERS])
+    nextCharacterIndex = 0
+  }
+
+  function getNextCharacterDefinition() {
+    if (!characterOrder.length) {
+      shuffleCharacterOrder()
+    }
+
+    const activeCharacterIds = new Set(
+      characters.map((character) => character.id)
+    )
+
+    for (let i = 0; i < characterOrder.length; i++) {
+      const characterDefinition =
+        characterOrder[nextCharacterIndex]
+      nextCharacterIndex =
+        (nextCharacterIndex + 1) % characterOrder.length
+
+      if (!activeCharacterIds.has(characterDefinition.id)) {
+        return characterDefinition
+      }
+    }
+
+    throw new Error(
+      '[Marauders] Não há personagem disponível para substituição.'
+    )
   }
 
   function seededRandom(seed) {
@@ -422,6 +506,13 @@ window.Components['effect-marauders'] = (function () {
         -27
       ),
 
+      characterScale: number(
+        styles.getPropertyValue(
+          '--marauders-character-scale'
+        ),
+        0.92
+      ),
+
       ribbonWave: number(
         styles.getPropertyValue('--marauders-ribbon-wave'),
         2
@@ -473,7 +564,7 @@ window.Components['effect-marauders'] = (function () {
 
       routeCount: integer(
         styles.getPropertyValue('--marauders-route-count'),
-        MARAUDERS_CHARACTERS.length
+        MAX_ACTIVE_CHARACTERS
       ),
 
       particleCount: integer(
@@ -633,14 +724,27 @@ window.Components['effect-marauders'] = (function () {
   function createRoomDetails(room) {
     const details = []
 
-    const count = 1 + Math.floor(seededRandom(room.seed) * 3)
+    const count =
+      1 + Math.floor(seededRandom(room.seed) * 3)
 
     for (let i = 0; i < count; i++) {
       details.push({
-        x: (seededRandom(room.seed + i * 23) - 0.5) * room.w * 0.38,
-        y: (seededRandom(room.seed + i * 31 + 5) - 0.5) * room.h * 0.32,
-        w: Math.min(room.w * 0.28, 12 + seededRandom(room.seed + i * 37) * 12),
-        h: Math.min(room.h * 0.2, 8 + seededRandom(room.seed + i * 43) * 8),
+        x:
+          (seededRandom(room.seed + i * 23) - 0.5) *
+          room.w *
+          0.38,
+        y:
+          (seededRandom(room.seed + i * 31 + 5) - 0.5) *
+          room.h *
+          0.32,
+        w: Math.min(
+          room.w * 0.28,
+          12 + seededRandom(room.seed + i * 37) * 12
+        ),
+        h: Math.min(
+          room.h * 0.2,
+          8 + seededRandom(room.seed + i * 43) * 8
+        ),
         type: i % 3,
       })
     }
@@ -655,18 +759,56 @@ window.Components['effect-marauders'] = (function () {
   function createCharacter(
     characterDefinition,
     route,
-    index
+    index,
+    lane
   ) {
     return {
       id: characterDefinition.id,
       name: characterDefinition.name,
+      image: characterDefinition.image,
+      overlayName: characterDefinition.overlayName,
       routeIndex: index,
+      lane,
+      bannerWidth: route.bannerWidth,
       route,
       progress: route.progress,
       phase: route.phase,
       speed: route.speed,
       ribbon: null,
       lastFootstep: -1,
+    }
+  }
+
+  function createCharacterRoute(
+    characterDefinition,
+    lane,
+    progress = 0
+  ) {
+    const laneHeight = height / MAX_ACTIVE_CHARACTERS
+    const bannerWidth = Math.min(
+      width * 0.24,
+      laneHeight * (16 / 9) * config.characterScale
+    )
+    const direction = lane % 2 === 0 ? 1 : -1
+    const margin = bannerWidth / 2 + 10
+    const startX = direction > 0 ? -margin : width + margin
+    const endX = direction > 0 ? width + margin : -margin
+    const y =
+      laneHeight * (lane + 0.5) - config.ribbonOffsetY
+
+    return {
+      id: `route-${characterDefinition.id}`,
+      characterId: characterDefinition.id,
+      points: [
+        { x: startX, y },
+        { x: endX, y },
+      ],
+      progress,
+      speed: config.speed * random(8, 18),
+      phase: random(0, Math.PI * 2),
+      lastFootstep: -1,
+      ribbon: null,
+      bannerWidth,
     }
   }
 
@@ -686,123 +828,48 @@ window.Components['effect-marauders'] = (function () {
     particles = []
     footprints = []
 
-    for (let i = 0; i < config.roomCount; i++) {
-      const x =
-        width * (0.08 + seededRandom(i * 41 + 2) * 0.84)
-      const y =
-        height * (0.08 + seededRandom(i * 53 + 7) * 0.84)
-      const w = random(55, Math.max(90, width * 0.13))
-      const h = random(38, Math.max(70, height * 0.12))
-      const rotation =
-        (seededRandom(i * 67 + 3) - 0.5) * 0.35
-
-      const room = createRoom(i, x, y, w, h, rotation)
-      room.details = createRoomDetails(room)
-
-      rooms.push(room)
-      architecture.push(room)
-    }
-
-    for (let i = 0; i < config.corridorCount; i++) {
-      const horizontal = i % 2 === 0
-      const path = createOrganicPath(
-        1000 + i * 31,
-        7 + (i % 4),
-        horizontal ? -width * 0.08 : random(0, width),
-        horizontal ? random(0, height) : -height * 0.08,
-        horizontal
-      )
-
-      corridors.push(path)
-      architecture.push({
-        type: 'corridor',
-        points: path,
-      })
-    }
-
-    for (let i = 0; i < config.towerCount; i++) {
-      towers.push({
-        x:
-          width * (0.06 + seededRandom(i * 81 + 11) * 0.88),
-        y:
-          height *
-          (0.06 + seededRandom(i * 97 + 13) * 0.88),
-        radius: random(18, 42),
-        phase: seededRandom(i * 33) * Math.PI * 2,
-      })
-    }
-
-    for (let i = 0; i < config.stairCount; i++) {
-      stairs.push({
-        x: random(width * 0.08, width * 0.92),
-        y: random(height * 0.08, height * 0.92),
-        width: random(28, 58),
-        height: random(45, 95),
-        rotation: random(-Math.PI, Math.PI),
-      })
-    }
-
-    for (let i = 0; i < config.symbolCount; i++) {
-      symbols.push({
-        x: random(width * 0.03, width * 0.97),
-        y: random(height * 0.03, height * 0.97),
-        type: i % 5,
-        size: random(3, 10),
-        rotation: random(0, Math.PI * 2),
-        phase: random(0, Math.PI * 2),
-      })
-    }
-
     const characterTotal = Math.min(
       Math.max(0, config.routeCount),
+      MAX_ACTIVE_CHARACTERS,
       MARAUDERS_CHARACTERS.length
     )
+    const lanes = shuffle(
+      Array.from(
+        { length: characterTotal },
+        (_, lane) => lane
+      )
+    )
 
-    for (let i = 0; i < characterTotal; i++) {
-      const characterDefinition = MARAUDERS_CHARACTERS[i]
-      let points
-      const source = corridors[i]
-
-      if (source && source.length > 3) {
-        points = source.map((point, pointIndex) => ({
-          x: point.x + Math.sin(pointIndex * 1.7 + i) * 18,
-          y: point.y + Math.cos(pointIndex * 1.3 + i) * 14,
-        }))
-      } else {
-        points = createOrganicPath(5000 + i * 71, 10)
-      }
-
-      const route = {
-        id: `route-${characterDefinition.id}`,
-        characterId: characterDefinition.id,
-        points,
-        progress: random(0, 1),
-        speed: config.speed * random(8, 18),
-        phase: random(0, Math.PI * 2),
-        lastFootstep: -1,
-        ribbon: null,
-      }
-
+    for (
+      let orderIndex = 0;
+      orderIndex < characterTotal;
+      orderIndex++
+    ) {
+      const lane = lanes[orderIndex]
+      const characterDefinition =
+        getNextCharacterDefinition()
+      const route = createCharacterRoute(
+        characterDefinition,
+        lane
+      )
+      const laneProgress =
+        characterTotal > 1
+          ? (orderIndex + 1) / (characterTotal + 1)
+          : 0.5
+      route.progress =
+        route.points[0].x < route.points[1].x
+          ? laneProgress
+          : 1 - laneProgress
       routes.push(route)
 
       const character = createCharacter(
         characterDefinition,
         route,
-        i
+        lane,
+        lane
       )
 
       characters.push(character)
-    }
-
-    for (let i = 0; i < config.particleCount; i++) {
-      particles.push({
-        x: random(0, width),
-        y: random(0, height),
-        vx: random(-0.08, 0.08),
-        vy: random(-0.08, 0.08),
-        radius: random(0.4, 1.4),
-        phase: random(0, Math.PI * 2),
-      })
     }
 
     createRibbons()
@@ -819,95 +886,43 @@ window.Components['effect-marauders'] = (function () {
 
     ribbonLayer.innerHTML = ''
 
-    const createdCharacters = new Set()
-
     characters.forEach((character, index) => {
-      if (createdCharacters.has(character.id)) {
-        return
-      }
-
-      createdCharacters.add(character.id)
-
-      const ribbon = document.createElement('div')
-
-      ribbon.className =
-        'marauders-map__ribbon is-horizontal'
-
-      ribbon.dataset.index = String(index)
-      ribbon.dataset.characterId = character.id
-
-      if (character.name.length > 18) {
-        ribbon.dataset.longName = 'true'
-      }
-
-      ribbon.innerHTML = `
-          <span
-            class="
-              marauders-map__ribbon-tail
-              marauders-map__ribbon-tail--left
-            "
-          ></span>
-
-          <div
-            class="marauders-map__ribbon-inner"
-          >
-
-            <span
-              class="
-                marauders-map__ribbon-line
-                marauders-map__ribbon-line--left
-              "
-            ></span>
-
-            <span
-              class="marauders-map__ribbon-name"
-            >
-              ${escapeHtml(character.name)}
-            </span>
-
-            <span
-              class="
-                marauders-map__ribbon-line
-                marauders-map__ribbon-line--right
-              "
-            ></span>
-
-          </div>
-
-          <span
-            class="
-              marauders-map__ribbon-tail
-              marauders-map__ribbon-tail--right
-            "
-          ></span>
-        `
-
-      ribbon.style.rotate = '0deg'
-      ribbon.style.transformOrigin = 'center center'
-
-      ribbonLayer.appendChild(ribbon)
-
-      character.ribbon = ribbon
-      character.route.ribbon = ribbon
+      createRibbon(character, index)
     })
   }
 
-  // ==================================================
-  // ESCAPE HTML
-  // ==================================================
+  function createRibbon(character, index) {
+    if (!ribbonLayer) {
+      return
+    }
 
-  function escapeHtml(value) {
-    return String(value).replace(
-      /[&<>"']/g,
-      (character) =>
-        ({
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#039;',
-        })[character]
-    )
+    const ribbon = document.createElement('div')
+
+    ribbon.className = 'marauders-map__person-banner'
+    ribbon.style.width = `${character.bannerWidth}px`
+    ribbon.dataset.index = String(index)
+    ribbon.dataset.characterId = character.id
+
+    const image = document.createElement('img')
+    image.className = 'marauders-map__person-banner-image'
+    image.src = character.image
+    image.alt = character.name
+    image.draggable = false
+    ribbon.appendChild(image)
+
+    if (character.overlayName) {
+      const name = document.createElement('span')
+      name.className = 'marauders-map__person-banner-name'
+      name.textContent = character.name
+      name.setAttribute('aria-hidden', 'true')
+      ribbon.appendChild(name)
+    }
+
+    ribbon.style.transformOrigin = 'center center'
+    ribbonLayer.appendChild(ribbon)
+
+    character.ribbon = ribbon
+    character.route.ribbon = ribbon
   }
 
   // ==================================================
@@ -975,7 +990,12 @@ window.Components['effect-marauders'] = (function () {
     ctx.stroke()
 
     ctx.lineWidth *= 0.55
-    ctx.strokeRect(left + 4, top + 4, room.w - 8, room.h - 8)
+    ctx.strokeRect(
+      left + 4,
+      top + 4,
+      room.w - 8,
+      room.h - 8
+    )
     ctx.lineWidth /= 0.55
 
     const verticalDivider = room.w > room.h
@@ -1026,19 +1046,34 @@ window.Components['effect-marauders'] = (function () {
       ctx.translate(detail.x, detail.y)
       ctx.beginPath()
       if (detail.type === 0) {
-        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        ctx.rect(
+          -detail.w / 2,
+          -detail.h / 2,
+          detail.w,
+          detail.h
+        )
         ctx.moveTo(-detail.w / 2, 0)
         ctx.lineTo(detail.w / 2, 0)
         ctx.moveTo(0, -detail.h / 2)
         ctx.lineTo(0, detail.h / 2)
       } else if (detail.type === 1) {
-        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        ctx.rect(
+          -detail.w / 2,
+          -detail.h / 2,
+          detail.w,
+          detail.h
+        )
         for (let mark = -1; mark <= 1; mark++) {
-          ctx.moveTo(detail.w * mark / 4, -detail.h / 2)
-          ctx.lineTo(detail.w * mark / 4, detail.h / 2)
+          ctx.moveTo((detail.w * mark) / 4, -detail.h / 2)
+          ctx.lineTo((detail.w * mark) / 4, detail.h / 2)
         }
       } else {
-        ctx.rect(-detail.w / 2, -detail.h / 2, detail.w, detail.h)
+        ctx.rect(
+          -detail.w / 2,
+          -detail.h / 2,
+          detail.w,
+          detail.h
+        )
         ctx.moveTo(-detail.w / 2, -detail.h / 2)
         ctx.lineTo(detail.w / 2, detail.h / 2)
         ctx.moveTo(detail.w / 2, -detail.h / 2)
@@ -1064,7 +1099,13 @@ window.Components['effect-marauders'] = (function () {
     ctx.stroke()
 
     ctx.beginPath()
-    ctx.arc(tower.x, tower.y, tower.radius * 0.88, 0, Math.PI * 2)
+    ctx.arc(
+      tower.x,
+      tower.y,
+      tower.radius * 0.88,
+      0,
+      Math.PI * 2
+    )
     ctx.stroke()
 
     ctx.beginPath()
@@ -1267,8 +1308,6 @@ window.Components['effect-marauders'] = (function () {
 
     try {
       ctx.clearRect(0, 0, width, height)
-      drawSecondaryLines()
-      drawArchitecture(0, 'static')
     } finally {
       ctx = activeContext
     }
@@ -1492,17 +1531,45 @@ window.Components['effect-marauders'] = (function () {
 
   function updateCharacter(character) {
     if (!config.animated) {
-      return
+      return false
     }
 
     character.progress += character.speed
 
-    if (character.progress > 1) {
-      character.progress = 0
-      character.lastFootstep = -1
+    if (character.progress >= 1) {
+      character.progress = 1
+      character.route.progress = 1
+      return true
     }
 
     character.route.progress = character.progress
+    return false
+  }
+
+  function replaceCharacter(character) {
+    const index = characters.indexOf(character)
+
+    if (index === -1) {
+      return
+    }
+
+    character.ribbon?.remove()
+
+    const characterDefinition = getNextCharacterDefinition()
+    const route = createCharacterRoute(
+      characterDefinition,
+      character.lane
+    )
+    const replacement = createCharacter(
+      characterDefinition,
+      route,
+      character.routeIndex,
+      character.lane
+    )
+
+    characters[index] = replacement
+    routes[index] = route
+    createRibbon(replacement, index)
   }
 
   // ==================================================
@@ -1517,28 +1584,28 @@ window.Components['effect-marauders'] = (function () {
     ctx.clearRect(0, 0, width, height)
     if (staticCtx) {
       ctx.drawImage(staticCanvas, 0, 0, width, height)
-    } else {
-      drawSecondaryLines()
-      drawArchitecture(time, 'static')
     }
 
-    drawArchitecture(time, 'dynamic')
+    const exitedCharacters = []
 
     characters.forEach((character, index) => {
-      updateCharacter(character)
-
+      const hasExited = updateCharacter(character)
       const position = interpolatePath(
         character.route.points,
         character.progress
       )
 
-      drawRoute(character, time)
+      if (hasExited) {
+        updateRibbon(character, position, time, index)
+        exitedCharacters.push(character)
+        return
+      }
+
       updateFootprints(character, position)
       updateRibbon(character, position, time, index)
     })
 
-    updateParticles()
-    drawParticles(time)
+    exitedCharacters.forEach(replaceCharacter)
 
     if (config.footsteps) {
       footprints = footprints.filter((footprint) => {
@@ -1636,6 +1703,7 @@ window.Components['effect-marauders'] = (function () {
       return
     }
 
+    shuffleCharacterOrder()
     container = resolvedContainer
 
     ensureRibbonStyles()
@@ -1772,6 +1840,8 @@ window.Components['effect-marauders'] = (function () {
     characters = []
     particles = []
     footprints = []
+    characterOrder = []
+    nextCharacterIndex = 0
 
     width = 0
     height = 0

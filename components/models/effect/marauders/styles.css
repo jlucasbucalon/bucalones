@@ -15,21 +15,23 @@
 
   --marauders-ribbon-ink: #49391f;
 
-  --marauders-line-opacity: 0.18;
+  --marauders-line-opacity: 0;
 
-  --marauders-architecture-opacity: 0.35;
+  --marauders-architecture-opacity: 0;
 
-  --marauders-detail-opacity: 0.45;
+  --marauders-detail-opacity: 0;
 
-  --marauders-route-opacity: 0.25;
+  --marauders-route-opacity: 0;
 
-  --marauders-marker-opacity: 0.34;
+  --marauders-marker-opacity: 0;
 
   --marauders-footstep-opacity: 0.75;
 
-  --marauders-particle-opacity: 0.15;
+  --marauders-particle-opacity: 0;
 
   --marauders-ribbon-opacity: 0.88;
+
+  --marauders-character-scale: 1.5;
 
   --marauders-ribbon-text-opacity: 0.96;
 
@@ -39,19 +41,19 @@
 
   --marauders-route-width: 0.95;
 
-  --marauders-room-count: 34;
+  --marauders-room-count: 0;
 
-  --marauders-corridor-count: 18;
+  --marauders-corridor-count: 0;
 
-  --marauders-tower-count: 8;
+  --marauders-tower-count: 0;
 
-  --marauders-stair-count: 12;
+  --marauders-stair-count: 0;
 
-  --marauders-symbol-count: 36;
+  --marauders-symbol-count: 0;
 
-  --marauders-route-count: 7;
+  --marauders-route-count: 6;
 
-  --marauders-particle-count: 60;
+  --marauders-particle-count: 0;
 
   --marauders-footstep-count: 100;
 
@@ -83,19 +85,19 @@ html[data-theme='dark'] {
    ================================================== */
 
 .effect-marauders {
-  position: fixed;
+  position: absolute;
 
   inset: 0;
 
-  width: 100vw;
+  width: 100%;
 
-  height: 100vh;
+  height: 100%;
 
   overflow: hidden;
 
   pointer-events: none;
 
-  z-index: -1;
+  z-index: 1;
 
   isolation: isolate;
 
@@ -121,7 +123,7 @@ html[data-theme='dark'] {
 
   background: transparent;
 
-  z-index: -1;
+  z-index: 0;
 }
 
 /* ==================================================
@@ -137,7 +139,7 @@ html[data-theme='dark'] {
 
   pointer-events: none;
 
-  z-index: -1;
+  z-index: 1;
 }
 
 /* ==================================================
@@ -227,7 +229,12 @@ html[data-theme='dark'] {
     repeating-linear-gradient(
       174deg,
       transparent 0 4px,
-      color-mix(in srgb, var(--marauders-ribbon-ink, var(--marauders-ink)) 3%, transparent)
+      color-mix(
+          in srgb,
+          var(--marauders-ribbon-ink, var(--marauders-ink))
+            3%,
+          transparent
+        )
         4.5px 5px
     ),
     radial-gradient(
@@ -237,7 +244,11 @@ html[data-theme='dark'] {
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--marauders-ribbon-paper) 96%, white),
+      color-mix(
+        in srgb,
+        var(--marauders-ribbon-paper) 96%,
+        white
+      ),
       var(--marauders-ribbon-paper) 52%,
       color-mix(
         in srgb,
@@ -249,13 +260,45 @@ html[data-theme='dark'] {
   filter: drop-shadow(0 2px 3px rgba(28, 20, 9, 0.2));
 
   clip-path: polygon(
-    0 8%, 3% 5%, 6% 7%, 9% 3%, 13% 6%, 18% 4%, 23% 7%,
-    28% 4%, 35% 6%, 42% 3%, 49% 6%, 56% 4%, 63% 7%,
-    70% 4%, 78% 6%, 84% 3%, 90% 6%, 94% 4%, 97% 7%,
-    100% 4%, 99% 94%, 95% 91%, 91% 96%, 86% 92%,
-    80% 95%, 73% 91%, 67% 96%, 60% 92%, 54% 95%,
-    47% 91%, 40% 96%, 33% 92%, 26% 95%, 20% 91%,
-    14% 95%, 9% 92%, 5% 96%, 2% 92%, 0 95%
+    0 8%,
+    3% 5%,
+    6% 7%,
+    9% 3%,
+    13% 6%,
+    18% 4%,
+    23% 7%,
+    28% 4%,
+    35% 6%,
+    42% 3%,
+    49% 6%,
+    56% 4%,
+    63% 7%,
+    70% 4%,
+    78% 6%,
+    84% 3%,
+    90% 6%,
+    94% 4%,
+    97% 7%,
+    100% 4%,
+    99% 94%,
+    95% 91%,
+    91% 96%,
+    86% 92%,
+    80% 95%,
+    73% 91%,
+    67% 96%,
+    60% 92%,
+    54% 95%,
+    47% 91%,
+    40% 96%,
+    33% 92%,
+    26% 95%,
+    20% 91%,
+    14% 95%,
+    9% 92%,
+    5% 96%,
+    2% 92%,
+    0 95%
   );
 }
 
@@ -293,7 +336,10 @@ html[data-theme='dark'] {
 
   opacity: 0.32;
 
-  background: var(--marauders-ribbon-ink, var(--marauders-ink));
+  background: var(
+    --marauders-ribbon-ink,
+    var(--marauders-ink)
+  );
 }
 
 /* ==================================================
@@ -322,4 +368,72 @@ html[data-theme='dark'] {
     );
 
   opacity: 0.7;
+}
+
+.effect-marauders .marauders-map__person-banner {
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: clamp(110px, 19vw, 230px);
+
+  aspect-ratio: 16 / 9;
+
+  margin: 0;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform-origin: center;
+
+  will-change: transform, opacity;
+}
+
+.effect-marauders .marauders-map__person-banner-image {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 2px 3px rgba(20, 15, 8, 0.45));
+}
+
+.effect-marauders .marauders-map__person-banner-name {
+  position: absolute;
+
+  top: 50%;
+
+  left: 50%;
+
+  max-width: 58%;
+
+  overflow: hidden;
+
+  color: #20170e;
+
+  font-family: Georgia, 'Times New Roman', serif;
+
+  font-size: clamp(8px, 1vw, 13px);
+
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+
+  line-height: 1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  transform: translate(-50%, -50%);
 }
