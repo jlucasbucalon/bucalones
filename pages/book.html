@@ -168,7 +168,8 @@
     border: 3px solid var(--color-theme);
     border-radius: 8px 20px 20px 8px;
     padding: 16px 18px;
-    perspective: 1600px;
+    perspective: 1150px;
+    perspective-origin: 50% 42%;
     touch-action: pan-y;
     box-shadow:
       inset 0 0 0 2px var(--bg-color),
@@ -334,7 +335,33 @@
     z-index: 2;
   }
 
-  /* Folha que vira por cima do livro aberto */
+  /* Folha que folheia por cima do livro aberto, carregando o conteúdo
+     real dos dois lados: frente = página que sai, verso = página que pousa */
+  .folha-sombra-projetada {
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    left: 18px;
+    right: 18px;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    background: linear-gradient(
+      to right,
+      transparent 18%,
+      color-mix(in srgb, var(--color-theme) 34%, transparent) 50%,
+      transparent 82%
+    );
+    animation: sombra-do-folhear 1.05s ease-in-out forwards;
+  }
+
+  @keyframes sombra-do-folhear {
+    0% { opacity: 0; }
+    35% { opacity: 0.55; }
+    55% { opacity: 0.8; }
+    100% { opacity: 0; }
+  }
+
   .folha-virando {
     position: absolute;
     top: 16px;
@@ -342,19 +369,20 @@
     width: calc(50% - 18px);
     transform-style: preserve-3d;
     pointer-events: none;
-    z-index: 5;
+    z-index: 6;
+    will-change: transform;
   }
 
   .folha-virando.para-frente {
     right: 18px;
     transform-origin: left center;
-    animation: virar-folha-frente 0.65s ease-in-out forwards;
+    animation: folhear-frente 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
   }
 
   .folha-virando.para-tras {
     left: 18px;
     transform-origin: right center;
-    animation: virar-folha-tras 0.65s ease-in-out forwards;
+    animation: folhear-tras 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
   }
 
   .folha-face {
@@ -364,14 +392,44 @@
     -webkit-backface-visibility: hidden;
     border: 1.5px solid var(--color-theme);
     background-color: var(--bg-color);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 30px,
-      color-mix(in srgb, var(--color-theme) 10%, transparent) 30px,
-      color-mix(in srgb, var(--color-theme) 10%, transparent) 31px
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 46px color-mix(in srgb, var(--color-theme) 14%, transparent),
+      0 18px 34px color-mix(in srgb, var(--color-theme) 30%, transparent);
+  }
+
+  /* Sombra que corre pela folha conforme o ângulo do giro */
+  .folha-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    animation: sombra-na-folha 1.05s ease-in-out forwards;
+  }
+
+  .folha-virando.para-frente .folha-frente::after,
+  .folha-virando.para-tras .folha-verso::after {
+    background: linear-gradient(
+      to left,
+      transparent 30%,
+      color-mix(in srgb, var(--color-theme) 42%, transparent) 100%
     );
-    box-shadow: inset 0 0 42px color-mix(in srgb, var(--color-theme) 16%, transparent);
+  }
+
+  .folha-virando.para-frente .folha-verso::after,
+  .folha-virando.para-tras .folha-frente::after {
+    background: linear-gradient(
+      to right,
+      transparent 30%,
+      color-mix(in srgb, var(--color-theme) 42%, transparent) 100%
+    );
+  }
+
+  @keyframes sombra-na-folha {
+    0% { opacity: 0; }
+    45% { opacity: 1; }
+    100% { opacity: 0.12; }
   }
 
   .folha-virando.para-frente .folha-face {
@@ -386,14 +444,39 @@
     transform: rotateY(180deg);
   }
 
-  @keyframes virar-folha-frente {
-    from { transform: rotateY(0deg); }
-    to { transform: rotateY(-180deg); }
+  /* O conteúdo real da página dentro de cada face da folha */
+  .folha-face .besta-imagem,
+  .folha-face .besta-descricao {
+    height: 100%;
+    box-sizing: border-box;
   }
 
-  @keyframes virar-folha-tras {
-    from { transform: rotateY(0deg); }
-    to { transform: rotateY(180deg); }
+  .folha-face .besta-retrato {
+    min-height: 0;
+  }
+
+  .folha-pagina-inteira {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Giro sobre o vinco, com leve arqueamento no meio do caminho */
+  @keyframes folhear-frente {
+    0% { transform: rotateY(0deg); }
+    18% { transform: rotateY(-34deg) rotateX(1.2deg) skewY(-0.8deg); }
+    50% { transform: rotateY(-92deg) rotateX(2.4deg) skewY(-1.8deg); }
+    82% { transform: rotateY(-152deg) rotateX(1.2deg) skewY(-0.8deg); }
+    100% { transform: rotateY(-180deg); }
+  }
+
+  @keyframes folhear-tras {
+    0% { transform: rotateY(0deg); }
+    18% { transform: rotateY(34deg) rotateX(1.2deg) skewY(0.8deg); }
+    50% { transform: rotateY(92deg) rotateX(2.4deg) skewY(1.8deg); }
+    82% { transform: rotateY(152deg) rotateX(1.2deg) skewY(0.8deg); }
+    100% { transform: rotateY(180deg); }
   }
 
   .bestiario-controles {
@@ -802,18 +885,52 @@
       font-size: 3.6rem;
     }
 
-    .folha-virando {
-      top: 12px;
-      bottom: 12px;
-      width: calc(100% - 24px);
+    .bestiario-livro {
+      overflow: hidden;
     }
 
-    .folha-virando.para-frente {
+    .folha-sombra-projetada {
+      top: 12px;
+      bottom: 12px;
+      left: 12px;
       right: 12px;
     }
 
-    .folha-virando.para-tras {
+    .folha-virando {
+      top: 12px;
+      bottom: 12px;
       left: 12px;
+      right: auto;
+      width: calc(100% - 24px);
+      transform-origin: left center;
+    }
+
+    .folha-virando.para-frente {
+      animation-name: folhear-frente-celular;
+    }
+
+    .folha-virando.para-tras {
+      animation-name: folhear-tras-celular;
+    }
+
+    .folha-face {
+      border-radius: 4px 14px 14px 4px;
+    }
+
+    @keyframes folhear-frente-celular {
+      0% { transform: rotateY(0deg); }
+      18% { transform: rotateY(-34deg) rotateX(1.2deg) skewY(-0.8deg); }
+      50% { transform: rotateY(-92deg) rotateX(2.4deg) skewY(-1.8deg); }
+      82% { transform: rotateY(-152deg) rotateX(1.2deg) skewY(-0.8deg); }
+      100% { transform: rotateY(-180deg); }
+    }
+
+    @keyframes folhear-tras-celular {
+      0% { transform: rotateY(-180deg); }
+      18% { transform: rotateY(-146deg) rotateX(1.2deg) skewY(0.8deg); }
+      50% { transform: rotateY(-88deg) rotateX(2.4deg) skewY(1.8deg); }
+      82% { transform: rotateY(-28deg) rotateX(1.2deg) skewY(0.8deg); }
+      100% { transform: rotateY(0deg); }
     }
 
     .bestiario-botao {
@@ -841,7 +958,8 @@
       transition: none;
     }
 
-    .folha-virando {
+    .folha-virando,
+    .folha-sombra-projetada {
       display: none;
       animation: none;
     }
@@ -1182,6 +1300,19 @@
       bestaProxima.disabled = bestas.length < 2
     }
 
+    function clonarMetade(besta, seletor) {
+      const metade = besta.querySelector(seletor)
+      return metade ? metade.cloneNode(true) : document.createElement('div')
+    }
+
+    function clonarPaginaInteira(besta) {
+      const paginaInteira = document.createElement('div')
+      paginaInteira.className = 'folha-pagina-inteira'
+      paginaInteira.appendChild(clonarMetade(besta, '.besta-imagem'))
+      paginaInteira.appendChild(clonarMetade(besta, '.besta-descricao'))
+      return paginaInteira
+    }
+
     function mostrarBesta(indice, direcao) {
       if (!bestas.length || virandoFolha) return
       const destino =
@@ -1191,18 +1322,91 @@
         return
       }
       virandoFolha = true
+      bestiarioLivro.setAttribute('aria-busy', 'true')
+      const atual = bestas[bestaAtual]
+      const proxima = bestas[destino]
+      const celular = window.matchMedia('(max-width: 640px)').matches
+
+      /* Altura travada durante o giro: a folha não encolhe nem pula */
+      proxima.hidden = false
+      const alturaFolha = Math.max(atual.offsetHeight, proxima.offsetHeight)
+      bestiarioLivro.style.minHeight =
+        alturaFolha + (celular ? 24 : 32) + 'px'
+
+      /* Página de baixo durante o giro: a metade que já pousou fica,
+         a outra já revela a besta que vem */
+      let base = null
+      if (celular) {
+        /* Avançando, a próxima já está embaixo; voltando, a atual fica
+           embaixo até a folha pousar com a anterior */
+        bestas.forEach((besta, i) => {
+          besta.hidden = i !== (direcao > 0 ? destino : bestaAtual)
+        })
+      } else {
+        base = document.createElement('article')
+        base.className = 'besta-pagina'
+        base.setAttribute('aria-hidden', 'true')
+        if (direcao > 0) {
+          base.appendChild(clonarMetade(atual, '.besta-imagem'))
+          base.appendChild(clonarMetade(proxima, '.besta-descricao'))
+        } else {
+          base.appendChild(clonarMetade(proxima, '.besta-imagem'))
+          base.appendChild(clonarMetade(atual, '.besta-descricao'))
+        }
+        const folio = atual.querySelector('.besta-folio')
+        if (folio) base.appendChild(folio.cloneNode(true))
+        bestas.forEach((besta) => {
+          besta.hidden = true
+        })
+        bestiarioLivro.appendChild(base)
+      }
+
+      /* A folha que gira carrega o conteúdo real dos dois lados */
       const folha = document.createElement('div')
       folha.className =
         'folha-virando ' + (direcao > 0 ? 'para-frente' : 'para-tras')
       folha.setAttribute('aria-hidden', 'true')
-      folha.innerHTML =
-        '<div class="folha-face"></div><div class="folha-face folha-verso"></div>'
+      const frente = document.createElement('div')
+      frente.className = 'folha-face folha-frente'
+      const verso = document.createElement('div')
+      verso.className = 'folha-face folha-verso'
+      if (celular) {
+        frente.appendChild(
+          clonarPaginaInteira(direcao > 0 ? atual : proxima)
+        )
+        verso.appendChild(
+          clonarPaginaInteira(direcao > 0 ? proxima : atual)
+        )
+      } else if (direcao > 0) {
+        frente.appendChild(clonarMetade(atual, '.besta-descricao'))
+        verso.appendChild(clonarMetade(proxima, '.besta-imagem'))
+      } else {
+        frente.appendChild(clonarMetade(atual, '.besta-imagem'))
+        verso.appendChild(clonarMetade(proxima, '.besta-descricao'))
+      }
+      folha.appendChild(frente)
+      folha.appendChild(verso)
+
+      const sombra = document.createElement('div')
+      sombra.className = 'folha-sombra-projetada'
+      sombra.setAttribute('aria-hidden', 'true')
+      bestiarioLivro.appendChild(sombra)
       bestiarioLivro.appendChild(folha)
-      window.setTimeout(() => aplicarBesta(destino), 325)
-      window.setTimeout(() => {
+
+      let concluido = false
+      function concluirFolhear() {
+        if (concluido) return
+        concluido = true
         folha.remove()
+        sombra.remove()
+        if (base) base.remove()
+        bestiarioLivro.style.minHeight = ''
+        bestiarioLivro.removeAttribute('aria-busy')
         virandoFolha = false
-      }, 680)
+        aplicarBesta(destino)
+      }
+      folha.addEventListener('animationend', concluirFolhear)
+      window.setTimeout(concluirFolhear, 1200)
     }
 
     bestaAnterior.addEventListener('click', () =>
