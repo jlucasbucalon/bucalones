@@ -58,7 +58,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 26px auto;
+    margin: 46px auto;
     max-width: 720px;
   }
 
@@ -83,46 +83,10 @@
     stroke-linecap: round;
   }
 
-  /* Navegação das cinco seções */
-  .livro-secoes-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    max-width: 860px;
-    margin: 0 auto 36px;
-  }
-
-  .secao-botao {
-    appearance: none;
-    cursor: pointer;
-    background: transparent;
-    border: 2px solid var(--color-theme);
-    border-radius: 999px;
-    padding: 10px 22px;
-    font-size: 1.02rem;
-    font-weight: 600;
-    transition: transform 0.18s ease, background-color 0.18s ease,
-      color 0.18s ease;
-  }
-
-  .secao-botao:hover {
-    transform: translateY(-2px);
-  }
-
-  .secao-botao[aria-selected='true'] {
-    background-color: var(--color-theme);
-    color: var(--bg-color);
-  }
-
-  /* Seções */
+  /* Seções empilhadas, uma embaixo da outra */
   .livro-secao {
     max-width: 900px;
-    margin: 0 auto 70px;
-  }
-
-  .livro-secao[hidden] {
-    display: none;
+    margin: 0 auto 10px;
   }
 
   .livro-secao > h2 {
@@ -196,128 +160,161 @@
     display: none !important;
   }
 
-  /* ===== Bestiário: livros numa estante ===== */
-  .estante {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    padding: 30px 18px 0;
-    border-bottom: 4px solid var(--color-theme);
-  }
-
-  .livro-lombada {
-    appearance: none;
-    cursor: pointer;
-    background: transparent;
+  /* ===== Bestiário: livro aberto, imagem de um lado, ficha do outro ===== */
+  .bestiario-livro {
+    max-width: 820px;
+    margin: 0 auto;
     border: 2px solid var(--color-theme);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    width: 86px;
-    height: 230px;
-    padding: 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    transition: transform 0.2s ease;
+    border-radius: 12px;
+    padding: 10px;
+    perspective: 1200px;
+    touch-action: pan-y;
   }
 
-  .livro-lombada:nth-child(2) { height: 258px; }
-  .livro-lombada:nth-child(3) { height: 218px; }
-  .livro-lombada:nth-child(4) { height: 244px; }
-
-  .livro-lombada:hover,
-  .livro-lombada[aria-expanded='true'] {
-    transform: translateY(-12px);
+  .bestiario-livro:focus-visible {
+    outline: 3px dashed var(--color-theme);
+    outline-offset: 3px;
   }
 
-  .livro-lombada .lombada-titulo {
-    writing-mode: vertical-rl;
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  .livro-lombada .lombada-selo {
-    width: 34px;
-    height: 34px;
-    border: 2px solid var(--color-theme);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.05rem;
-    flex: none;
-  }
-
-  .livro-aberto {
-    margin-top: 28px;
-    border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 26px;
+  .besta-pagina {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
     position: relative;
+    border: 1px solid var(--color-theme);
+    border-radius: 8px;
+    min-height: 380px;
   }
 
-  .livro-aberto::before {
+  .besta-pagina[hidden] {
+    display: none;
+  }
+
+  .besta-pagina::before {
     content: '';
     position: absolute;
-    top: 14px;
-    bottom: 14px;
+    top: 12px;
+    bottom: 12px;
     left: 50%;
     width: 2px;
     background-color: var(--color-theme);
     opacity: 0.45;
   }
 
-  .livro-aberto .pagina-livro {
-    padding: 0 24px;
+  .besta-imagem,
+  .besta-ficha {
+    padding: 28px 30px;
+    box-sizing: border-box;
   }
 
-  .livro-aberto h3 {
-    margin: 0 0 10px;
-    font-size: 1.4rem;
+  .besta-imagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
   }
 
-  .livro-aberto p {
-    margin: 0 0 12px;
-    line-height: 1.65;
-  }
-
-  .livro-aberto .retrato-vazio {
-    width: 120px;
-    height: 150px;
-    margin: 0 auto 14px;
+  .besta-imagem .retrato-vazio {
+    width: 170px;
+    height: 210px;
     border: 2px dashed var(--color-theme);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
+    font-size: 3rem;
     opacity: 0.7;
   }
 
-  .livro-aberto dl {
+  .besta-imagem p {
     margin: 0;
-    display: grid;
-    gap: 12px;
+    font-style: italic;
+    opacity: 0.85;
   }
 
-  .livro-aberto dt {
+  .besta-ficha h3 {
+    margin: 0 0 14px;
+    font-size: 1.5rem;
+  }
+
+  .besta-ficha > p {
+    margin: 0 0 18px;
+    line-height: 1.65;
+  }
+
+  .besta-ficha dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .besta-ficha dt {
     font-size: 0.85rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     opacity: 0.75;
   }
 
-  .livro-aberto dd {
+  .besta-ficha dd {
     margin: 3px 0 0;
     border-bottom: 1px solid var(--color-theme);
     min-height: 1.5em;
+  }
+
+  @keyframes virar-folha-proxima {
+    from { transform: rotateY(22deg); opacity: 0.2; }
+    to { transform: rotateY(0deg); opacity: 1; }
+  }
+
+  @keyframes virar-folha-anterior {
+    from { transform: rotateY(-22deg); opacity: 0.2; }
+    to { transform: rotateY(0deg); opacity: 1; }
+  }
+
+  .besta-pagina.virando-proxima {
+    transform-origin: left center;
+    animation: virar-folha-proxima 0.45s ease;
+  }
+
+  .besta-pagina.virando-anterior {
+    transform-origin: right center;
+    animation: virar-folha-anterior 0.45s ease;
+  }
+
+  .bestiario-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 18px;
+  }
+
+  .bestiario-botao {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .bestiario-botao:hover:not(:disabled) {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .bestiario-botao:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .bestiario-indicador {
+    font-style: italic;
+    min-width: 110px;
+    text-align: center;
   }
 
   /* ===== Personagens: cartas colecionáveis ===== */
@@ -662,21 +659,35 @@
   }
 
   @media (max-width: 640px) {
-    .livro-aberto {
+    .besta-pagina {
       grid-template-columns: 1fr;
-      gap: 24px;
+      min-height: 0;
     }
 
-    .livro-aberto::before {
+    .besta-pagina::before {
       display: none;
     }
 
-    .livro-aberto .pagina-livro {
-      padding: 0;
+    .besta-ficha {
+      border-top: 2px solid var(--color-theme);
     }
 
-    .livro-lombada {
-      width: 72px;
+    .besta-imagem,
+    .besta-ficha {
+      padding: 22px 20px;
+    }
+
+    .besta-imagem .retrato-vazio {
+      width: 130px;
+      height: 160px;
+    }
+
+    .bestiario-botao {
+      padding: 9px 16px;
+    }
+
+    .bestiario-indicador {
+      min-width: 84px;
     }
 
     .diario {
@@ -689,18 +700,16 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .secao-botao,
-    .livro-lombada,
     .carta-miolo,
     .carrossel-trilho,
-    .atlas-item {
+    .atlas-item,
+    .bestiario-botao {
       transition: none;
     }
 
-    .secao-botao:hover,
-    .livro-lombada:hover,
-    .livro-lombada[aria-expanded='true'] {
-      transform: none;
+    .besta-pagina.virando-proxima,
+    .besta-pagina.virando-anterior {
+      animation: none;
     }
   }
 </style>
@@ -723,113 +732,105 @@
     <hr />
   </div>
 
-  <nav class="livro-secoes-nav" role="tablist" aria-label="Seções do livro">
-    <button type="button" class="secao-botao" role="tab" id="botao-bestiario" aria-controls="secao-bestiario" aria-selected="true">Bestiário</button>
-    <button type="button" class="secao-botao" role="tab" id="botao-personagens" aria-controls="secao-personagens" aria-selected="false" tabindex="-1">Personagens</button>
-    <button type="button" class="secao-botao" role="tab" id="botao-notas" aria-controls="secao-notas" aria-selected="false" tabindex="-1">Notas</button>
-    <button type="button" class="secao-botao" role="tab" id="botao-artes" aria-controls="secao-artes" aria-selected="false" tabindex="-1">Artes</button>
-    <button type="button" class="secao-botao" role="tab" id="botao-mapas" aria-controls="secao-mapas" aria-selected="false" tabindex="-1">Mapas</button>
-  </nav>
-
-  <!-- ===== Bestiário: livros na estante ===== -->
-  <section class="livro-secao" role="tabpanel" id="secao-bestiario" aria-labelledby="botao-bestiario" tabindex="0">
-    <h2>Bestiário</h2>
+  <!-- ===== Bestiário: livro aberto que vira a folha ===== -->
+  <section class="livro-secao" id="secao-bestiario" aria-labelledby="secao-bestiario-titulo">
+    <h2 id="secao-bestiario-titulo">Bestiário</h2>
     <p class="secao-descricao">
-      As criaturas do universo, cada uma guardada no seu próprio livro.
-      Tire um da estante para abrir — quando o escriba revelar o que vive
-      dentro dele.
+      As criaturas do universo, uma em cada folha deste livro: de um
+      lado a imagem da besta, do outro a ficha dela. Deslize o dedo ou
+      use os botões para virar a folha.
     </p>
 
     <div class="secao-busca">
       <label for="busca-bestiario">Buscar no bestiário</label>
-      <input type="search" id="busca-bestiario" data-busca="bestiario" placeholder="nome da criatura…" autocomplete="off" />
+      <input type="search" id="busca-bestiario" data-busca="bestiario" placeholder="nome da besta…" autocomplete="off" />
     </div>
     <p class="busca-resultado" data-busca-resultado="bestiario" aria-live="polite"></p>
 
-    <div class="estante" data-busca-lista="bestiario">
-      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-1">
-        <span class="lombada-titulo">Ainda não revelado</span>
-        <span class="lombada-selo" aria-hidden="true">?</span>
-      </button>
-      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-2">
-        <span class="lombada-titulo">Ainda não revelado</span>
-        <span class="lombada-selo" aria-hidden="true">?</span>
-      </button>
-      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-3">
-        <span class="lombada-titulo">Ainda não revelado</span>
-        <span class="lombada-selo" aria-hidden="true">?</span>
-      </button>
-      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-4">
-        <span class="lombada-titulo">Ainda não revelado</span>
-        <span class="lombada-selo" aria-hidden="true">?</span>
-      </button>
+    <div class="bestiario-livro" id="bestiarioLivro" tabindex="0" role="region" aria-roledescription="livro" aria-label="Bestiário. Deslize para o lado ou use as setas do teclado para virar a folha.">
+      <div data-busca-lista="bestiario">
+      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco">
+        <div class="besta-imagem">
+          <div class="retrato-vazio" aria-hidden="true">?</div>
+          <p>Imagem ainda não revelada</p>
+        </div>
+        <div class="besta-ficha">
+          <h3>Criatura ainda não revelada</h3>
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
+          <dl>
+            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+        <div class="besta-imagem">
+          <div class="retrato-vazio" aria-hidden="true">?</div>
+          <p>Imagem ainda não revelada</p>
+        </div>
+        <div class="besta-ficha">
+          <h3>Criatura ainda não revelada</h3>
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
+          <dl>
+            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+        <div class="besta-imagem">
+          <div class="retrato-vazio" aria-hidden="true">?</div>
+          <p>Imagem ainda não revelada</p>
+        </div>
+        <div class="besta-ficha">
+          <h3>Criatura ainda não revelada</h3>
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
+          <dl>
+            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+        <div class="besta-imagem">
+          <div class="retrato-vazio" aria-hidden="true">?</div>
+          <p>Imagem ainda não revelada</p>
+        </div>
+        <div class="besta-ficha">
+          <h3>Criatura ainda não revelada</h3>
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
+          <dl>
+            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          </dl>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="bestiario-controles">
+      <button type="button" class="bestiario-botao" id="bestaAnterior">‹ Folha anterior</button>
+      <span class="bestiario-indicador" id="bestaIndicador" aria-live="polite">Folha 1 de 4</span>
+      <button type="button" class="bestiario-botao" id="bestaProxima">Virar a folha ›</button>
     </div>
     <p class="busca-vazia" data-busca-vazia="bestiario" hidden>
-      Nenhuma criatura com esse nome na estante… ainda. O bestiário cresce
+      Nenhuma besta com esse nome neste livro… ainda. O bestiário cresce
       conforme o escriba encontra o que vive neste universo.
     </p>
-
-    <div class="livro-aberto" id="livro-criatura-1" hidden>
-      <div class="pagina-livro">
-        <div class="retrato-vazio" aria-hidden="true">?</div>
-        <h3>Criatura ainda não revelada</h3>
-        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
-      </div>
-      <div class="pagina-livro">
-        <dl>
-          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="livro-aberto" id="livro-criatura-2" hidden>
-      <div class="pagina-livro">
-        <div class="retrato-vazio" aria-hidden="true">?</div>
-        <h3>Criatura ainda não revelada</h3>
-        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
-      </div>
-      <div class="pagina-livro">
-        <dl>
-          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="livro-aberto" id="livro-criatura-3" hidden>
-      <div class="pagina-livro">
-        <div class="retrato-vazio" aria-hidden="true">?</div>
-        <h3>Criatura ainda não revelada</h3>
-        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
-      </div>
-      <div class="pagina-livro">
-        <dl>
-          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-        </dl>
-      </div>
-    </div>
-    <div class="livro-aberto" id="livro-criatura-4" hidden>
-      <div class="pagina-livro">
-        <div class="retrato-vazio" aria-hidden="true">?</div>
-        <h3>Criatura ainda não revelada</h3>
-        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
-      </div>
-      <div class="pagina-livro">
-        <dl>
-          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-        </dl>
-      </div>
-    </div>
   </section>
 
+  <div class="livro-divisor" aria-hidden="true">
+    <hr />
+    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <hr />
+  </div>
+
   <!-- ===== Personagens: cartas colecionáveis ===== -->
-  <section class="livro-secao" role="tabpanel" id="secao-personagens" aria-labelledby="botao-personagens" tabindex="0" hidden>
-    <h2>Personagens</h2>
+  <section class="livro-secao" id="secao-personagens" aria-labelledby="secao-personagens-titulo">
+    <h2 id="secao-personagens-titulo">Personagens</h2>
     <p class="secao-descricao">
       Quem habita este universo, carta a carta. Toque numa carta para
       virá-la — os personagens são revelados somente quando puderem sair
@@ -873,7 +874,7 @@
           </span>
         </span>
       </button>
-      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda nao revelado. Ativar para virar a carta.">
+      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
         <span class="carta-miolo">
           <span class="carta-face">
             <span class="retrato-carta" aria-hidden="true">?</span>
@@ -895,9 +896,15 @@
     </p>
   </section>
 
+  <div class="livro-divisor" aria-hidden="true">
+    <hr />
+    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <hr />
+  </div>
+
   <!-- ===== Notas: diário em linha do tempo ===== -->
-  <section class="livro-secao" role="tabpanel" id="secao-notas" aria-labelledby="botao-notas" tabindex="0" hidden>
-    <h2>Notas</h2>
+  <section class="livro-secao" id="secao-notas" aria-labelledby="secao-notas-titulo">
+    <h2 id="secao-notas-titulo">Notas</h2>
     <p class="secao-descricao">
       O diário de bordo da escrita: registros datados do desenvolvimento
       do livro. A história em si fica guardada para o livro.
@@ -933,9 +940,15 @@
     </p>
   </section>
 
+  <div class="livro-divisor" aria-hidden="true">
+    <hr />
+    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <hr />
+  </div>
+
   <!-- ===== Artes: carrossel ===== -->
-  <section class="livro-secao" role="tabpanel" id="secao-artes" aria-labelledby="botao-artes" tabindex="0" hidden>
-    <h2>Artes</h2>
+  <section class="livro-secao" id="secao-artes" aria-labelledby="secao-artes-titulo">
+    <h2 id="secao-artes-titulo">Artes</h2>
     <p class="secao-descricao">
       Ilustrações e estudos visuais do universo, uma de cada vez, como
       pranchas folheadas à mão.
@@ -988,9 +1001,15 @@
     </p>
   </section>
 
+  <div class="livro-divisor" aria-hidden="true">
+    <hr />
+    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <hr />
+  </div>
+
   <!-- ===== Mapas: atlas ===== -->
-  <section class="livro-secao" role="tabpanel" id="secao-mapas" aria-labelledby="botao-mapas" tabindex="0" hidden>
-    <h2>Mapas</h2>
+  <section class="livro-secao" id="secao-mapas" aria-labelledby="secao-mapas-titulo">
+    <h2 id="secao-mapas-titulo">Mapas</h2>
     <p class="secao-descricao">
       O atlas do universo: as terras desenhadas à mão do escriba, uma
       prancha de cada vez.
@@ -1042,63 +1061,82 @@
         .trim()
     }
 
-    /* Navegação entre as cinco seções */
-    const botoes = Array.from(pagina.querySelectorAll('.secao-botao'))
+    /* Bestiário: livro aberto, virar a folha muda a besta */
+    const bestas = Array.from(pagina.querySelectorAll('.besta-pagina'))
+    const bestaIndicador = document.getElementById('bestaIndicador')
+    const bestaAnterior = document.getElementById('bestaAnterior')
+    const bestaProxima = document.getElementById('bestaProxima')
+    const bestiarioLivro = document.getElementById('bestiarioLivro')
+    let bestaAtual = 0
+    let bestasVisiveis = bestas.slice()
 
-    function abrirSecao(botao, focar) {
-      botoes.forEach((item) => {
-        const ativo = item === botao
-        item.setAttribute('aria-selected', ativo ? 'true' : 'false')
-        item.tabIndex = ativo ? 0 : -1
-        const painel = document.getElementById(
-          item.getAttribute('aria-controls')
-        )
-        if (painel) painel.hidden = !ativo
+    function mostrarBesta(indice, direcao) {
+      if (!bestasVisiveis.length) {
+        bestas.forEach((besta) => { besta.hidden = true })
+        bestaIndicador.textContent = 'Nenhuma folha'
+        bestaAnterior.disabled = true
+        bestaProxima.disabled = true
+        return
+      }
+      bestaAtual =
+        ((indice % bestasVisiveis.length) + bestasVisiveis.length) %
+        bestasVisiveis.length
+      bestas.forEach((besta) => {
+        besta.hidden = besta !== bestasVisiveis[bestaAtual]
+        besta.classList.remove('virando-proxima', 'virando-anterior')
       })
-      if (focar) botao.focus()
+      const folha = bestasVisiveis[bestaAtual]
+      if (direcao) {
+        void folha.offsetWidth
+        folha.classList.add(
+          direcao > 0 ? 'virando-proxima' : 'virando-anterior'
+        )
+      }
+      bestaIndicador.textContent =
+        'Folha ' + (bestaAtual + 1) + ' de ' + bestasVisiveis.length
+      bestaAnterior.disabled = bestasVisiveis.length < 2
+      bestaProxima.disabled = bestasVisiveis.length < 2
     }
 
-    botoes.forEach((botao, indice) => {
-      botao.addEventListener('click', () => abrirSecao(botao, false))
-      botao.addEventListener('keydown', (evento) => {
-        let destino = null
-        if (evento.key === 'ArrowRight') {
-          destino = botoes[(indice + 1) % botoes.length]
-        } else if (evento.key === 'ArrowLeft') {
-          destino = botoes[(indice - 1 + botoes.length) % botoes.length]
-        } else if (evento.key === 'Home') {
-          destino = botoes[0]
-        } else if (evento.key === 'End') {
-          destino = botoes[botoes.length - 1]
-        }
-        if (destino) {
-          evento.preventDefault()
-          abrirSecao(destino, true)
-        }
-      })
+    bestaAnterior.addEventListener('click', () =>
+      mostrarBesta(bestaAtual - 1, -1)
+    )
+    bestaProxima.addEventListener('click', () =>
+      mostrarBesta(bestaAtual + 1, 1)
+    )
+    bestiarioLivro.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowLeft') {
+        evento.preventDefault()
+        mostrarBesta(bestaAtual - 1, -1)
+      } else if (evento.key === 'ArrowRight') {
+        evento.preventDefault()
+        mostrarBesta(bestaAtual + 1, 1)
+      }
     })
 
-    /* Bestiário: tirar o livro da estante abre a página da criatura */
-    const lombadas = Array.from(pagina.querySelectorAll('.livro-lombada'))
-    lombadas.forEach((lombada) => {
-      lombada.addEventListener('click', () => {
-        const jaAberto = lombada.getAttribute('aria-expanded') === 'true'
-        lombadas.forEach((item) => {
-          item.setAttribute('aria-expanded', 'false')
-          const livro = document.getElementById(
-            item.getAttribute('aria-controls')
-          )
-          if (livro) livro.hidden = true
-        })
-        if (!jaAberto) {
-          lombada.setAttribute('aria-expanded', 'true')
-          const livro = document.getElementById(
-            lombada.getAttribute('aria-controls')
-          )
-          if (livro) livro.hidden = false
+    let bestaToqueX = null
+    bestiarioLivro.addEventListener(
+      'touchstart',
+      (evento) => {
+        bestaToqueX = evento.changedTouches[0].clientX
+      },
+      { passive: true }
+    )
+    bestiarioLivro.addEventListener(
+      'touchend',
+      (evento) => {
+        if (bestaToqueX === null) return
+        const deslocamento =
+          evento.changedTouches[0].clientX - bestaToqueX
+        if (Math.abs(deslocamento) > 40) {
+          mostrarBesta(bestaAtual + (deslocamento < 0 ? 1 : -1), deslocamento < 0 ? 1 : -1)
         }
-      })
-    })
+        bestaToqueX = null
+      },
+      { passive: true }
+    )
+
+    mostrarBesta(0)
 
     /* Personagens: tocar na carta vira a carta */
     pagina.querySelectorAll('.carta').forEach((carta) => {
@@ -1257,15 +1295,8 @@
 
         /* Ajustes por seção depois de filtrar */
         if (secao === 'bestiario') {
-          lombadas.forEach((lombada) => {
-            if (lombada.hidden) {
-              lombada.setAttribute('aria-expanded', 'false')
-              const livro = document.getElementById(
-                lombada.getAttribute('aria-controls')
-              )
-              if (livro) livro.hidden = true
-            }
-          })
+          bestasVisiveis = itens.filter((item) => !item.hidden)
+          mostrarBesta(0)
         }
         if (secao === 'artes') mostrarSlide(0)
         if (secao === 'mapas') {
