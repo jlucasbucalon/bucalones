@@ -1273,8 +1273,10 @@
         .trim()
     }
 
-    /* Bestiário: livro aberto, virar a folha muda a besta */
-    const bestas = Array.from(pagina.querySelectorAll('.besta-pagina'))
+    /* Bestiário: livro aberto, virar a folha muda a besta.
+       As folhas em branco do HTML são a reserva: se houver bestas
+       publicadas em /constant/bestiario.json, elas ocupam o livro. */
+    let bestas = Array.from(pagina.querySelectorAll('.besta-pagina'))
     const bestaIndicador = document.getElementById('bestaIndicador')
     const bestaAnterior = document.getElementById('bestaAnterior')
     const bestaProxima = document.getElementById('bestaProxima')
@@ -1448,6 +1450,82 @@
     )
 
     aplicarBesta(0)
+
+    /* Bestas publicadas pelo Portal: nome sobre a imagem, descrição
+       do outro lado. Texto entra com textContent (sem HTML), e a
+       imagem só é aceita de dentro de /constant/bestiario/. */
+    function criarFolhaBesta(besta, indice) {
+      const folha = document.createElement('article')
+      folha.className = 'besta-pagina'
+
+      const ladoImagem = document.createElement('div')
+      ladoImagem.className = 'besta-imagem'
+      const nome = document.createElement('h3')
+      nome.className = 'besta-nome'
+      nome.textContent = besta.nome
+      ladoImagem.appendChild(nome)
+
+      const retrato = document.createElement('div')
+      retrato.className = 'besta-retrato'
+      if (
+        typeof besta.imagem === 'string' &&
+        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)$/.test(
+          besta.imagem
+        )
+      ) {
+        const imagem = document.createElement('img')
+        imagem.src = besta.imagem
+        imagem.alt = besta.nome
+        imagem.loading = 'lazy'
+        retrato.appendChild(imagem)
+      } else {
+        retrato.setAttribute('aria-hidden', 'true')
+        retrato.textContent = '?'
+      }
+      ladoImagem.appendChild(retrato)
+      folha.appendChild(ladoImagem)
+
+      const ladoDescricao = document.createElement('div')
+      ladoDescricao.className = 'besta-descricao'
+      const descricao = document.createElement('p')
+      descricao.textContent = besta.descricao
+      ladoDescricao.appendChild(descricao)
+      folha.appendChild(ladoDescricao)
+
+      const folio = document.createElement('span')
+      folio.className = 'besta-folio'
+      folio.setAttribute('aria-hidden', 'true')
+      folio.textContent = '— ' + (indice + 1) + ' —'
+      folha.appendChild(folio)
+
+      return folha
+    }
+
+    fetch('/constant/bestiario.json', { cache: 'no-cache' })
+      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((publicadas) => {
+        if (!Array.isArray(publicadas)) return
+        const validas = publicadas.filter(
+          (besta) =>
+            besta &&
+            typeof besta.nome === 'string' &&
+            besta.nome.trim() &&
+            typeof besta.descricao === 'string' &&
+            besta.descricao.trim()
+        )
+        if (!validas.length || virandoFolha) return
+        bestas = validas.map((besta, indice) =>
+          criarFolhaBesta(
+            { nome: besta.nome.trim(), descricao: besta.descricao.trim(), imagem: besta.imagem },
+            indice
+          )
+        )
+        bestiarioLivro.replaceChildren(...bestas)
+        aplicarBesta(0)
+      })
+      .catch(() => {
+        /* Sem JSON ou com erro, ficam as folhas em branco. */
+      })
 
     /* Personagens: tocar na carta vira a carta */
     pagina.querySelectorAll('.carta').forEach((carta) => {
