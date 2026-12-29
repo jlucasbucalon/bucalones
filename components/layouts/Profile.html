@@ -19,6 +19,19 @@
     gap: 30px;
   }
 
+  .img_tx {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    img {
+      width: 10%;
+      border-radius: 10px;
+      border: 1px solid var(--color-theme);
+    }
+  }
+
   .box2 {
     border: 2px solid var(--color-theme);
     padding: 15px;
@@ -78,7 +91,10 @@
 <html>
   <section class="profile">
     <div class="box1">
-      <h2>O Bucalonês</h2>
+      <div class="img_tx">
+        <img data-image="foto" />
+        <h2>O Bucalonês</h2>
+      </div>
       <p class="txt">
         Um projeto autoral de Lucas Bucalon
         <br class="tab" />

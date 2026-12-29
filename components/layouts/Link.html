@@ -1,10 +1,30 @@
 <style>
+  @keyframes link-box-balance {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-1.8deg); }
+    40% { transform: rotate(1.8deg); }
+    60% { transform: rotate(-1deg); }
+    80% { transform: rotate(1deg); }
+    100% { transform: rotate(0deg); }
+  }
+
   .link_box {
     display: flex;
     border-radius: 10px;
     border: 2px solid var(--color-theme);
     justify-content: center;
     align-items: center;
+    transform-origin: top center;
+    transition: transform 0.2s ease;
+
+    &.balancando {
+      animation: link-box-balance 0.65s ease-in-out;
+    }
+
+    &:hover {
+      animation: none;
+      transform: translateY(-2px);
+    }
 
     a {
       display: flex;
@@ -24,6 +44,16 @@
       background-color: var(--white-black);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .link_box {
+      transition: none;
+
+      &.balancando {
+        animation: none;
+      }
+    }
+  }
 </style>
 
 <div class="link_box">
@@ -37,3 +67,39 @@
     <p>{{sinal}}</p>
   </a>
 </div>
+
+<script>
+  ;(() => {
+    if (window.__linkBalanceInitialized) return
+    window.__linkBalanceInitialized = true
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    let lastLink = null
+
+    function balancarProximo() {
+      const links = Array.from(
+        document.querySelectorAll('.link_box')
+      )
+
+      if (links.length) {
+        const alternatives = links.filter(
+          (link) => link !== lastLink
+        )
+        const pool = alternatives.length ? alternatives : links
+        const alvo = pool[Math.floor(Math.random() * pool.length)]
+
+        lastLink = alvo
+        alvo.classList.remove('balancando')
+        void alvo.offsetWidth
+        alvo.classList.add('balancando')
+      }
+
+      setTimeout(balancarProximo, 1200 + Math.random() * 2300)
+    }
+
+    setTimeout(balancarProximo, 800)
+  })()
+</script>

@@ -1,11 +1,11 @@
 // ---------- Mapas de recursos ----------
 export const imageMap = {
   foto: {
-    src: '/constant/images/fotoperfil.webp',
-    dark: '/constant/images/fotoperfil.webp',
+    src: '/constant/images/fotoperfil.png',
+    dark: '/constant/images/fotoperfil.png',
     set: {
-      src: '/constant/images/fotoperfil.webp',
-      dark: '/constant/images/fotoperfil.webp',
+      src: '/constant/images/fotoperfil.png',
+      dark: '/constant/images/fotoperfil.png',
       maxWidth: 768,
     },
   },
