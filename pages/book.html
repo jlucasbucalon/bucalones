@@ -160,15 +160,45 @@
     display: none !important;
   }
 
-  /* ===== Bestiário: livro aberto, imagem de um lado, ficha do outro ===== */
+  /* ===== Bestiário: livro aberto, nome e imagem de um lado, descrição do outro ===== */
   .bestiario-livro {
-    max-width: 820px;
+    position: relative;
+    max-width: 860px;
     margin: 0 auto;
-    border: 2px solid var(--color-theme);
-    border-radius: 12px;
-    padding: 10px;
-    perspective: 1200px;
+    border: 3px solid var(--color-theme);
+    border-radius: 8px 20px 20px 8px;
+    padding: 16px 18px;
+    perspective: 1600px;
     touch-action: pan-y;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+  }
+
+  /* Bordas das folhas sob a página aberta */
+  .bestiario-livro::before,
+  .bestiario-livro::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    border-top: 1px solid var(--color-theme);
+    border-bottom: 1px solid var(--color-theme);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .bestiario-livro::before {
+    left: 4px;
+    border-left: 1px solid var(--color-theme);
+    border-radius: 6px 0 0 6px;
+  }
+
+  .bestiario-livro::after {
+    right: 4px;
+    border-right: 1px solid var(--color-theme);
+    border-radius: 0 14px 14px 0;
   }
 
   .bestiario-livro:focus-visible {
@@ -178,108 +208,192 @@
 
   .besta-pagina {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.05fr 0.95fr;
     position: relative;
-    border: 1px solid var(--color-theme);
-    border-radius: 8px;
-    min-height: 380px;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 4px 14px 14px 4px;
+    min-height: 470px;
+    box-shadow: inset 0 0 0 5px var(--bg-color), inset 0 0 0 6px var(--color-theme);
   }
 
   .besta-pagina[hidden] {
     display: none;
   }
 
+  /* Vinco central do livro aberto */
   .besta-pagina::before {
     content: '';
     position: absolute;
-    top: 12px;
-    bottom: 12px;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 44px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--color-theme) 22%, transparent) 50%,
+      transparent
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .besta-pagina::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
     left: 50%;
     width: 2px;
+    transform: translateX(-50%);
     background-color: var(--color-theme);
-    opacity: 0.45;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .besta-imagem,
-  .besta-ficha {
-    padding: 28px 30px;
+  .besta-descricao {
+    padding: 30px 34px 46px;
     box-sizing: border-box;
+    position: relative;
   }
 
   .besta-imagem {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
     text-align: center;
   }
 
-  .besta-imagem .retrato-vazio {
-    width: 170px;
-    height: 210px;
-    border: 2px dashed var(--color-theme);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
+  .besta-nome {
+    margin: 0 0 18px;
+    font-size: 1.65rem;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+  }
+
+  .besta-nome::after {
+    content: '';
+    display: block;
+    width: 72px;
+    margin: 12px auto 0;
+    border-top: 2px solid var(--color-theme);
+    box-shadow: 0 4px 0 -1px var(--color-theme);
     opacity: 0.7;
   }
 
-  .besta-imagem p {
-    margin: 0;
-    font-style: italic;
-    opacity: 0.85;
-  }
-
-  .besta-ficha h3 {
-    margin: 0 0 14px;
-    font-size: 1.5rem;
-  }
-
-  .besta-ficha > p {
-    margin: 0 0 18px;
-    line-height: 1.65;
-  }
-
-  .besta-ficha dl {
-    margin: 0;
-    display: grid;
-    gap: 14px;
-  }
-
-  .besta-ficha dt {
-    font-size: 0.85rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .besta-retrato {
+    width: 100%;
+    flex: 1;
+    min-height: 330px;
+    border: 2px dashed var(--color-theme);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
     opacity: 0.75;
+    box-sizing: border-box;
+    overflow: hidden;
   }
 
-  .besta-ficha dd {
-    margin: 3px 0 0;
-    border-bottom: 1px solid var(--color-theme);
-    min-height: 1.5em;
+  .besta-retrato img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  @keyframes virar-folha-proxima {
-    from { transform: rotateY(22deg); opacity: 0.2; }
-    to { transform: rotateY(0deg); opacity: 1; }
+  .besta-descricao {
+    display: flex;
+    align-items: flex-start;
   }
 
-  @keyframes virar-folha-anterior {
-    from { transform: rotateY(-22deg); opacity: 0.2; }
-    to { transform: rotateY(0deg); opacity: 1; }
+  .besta-descricao p {
+    margin: 6px 0 0;
+    font-size: 1.08rem;
+    line-height: 1.85;
   }
 
-  .besta-pagina.virando-proxima {
+  .besta-descricao p::first-letter {
+    font-size: 2.7em;
+    line-height: 0.82;
+    float: left;
+    padding: 4px 10px 0 0;
+    font-weight: 700;
+  }
+
+  .besta-folio {
+    position: absolute;
+    right: 26px;
+    bottom: 14px;
+    font-style: italic;
+    opacity: 0.7;
+    z-index: 2;
+  }
+
+  /* Folha que vira por cima do livro aberto */
+  .folha-virando {
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    width: calc(50% - 18px);
+    transform-style: preserve-3d;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .folha-virando.para-frente {
+    right: 18px;
     transform-origin: left center;
-    animation: virar-folha-proxima 0.45s ease;
+    animation: virar-folha-frente 0.65s ease-in-out forwards;
   }
 
-  .besta-pagina.virando-anterior {
+  .folha-virando.para-tras {
+    left: 18px;
     transform-origin: right center;
-    animation: virar-folha-anterior 0.45s ease;
+    animation: virar-folha-tras 0.65s ease-in-out forwards;
+  }
+
+  .folha-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1.5px solid var(--color-theme);
+    background-color: var(--bg-color);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 30px,
+      color-mix(in srgb, var(--color-theme) 10%, transparent) 30px,
+      color-mix(in srgb, var(--color-theme) 10%, transparent) 31px
+    );
+    box-shadow: inset 0 0 42px color-mix(in srgb, var(--color-theme) 16%, transparent);
+  }
+
+  .folha-virando.para-frente .folha-face {
+    border-radius: 2px 14px 14px 2px;
+  }
+
+  .folha-virando.para-tras .folha-face {
+    border-radius: 4px 2px 2px 4px;
+  }
+
+  .folha-verso {
+    transform: rotateY(180deg);
+  }
+
+  @keyframes virar-folha-frente {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-180deg); }
+  }
+
+  @keyframes virar-folha-tras {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
   }
 
   .bestiario-controles {
@@ -659,27 +773,47 @@
   }
 
   @media (max-width: 640px) {
+    .bestiario-livro {
+      padding: 12px;
+      border-radius: 8px 16px 16px 8px;
+    }
+
     .besta-pagina {
       grid-template-columns: 1fr;
       min-height: 0;
     }
 
-    .besta-pagina::before {
+    .besta-pagina::before,
+    .besta-pagina::after {
       display: none;
     }
 
-    .besta-ficha {
-      border-top: 2px solid var(--color-theme);
-    }
-
     .besta-imagem,
-    .besta-ficha {
-      padding: 22px 20px;
+    .besta-descricao {
+      padding: 24px 22px 34px;
     }
 
-    .besta-imagem .retrato-vazio {
-      width: 130px;
-      height: 160px;
+    .besta-descricao {
+      border-top: 1.5px solid var(--color-theme);
+    }
+
+    .besta-retrato {
+      min-height: 280px;
+      font-size: 3.6rem;
+    }
+
+    .folha-virando {
+      top: 12px;
+      bottom: 12px;
+      width: calc(100% - 24px);
+    }
+
+    .folha-virando.para-frente {
+      right: 12px;
+    }
+
+    .folha-virando.para-tras {
+      left: 12px;
     }
 
     .bestiario-botao {
@@ -707,8 +841,8 @@
       transition: none;
     }
 
-    .besta-pagina.virando-proxima,
-    .besta-pagina.virando-anterior {
+    .folha-virando {
+      display: none;
       animation: none;
     }
   }
@@ -734,91 +868,55 @@
   <!-- ===== Bestiário: livro aberto que vira a folha ===== -->
   <section class="livro-secao" id="secao-bestiario" aria-labelledby="secao-bestiario-titulo">
     <h2 id="secao-bestiario-titulo">Bestiário</h2>
-    <p class="secao-descricao">
-      As criaturas do universo, uma em cada folha deste livro: de um
-      lado a imagem da besta, do outro a ficha dela. Deslize o dedo ou
-      use os botões para virar a folha.
-    </p>
-
-    <div class="secao-busca">
-      <label for="busca-bestiario">Buscar no bestiário</label>
-      <input type="search" id="busca-bestiario" data-busca="bestiario" placeholder="nome da besta…" autocomplete="off" />
-    </div>
-    <p class="busca-resultado" data-busca-resultado="bestiario" aria-live="polite"></p>
+    <p class="secao-descricao">As bestas deste universo, folha a folha.</p>
 
     <div class="bestiario-livro" id="bestiarioLivro" tabindex="0" role="region" aria-roledescription="livro" aria-label="Bestiário. Deslize para o lado ou use as setas do teclado para virar a folha.">
-      <div data-busca-lista="bestiario">
-      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco">
+      <article class="besta-pagina">
         <div class="besta-imagem">
-          <div class="retrato-vazio" aria-hidden="true">?</div>
-          <p>Imagem ainda não revelada</p>
+          <h3 class="besta-nome">Ainda não revelada</h3>
+          <div class="besta-retrato" aria-hidden="true">?</div>
         </div>
-        <div class="besta-ficha">
-          <h3>Criatura ainda não revelada</h3>
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
-          <dl>
-            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          </dl>
+        <div class="besta-descricao">
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
         </div>
+        <span class="besta-folio" aria-hidden="true">— 1 —</span>
       </article>
-      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+      <article class="besta-pagina" hidden>
         <div class="besta-imagem">
-          <div class="retrato-vazio" aria-hidden="true">?</div>
-          <p>Imagem ainda não revelada</p>
+          <h3 class="besta-nome">Ainda não revelada</h3>
+          <div class="besta-retrato" aria-hidden="true">?</div>
         </div>
-        <div class="besta-ficha">
-          <h3>Criatura ainda não revelada</h3>
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
-          <dl>
-            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          </dl>
+        <div class="besta-descricao">
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
         </div>
+        <span class="besta-folio" aria-hidden="true">— 2 —</span>
       </article>
-      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+      <article class="besta-pagina" hidden>
         <div class="besta-imagem">
-          <div class="retrato-vazio" aria-hidden="true">?</div>
-          <p>Imagem ainda não revelada</p>
+          <h3 class="besta-nome">Ainda não revelada</h3>
+          <div class="besta-retrato" aria-hidden="true">?</div>
         </div>
-        <div class="besta-ficha">
-          <h3>Criatura ainda não revelada</h3>
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
-          <dl>
-            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          </dl>
+        <div class="besta-descricao">
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
         </div>
+        <span class="besta-folio" aria-hidden="true">— 3 —</span>
       </article>
-      <article class="besta-pagina" data-busca-item data-busca-texto="besta criatura ainda nao revelada folha em branco" hidden>
+      <article class="besta-pagina" hidden>
         <div class="besta-imagem">
-          <div class="retrato-vazio" aria-hidden="true">?</div>
-          <p>Imagem ainda não revelada</p>
+          <h3 class="besta-nome">Ainda não revelada</h3>
+          <div class="besta-retrato" aria-hidden="true">?</div>
         </div>
-        <div class="besta-ficha">
-          <h3>Criatura ainda não revelada</h3>
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada.</p>
-          <dl>
-            <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
-            <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-            <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
-          </dl>
+        <div class="besta-descricao">
+          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
         </div>
+        <span class="besta-folio" aria-hidden="true">— 4 —</span>
       </article>
-      </div>
     </div>
     <div class="bestiario-controles">
       <button type="button" class="bestiario-botao" id="bestaAnterior">‹ Folha anterior</button>
       <span class="bestiario-indicador" id="bestaIndicador" aria-live="polite">Folha 1 de 4</span>
       <button type="button" class="bestiario-botao" id="bestaProxima">Virar a folha ›</button>
     </div>
-    <p class="busca-vazia" data-busca-vazia="bestiario" hidden>
-      Nenhuma besta com esse nome neste livro… ainda. O bestiário cresce
-      conforme o escriba encontra o que vive neste universo.
-    </p>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
@@ -1066,35 +1164,45 @@
     const bestaAnterior = document.getElementById('bestaAnterior')
     const bestaProxima = document.getElementById('bestaProxima')
     const bestiarioLivro = document.getElementById('bestiarioLivro')
+    const semMovimento = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    )
     let bestaAtual = 0
-    let bestasVisiveis = bestas.slice()
+    let virandoFolha = false
+
+    function aplicarBesta(indice) {
+      bestaAtual =
+        ((indice % bestas.length) + bestas.length) % bestas.length
+      bestas.forEach((besta, i) => {
+        besta.hidden = i !== bestaAtual
+      })
+      bestaIndicador.textContent =
+        'Folha ' + (bestaAtual + 1) + ' de ' + bestas.length
+      bestaAnterior.disabled = bestas.length < 2
+      bestaProxima.disabled = bestas.length < 2
+    }
 
     function mostrarBesta(indice, direcao) {
-      if (!bestasVisiveis.length) {
-        bestas.forEach((besta) => { besta.hidden = true })
-        bestaIndicador.textContent = 'Nenhuma folha'
-        bestaAnterior.disabled = true
-        bestaProxima.disabled = true
+      if (!bestas.length || virandoFolha) return
+      const destino =
+        ((indice % bestas.length) + bestas.length) % bestas.length
+      if (!direcao || destino === bestaAtual || semMovimento.matches) {
+        aplicarBesta(destino)
         return
       }
-      bestaAtual =
-        ((indice % bestasVisiveis.length) + bestasVisiveis.length) %
-        bestasVisiveis.length
-      bestas.forEach((besta) => {
-        besta.hidden = besta !== bestasVisiveis[bestaAtual]
-        besta.classList.remove('virando-proxima', 'virando-anterior')
-      })
-      const folha = bestasVisiveis[bestaAtual]
-      if (direcao) {
-        void folha.offsetWidth
-        folha.classList.add(
-          direcao > 0 ? 'virando-proxima' : 'virando-anterior'
-        )
-      }
-      bestaIndicador.textContent =
-        'Folha ' + (bestaAtual + 1) + ' de ' + bestasVisiveis.length
-      bestaAnterior.disabled = bestasVisiveis.length < 2
-      bestaProxima.disabled = bestasVisiveis.length < 2
+      virandoFolha = true
+      const folha = document.createElement('div')
+      folha.className =
+        'folha-virando ' + (direcao > 0 ? 'para-frente' : 'para-tras')
+      folha.setAttribute('aria-hidden', 'true')
+      folha.innerHTML =
+        '<div class="folha-face"></div><div class="folha-face folha-verso"></div>'
+      bestiarioLivro.appendChild(folha)
+      window.setTimeout(() => aplicarBesta(destino), 325)
+      window.setTimeout(() => {
+        folha.remove()
+        virandoFolha = false
+      }, 680)
     }
 
     bestaAnterior.addEventListener('click', () =>
@@ -1128,14 +1236,17 @@
         const deslocamento =
           evento.changedTouches[0].clientX - bestaToqueX
         if (Math.abs(deslocamento) > 40) {
-          mostrarBesta(bestaAtual + (deslocamento < 0 ? 1 : -1), deslocamento < 0 ? 1 : -1)
+          mostrarBesta(
+            bestaAtual + (deslocamento < 0 ? 1 : -1),
+            deslocamento < 0 ? 1 : -1
+          )
         }
         bestaToqueX = null
       },
       { passive: true }
     )
 
-    mostrarBesta(0)
+    aplicarBesta(0)
 
     /* Personagens: tocar na carta vira a carta */
     pagina.querySelectorAll('.carta').forEach((carta) => {
@@ -1293,10 +1404,6 @@
         }
 
         /* Ajustes por seção depois de filtrar */
-        if (secao === 'bestiario') {
-          bestasVisiveis = itens.filter((item) => !item.hidden)
-          mostrarBesta(0)
-        }
         if (secao === 'artes') mostrarSlide(0)
         if (secao === 'mapas') {
           const visivel = atlasItens.find((item) => !item.hidden)
