@@ -1,11 +1,11 @@
 <style>
-  /* ===== Livros: fichário / livro diário do escriba ===== */
-  .fichario-pagina {
+  /* ===== Livros: cinco seções, cada uma com seu estilo ===== */
+  .livro-pagina {
     color: var(--color-theme);
     text-align: left;
   }
 
-  .fichario-pagina .sr-only {
+  .livro-pagina .sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -14,13 +14,26 @@
     white-space: nowrap;
   }
 
-  /* Cabeçalho da página, como título escrito à tinta */
-  .fichario-cabecalho {
+  .livro-pagina button,
+  .livro-pagina input {
+    font: inherit;
+    color: var(--color-theme);
+  }
+
+  .livro-pagina button:focus-visible,
+  .livro-pagina input:focus-visible,
+  .livro-pagina [tabindex]:focus-visible {
+    outline: 3px dashed var(--color-theme);
+    outline-offset: 3px;
+  }
+
+  /* Cabeçalho */
+  .livro-cabecalho {
     margin: 50px auto 10px;
     text-align: center;
   }
 
-  .fichario-rotulo {
+  .livro-rotulo {
     margin: 0 0 8px;
     font-size: 0.95rem;
     letter-spacing: 0.22em;
@@ -28,21 +41,20 @@
     opacity: 0.75;
   }
 
-  .fichario-cabecalho h1 {
+  .livro-cabecalho h1 {
     margin: 0;
     font-size: clamp(2rem, 6vw, 3.2rem);
     line-height: 1.15;
   }
 
-  .fichario-subtitulo {
+  .livro-subtitulo {
     margin: 10px auto 0;
-    max-width: 620px;
+    max-width: 640px;
     font-size: 1.1rem;
     line-height: 1.6;
   }
 
-  /* Divisor com espiral, no espírito da torre e da ficha */
-  .fichario-divisor {
+  .livro-divisor {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -50,7 +62,7 @@
     max-width: 720px;
   }
 
-  .fichario-divisor hr {
+  .livro-divisor hr {
     flex: 1;
     min-width: 10px;
     height: 2px;
@@ -58,497 +70,984 @@
     background-color: var(--color-theme);
   }
 
-  .fichario-divisor .espiral-divisor {
+  .livro-divisor svg {
     flex: none;
     width: 34px;
     height: 34px;
   }
 
-  .fichario-divisor .espiral-divisor path {
+  .livro-divisor svg path {
     fill: none;
     stroke: var(--color-theme);
     stroke-width: 2;
     stroke-linecap: round;
   }
 
-  /* O fichário aberto: página desenhada com argolas na lateral */
-  .fichario {
-    position: relative;
-    margin: 34px auto 50px;
-    max-width: 860px;
-    border: 2px solid var(--color-theme);
-    padding: 0 26px 34px 64px;
-  }
-
-  .fichario::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 1px solid var(--color-theme);
-    opacity: 0.45;
-    pointer-events: none;
-  }
-
-  /* Argolas do fichário */
-  .fichario-argolas {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 18px;
-    width: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-    pointer-events: none;
-  }
-
-  .fichario-argolas span {
-    width: 22px;
-    height: 22px;
-    border: 2px solid var(--color-theme);
-    border-radius: 50%;
-    background: transparent;
-  }
-
-  /* Separadores do fichário */
-  .fichario-separadores {
-    position: relative;
+  /* Navegação das cinco seções */
+  .livro-secoes-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: -2px 0 0;
-    padding-top: 22px;
+    justify-content: center;
+    gap: 10px;
+    max-width: 860px;
+    margin: 0 auto 36px;
   }
 
-  .separador {
+  .secao-botao {
     appearance: none;
     cursor: pointer;
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-theme);
     background: transparent;
     border: 2px solid var(--color-theme);
-    border-bottom: none;
-    border-radius: 10px 10px 0 0;
-    padding: 10px 18px 12px;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 1.02rem;
+    font-weight: 600;
     transition: transform 0.18s ease, background-color 0.18s ease,
       color 0.18s ease;
   }
 
-  .separador:hover {
-    transform: translateY(-3px);
+  .secao-botao:hover {
+    transform: translateY(-2px);
   }
 
-  .separador[aria-selected='true'] {
+  .secao-botao[aria-selected='true'] {
     background-color: var(--color-theme);
     color: var(--bg-color);
-    transform: translateY(-3px);
   }
 
-  .separador:focus-visible,
-  .fichario-pagina a:focus-visible {
-    outline: 3px dashed var(--color-theme);
-    outline-offset: 3px;
+  /* Seções */
+  .livro-secao {
+    max-width: 900px;
+    margin: 0 auto 70px;
   }
 
-  .fichario-linha-topo {
-    height: 2px;
-    background-color: var(--color-theme);
-    margin-bottom: 28px;
-  }
-
-  /* Páginas do diário */
-  .pagina-diario[hidden] {
+  .livro-secao[hidden] {
     display: none;
   }
 
-  .pagina-diario h2 {
+  .livro-secao > h2 {
     margin: 0 0 6px;
-    font-size: 1.7rem;
-  }
-
-  .pagina-descricao {
-    margin: 0 0 24px;
-    line-height: 1.6;
-    max-width: 640px;
-  }
-
-  /* Entrada de diário datada */
-  .entrada {
-    position: relative;
-    border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 20px 22px;
-    margin-bottom: 20px;
-  }
-
-  .entrada-data {
-    margin: 0 0 8px;
-    font-size: 0.9rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-
-  .entrada h3 {
-    margin: 0 0 8px;
-    font-size: 1.3rem;
-  }
-
-  .entrada p {
-    margin: 0;
-    line-height: 1.65;
-  }
-
-  /* Página em branco pautada, esperando a tinta */
-  .pagina-em-branco {
-    border: 2px dashed var(--color-theme);
-    border-radius: 10px;
-    padding: 22px;
-    opacity: 0.92;
-  }
-
-  .pagina-em-branco .pautas {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    margin: 18px 0 6px;
-  }
-
-  .pagina-em-branco .pautas span {
-    display: block;
-    border-bottom: 1px solid var(--color-theme);
-    opacity: 0.4;
-    height: 1px;
-  }
-
-  .pagina-em-branco p {
-    margin: 0;
-    line-height: 1.65;
-    font-style: italic;
-  }
-
-  /* Moldura desenhada para arte e mapa */
-  .moldura {
-    margin: 0 0 20px;
+    font-size: 1.9rem;
     text-align: center;
   }
 
-  .moldura-desenho {
-    border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 10px;
+  .secao-descricao {
+    margin: 0 auto 26px;
+    max-width: 640px;
+    text-align: center;
+    line-height: 1.6;
   }
 
-  .moldura-desenho img {
+  /* Busca de cada seção */
+  .secao-busca {
+    max-width: 520px;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+
+  .secao-busca label {
     display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .secao-busca input {
     width: 100%;
-    height: auto;
-    border-radius: 6px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 11px 20px;
+    font-size: 1rem;
+    text-align: center;
   }
 
-  .moldura figcaption {
-    margin-top: 12px;
+  .secao-busca input::placeholder {
+    color: var(--color-theme);
+    opacity: 0.55;
     font-style: italic;
-    line-height: 1.55;
   }
 
-  /* Ficha em branco de personagem / criatura */
-  .ficha-em-branco {
+  .busca-resultado {
+    margin: 0 auto 26px;
+    text-align: center;
+    font-style: italic;
+    opacity: 0.85;
+    min-height: 1.4em;
+  }
+
+  .busca-vazia {
+    border: 2px dashed var(--color-theme);
+    border-radius: 10px;
+    padding: 26px 22px;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .busca-vazia[hidden] {
+    display: none;
+  }
+
+  [data-busca-item][hidden] {
+    display: none !important;
+  }
+
+  /* ===== Bestiário: livros numa estante ===== */
+  .estante {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 30px 18px 0;
+    border-bottom: 4px solid var(--color-theme);
+  }
+
+  .livro-lombada {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    width: 86px;
+    height: 230px;
+    padding: 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.2s ease;
+  }
+
+  .livro-lombada:nth-child(2) { height: 258px; }
+  .livro-lombada:nth-child(3) { height: 218px; }
+  .livro-lombada:nth-child(4) { height: 244px; }
+
+  .livro-lombada:hover,
+  .livro-lombada[aria-expanded='true'] {
+    transform: translateY(-12px);
+  }
+
+  .livro-lombada .lombada-titulo {
+    writing-mode: vertical-rl;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .livro-lombada .lombada-selo {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex: none;
+  }
+
+  .livro-aberto {
+    margin-top: 28px;
     border: 2px solid var(--color-theme);
     border-radius: 10px;
-    padding: 20px 22px;
-    margin-bottom: 20px;
+    padding: 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    position: relative;
   }
 
-  .ficha-em-branco .retrato-vazio {
-    width: 110px;
-    height: 140px;
-    margin-bottom: 16px;
+  .livro-aberto::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 50%;
+    width: 2px;
+    background-color: var(--color-theme);
+    opacity: 0.45;
+  }
+
+  .livro-aberto .pagina-livro {
+    padding: 0 24px;
+  }
+
+  .livro-aberto h3 {
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+  }
+
+  .livro-aberto p {
+    margin: 0 0 12px;
+    line-height: 1.65;
+  }
+
+  .livro-aberto .retrato-vazio {
+    width: 120px;
+    height: 150px;
+    margin: 0 auto 14px;
     border: 2px dashed var(--color-theme);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 2.2rem;
     opacity: 0.7;
   }
 
-  .ficha-em-branco dl {
+  .livro-aberto dl {
     margin: 0;
     display: grid;
-    gap: 14px;
+    gap: 12px;
   }
 
-  .ficha-em-branco dt {
+  .livro-aberto dt {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .livro-aberto dd {
+    margin: 3px 0 0;
+    border-bottom: 1px solid var(--color-theme);
+    min-height: 1.5em;
+  }
+
+  /* ===== Personagens: cartas colecionáveis ===== */
+  .cartas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .carta {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 220px;
+    height: 320px;
+    perspective: 900px;
+  }
+
+  .carta-miolo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s ease;
+  }
+
+  .carta[aria-expanded='true'] .carta-miolo {
+    transform: rotateY(180deg);
+  }
+
+  .carta-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 2px solid var(--color-theme);
+    border-radius: 14px;
+    padding: 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .carta-face::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--color-theme);
+    border-radius: 10px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .carta-verso {
+    transform: rotateY(180deg);
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .carta .retrato-carta {
+    width: 120px;
+    height: 140px;
+    margin: 8px 0 14px;
+    border: 2px dashed var(--color-theme);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    opacity: 0.75;
+  }
+
+  .carta .carta-nome {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .carta .carta-classe {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .carta .carta-dica {
+    margin-top: auto;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .carta-verso p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ===== Notas: páginas de diário em linha do tempo ===== */
+  .diario {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    padding-left: 34px;
+  }
+
+  .diario::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 9px;
+    width: 2px;
+    background-color: var(--color-theme);
+    opacity: 0.5;
+  }
+
+  .nota {
+    position: relative;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+
+  .nota::before {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: -33px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+    background-color: var(--bg-color);
+  }
+
+  .nota-data {
+    margin: 0 0 8px;
     font-size: 0.9rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     opacity: 0.75;
   }
 
-  .ficha-em-branco dd {
-    margin: 4px 0 0;
-    border-bottom: 1px solid var(--color-theme);
-    min-height: 1.5em;
-    opacity: 0.85;
+  .nota h3 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
   }
 
-  /* Chamada final: acompanhar a escrita */
-  .fichario-acompanhar {
-    margin: 0 auto 60px;
-    max-width: 720px;
-    text-align: center;
-  }
-
-  .fichario-acompanhar h2 {
-    margin: 0 0 10px;
-    font-size: 1.7rem;
-  }
-
-  .fichario-acompanhar p {
-    margin: 0 auto 24px;
-    max-width: 600px;
+  .nota p {
+    margin: 0;
     line-height: 1.65;
   }
 
-  .fichario-redes {
+  .nota-em-branco {
+    border-style: dashed;
+    font-style: italic;
+  }
+
+  .nota .pautas {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    max-width: 520px;
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .nota .pautas span {
+    border-bottom: 1px solid var(--color-theme);
+    opacity: 0.4;
+    height: 1px;
+  }
+
+  /* ===== Artes: carrossel ===== */
+  .carrossel {
+    max-width: 720px;
     margin: 0 auto;
   }
 
+  .carrossel-janela {
+    overflow: hidden;
+    border: 2px solid var(--color-theme);
+    border-radius: 12px;
+  }
+
+  .carrossel-trilho {
+    display: flex;
+    transition: transform 0.45s ease;
+  }
+
+  .arte-slide {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 26px;
+    text-align: center;
+  }
+
+  .arte-moldura {
+    border: 2px dashed var(--color-theme);
+    border-radius: 10px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+
+  .arte-moldura .arte-simbolo {
+    font-size: 2.6rem;
+    opacity: 0.7;
+  }
+
+  .arte-slide h3 {
+    margin: 18px 0 6px;
+    font-size: 1.3rem;
+  }
+
+  .arte-slide p {
+    margin: 0;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .carrossel-seta {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .carrossel-pontos {
+    display: flex;
+    gap: 10px;
+  }
+
+  .carrossel-ponto {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+  }
+
+  .carrossel-ponto[aria-current='true'] {
+    background-color: var(--color-theme);
+  }
+
+  /* ===== Mapas: atlas ===== */
+  .atlas {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .atlas-moldura {
+    border: 2px solid var(--color-theme);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .atlas-moldura img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .atlas-vazio {
+    min-height: 320px;
+    border: 2px dashed var(--color-theme);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .atlas-vazio .atlas-simbolo {
+    font-size: 2.6rem;
+    font-style: normal;
+    opacity: 0.7;
+  }
+
+  .atlas-legenda {
+    margin: 16px 0 4px;
+    font-style: italic;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .atlas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .atlas-item {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .atlas-item[aria-pressed='true'] {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
   @media (max-width: 640px) {
-    .fichario {
-      padding: 0 16px 28px 50px;
+    .livro-aberto {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
 
-    .fichario-argolas {
-      left: 12px;
-      width: 24px;
+    .livro-aberto::before {
+      display: none;
     }
 
-    .fichario-argolas span {
-      width: 18px;
-      height: 18px;
+    .livro-aberto .pagina-livro {
+      padding: 0;
     }
 
-    .separador {
-      padding: 8px 12px 10px;
-      font-size: 0.95rem;
+    .livro-lombada {
+      width: 72px;
+    }
+
+    .diario {
+      padding-left: 28px;
+    }
+
+    .nota::before {
+      left: -27px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .separador {
+    .secao-botao,
+    .livro-lombada,
+    .carta-miolo,
+    .carrossel-trilho,
+    .atlas-item {
       transition: none;
     }
 
-    .separador:hover,
-    .separador[aria-selected='true'] {
+    .secao-botao:hover,
+    .livro-lombada:hover,
+    .livro-lombada[aria-expanded='true'] {
       transform: none;
     }
   }
 </style>
 
-<div class="fichario-pagina" id="ficharioPagina">
-  <header class="fichario-cabecalho">
-    <p class="fichario-rotulo">Fichário do escriba</p>
+<div class="livro-pagina" id="livroPagina">
+  <header class="livro-cabecalho">
+    <p class="livro-rotulo">Livro 1 · em construção</p>
     <h1>O Primeiro Prólogo</h1>
-    <p class="fichario-subtitulo">
-      O Livro 1 de O Bucalonês está sendo escrito. Aqui não mora o livro
-      inteiro: este é o fichário do caminho, onde ficam apenas as notas e os
-      registros da jornada — artes, mapas, fichas e bestiário, página a
-      página, conforme o universo cresce.
+    <p class="livro-subtitulo">
+      O livro está sendo escrito. Aqui não mora a história inteira: ficam
+      apenas as notas e os registros do caminho — o bestiário, os
+      personagens, as artes e os mapas, revelados aos poucos conforme o
+      universo cresce.
     </p>
   </header>
 
-  <div class="fichario-divisor" aria-hidden="true">
+  <div class="livro-divisor" aria-hidden="true">
     <hr />
-    <svg class="espiral-divisor" viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
     <hr />
   </div>
 
-  <section class="fichario" aria-label="Fichário do Livro 1, O Primeiro Prólogo">
-    <div class="fichario-argolas" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
+  <nav class="livro-secoes-nav" role="tablist" aria-label="Seções do livro">
+    <button type="button" class="secao-botao" role="tab" id="botao-bestiario" aria-controls="secao-bestiario" aria-selected="true">Bestiário</button>
+    <button type="button" class="secao-botao" role="tab" id="botao-personagens" aria-controls="secao-personagens" aria-selected="false" tabindex="-1">Personagens</button>
+    <button type="button" class="secao-botao" role="tab" id="botao-notas" aria-controls="secao-notas" aria-selected="false" tabindex="-1">Notas</button>
+    <button type="button" class="secao-botao" role="tab" id="botao-artes" aria-controls="secao-artes" aria-selected="false" tabindex="-1">Artes</button>
+    <button type="button" class="secao-botao" role="tab" id="botao-mapas" aria-controls="secao-mapas" aria-selected="false" tabindex="-1">Mapas</button>
+  </nav>
+
+  <!-- ===== Bestiário: livros na estante ===== -->
+  <section class="livro-secao" role="tabpanel" id="secao-bestiario" aria-labelledby="botao-bestiario" tabindex="0">
+    <h2>Bestiário</h2>
+    <p class="secao-descricao">
+      As criaturas do universo, cada uma guardada no seu próprio livro.
+      Tire um da estante para abrir — quando o escriba revelar o que vive
+      dentro dele.
+    </p>
+
+    <div class="secao-busca">
+      <label for="busca-bestiario">Buscar no bestiário</label>
+      <input type="search" id="busca-bestiario" data-busca="bestiario" placeholder="nome da criatura…" autocomplete="off" />
     </div>
+    <p class="busca-resultado" data-busca-resultado="bestiario" aria-live="polite"></p>
 
-    <div class="fichario-separadores" role="tablist" aria-label="Seções do fichário">
-      <button type="button" class="separador" role="tab" id="separador-notas" aria-controls="pagina-notas" aria-selected="true">Notas</button>
-      <button type="button" class="separador" role="tab" id="separador-artes" aria-controls="pagina-artes" aria-selected="false" tabindex="-1">Artes</button>
-      <button type="button" class="separador" role="tab" id="separador-mapas" aria-controls="pagina-mapas" aria-selected="false" tabindex="-1">Mapas</button>
-      <button type="button" class="separador" role="tab" id="separador-personagens" aria-controls="pagina-personagens" aria-selected="false" tabindex="-1">Personagens</button>
-      <button type="button" class="separador" role="tab" id="separador-bestiario" aria-controls="pagina-bestiario" aria-selected="false" tabindex="-1">Bestiário</button>
+    <div class="estante" data-busca-lista="bestiario">
+      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-1">
+        <span class="lombada-titulo">Ainda não revelado</span>
+        <span class="lombada-selo" aria-hidden="true">?</span>
+      </button>
+      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-2">
+        <span class="lombada-titulo">Ainda não revelado</span>
+        <span class="lombada-selo" aria-hidden="true">?</span>
+      </button>
+      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-3">
+        <span class="lombada-titulo">Ainda não revelado</span>
+        <span class="lombada-selo" aria-hidden="true">?</span>
+      </button>
+      <button type="button" class="livro-lombada" data-busca-item data-busca-texto="criatura ainda nao revelada livro fechado" aria-expanded="false" aria-controls="livro-criatura-4">
+        <span class="lombada-titulo">Ainda não revelado</span>
+        <span class="lombada-selo" aria-hidden="true">?</span>
+      </button>
     </div>
-    <div class="fichario-linha-topo" aria-hidden="true"></div>
+    <p class="busca-vazia" data-busca-vazia="bestiario" hidden>
+      Nenhuma criatura com esse nome na estante… ainda. O bestiário cresce
+      conforme o escriba encontra o que vive neste universo.
+    </p>
 
-    <div class="pagina-diario" role="tabpanel" id="pagina-notas" aria-labelledby="separador-notas" tabindex="0">
-      <h2>Notas do caminho</h2>
-      <p class="pagina-descricao">
-        Registros da escrita, datados como páginas de diário. O que pode ser
-        mostrado do desenvolvimento do livro aparece aqui; a história em si
-        fica guardada para o livro.
-      </p>
-
-      <article class="entrada">
-        <p class="entrada-data">Dezembro de 2026</p>
-        <h3>O fichário se abre</h3>
-        <p>
-          O Primeiro Prólogo está em construção. Este fichário nasce para
-          guardar o que o caminho revelar: uma nota aqui, um mapa ali, uma
-          ficha quando um personagem puder ser apresentado. Volte de tempos
-          em tempos — novas páginas serão escritas.
-        </p>
-      </article>
-
-      <div class="pagina-em-branco">
-        <p>A próxima nota ainda está sendo escrita…</p>
-        <div class="pautas" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pagina-diario" role="tabpanel" id="pagina-artes" aria-labelledby="separador-artes" tabindex="0" hidden>
-      <h2>Artes</h2>
-      <p class="pagina-descricao">
-        Ilustrações e estudos visuais do universo, guardados entre as
-        páginas do fichário conforme forem nascendo.
-      </p>
-
-      <div class="pagina-em-branco">
-        <p>A primeira arte ainda está sendo desenhada…</p>
-        <div class="pautas" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pagina-diario" role="tabpanel" id="pagina-mapas" aria-labelledby="separador-mapas" tabindex="0" hidden>
-      <h2>Mapas</h2>
-      <p class="pagina-descricao">
-        As terras do universo, desenhadas à mão do escriba. Cada mapa novo
-        entra nesta seção do fichário.
-      </p>
-
-      <figure class="moldura">
-        <div class="moldura-desenho">
-          <img data-image="mapa" alt="Mapa desenhado do universo de O Bucalonês, ainda em construção" loading="lazy" />
-        </div>
-        <figcaption>
-          O mapa do universo, ainda em construção — as terras ganham nome e
-          forma conforme a história avança.
-        </figcaption>
-      </figure>
-
-      <div class="pagina-em-branco">
-        <p>Novos mapas serão pregados nesta página…</p>
-        <div class="pautas" aria-hidden="true">
-          <span></span><span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="pagina-diario" role="tabpanel" id="pagina-personagens" aria-labelledby="separador-personagens" tabindex="0" hidden>
-      <h2>Fichas de personagens</h2>
-      <p class="pagina-descricao">
-        Quem habita este universo, apresentado ficha a ficha — somente
-        quando cada personagem puder sair do livro para o fichário.
-      </p>
-
-      <div class="ficha-em-branco" aria-label="Ficha de personagem ainda em branco">
+    <div class="livro-aberto" id="livro-criatura-1" hidden>
+      <div class="pagina-livro">
         <div class="retrato-vazio" aria-hidden="true">?</div>
+        <h3>Criatura ainda não revelada</h3>
+        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
+      </div>
+      <div class="pagina-livro">
         <dl>
-          <div>
-            <dt>Nome</dt>
-            <dd><span class="sr-only">ainda não revelado</span></dd>
-          </div>
-          <div>
-            <dt>Quem é</dt>
-            <dd><span class="sr-only">ainda não revelado</span></dd>
-          </div>
-          <div>
-            <dt>Notas do escriba</dt>
-            <dd><span class="sr-only">ainda não revelado</span></dd>
-          </div>
+          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
         </dl>
       </div>
-
-      <div class="pagina-em-branco">
-        <p>Nenhuma ficha revelada ainda. Os personagens esperam a hora certa…</p>
-      </div>
     </div>
-
-    <div class="pagina-diario" role="tabpanel" id="pagina-bestiario" aria-labelledby="separador-bestiario" tabindex="0" hidden>
-      <h2>Bestiário</h2>
-      <p class="pagina-descricao">
-        As criaturas do universo, registradas como num caderno de campo:
-        o que são, onde vivem e o que o escriba já sabe sobre elas.
-      </p>
-
-      <div class="ficha-em-branco" aria-label="Ficha de criatura ainda em branco">
+    <div class="livro-aberto" id="livro-criatura-2" hidden>
+      <div class="pagina-livro">
         <div class="retrato-vazio" aria-hidden="true">?</div>
+        <h3>Criatura ainda não revelada</h3>
+        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
+      </div>
+      <div class="pagina-livro">
         <dl>
-          <div>
-            <dt>Criatura</dt>
-            <dd><span class="sr-only">ainda não revelada</span></dd>
-          </div>
-          <div>
-            <dt>Onde vive</dt>
-            <dd><span class="sr-only">ainda não revelada</span></dd>
-          </div>
-          <div>
-            <dt>Notas do escriba</dt>
-            <dd><span class="sr-only">ainda não revelada</span></dd>
-          </div>
+          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
         </dl>
       </div>
-
-      <div class="pagina-em-branco">
-        <p>Nenhuma criatura registrada ainda. O bestiário aguarda o primeiro encontro…</p>
+    </div>
+    <div class="livro-aberto" id="livro-criatura-3" hidden>
+      <div class="pagina-livro">
+        <div class="retrato-vazio" aria-hidden="true">?</div>
+        <h3>Criatura ainda não revelada</h3>
+        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
+      </div>
+      <div class="pagina-livro">
+        <dl>
+          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="livro-aberto" id="livro-criatura-4" hidden>
+      <div class="pagina-livro">
+        <div class="retrato-vazio" aria-hidden="true">?</div>
+        <h3>Criatura ainda não revelada</h3>
+        <p>Este livro ainda está fechado. A criatura que mora nele espera a hora certa de ser apresentada.</p>
+      </div>
+      <div class="pagina-livro">
+        <dl>
+          <div><dt>Criatura</dt><dd><span class="sr-only">ainda não revelada</span></dd></div>
+          <div><dt>Onde vive</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+          <div><dt>Notas do escriba</dt><dd><span class="sr-only">ainda não revelado</span></dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="fichario-acompanhar" aria-labelledby="acompanhar-titulo">
-    <h2 id="acompanhar-titulo">Acompanhe a escrita</h2>
-    <p>
-      O universo cresce toda semana nos perfis @bucalones: o desenvolvimento,
-      os mapas e as descobertas do caminho. O livro, quando estiver pronto,
-      chega para quem acompanhou a jornada.
+  <!-- ===== Personagens: cartas colecionáveis ===== -->
+  <section class="livro-secao" role="tabpanel" id="secao-personagens" aria-labelledby="botao-personagens" tabindex="0" hidden>
+    <h2>Personagens</h2>
+    <p class="secao-descricao">
+      Quem habita este universo, carta a carta. Toque numa carta para
+      virá-la — os personagens são revelados somente quando puderem sair
+      do livro.
     </p>
-    <div class="fichario-redes">
-      <div
-        data-component="Link"
-        data-props='{"text":"Instagram", "icon":"instagram", "url":"https://instagram.com/bucalones", "tooltip":"Instagram", "sinal":"⇗"}'
-      ></div>
-      <div
-        data-component="Link"
-        data-props='{"text":"TikTok", "icon":"tiktok", "url":"https://tiktok.com/@bucalones", "tooltip":"TikTok", "sinal":"⇗"}'
-      ></div>
-      <div
-        data-component="Link"
-        data-props='{"text":"Youtube", "icon":"youtube", "url":"https://youtube.com/@bucalones", "tooltip":"Youtube", "sinal":"⇗"}'
-      ></div>
+
+    <div class="secao-busca">
+      <label for="busca-personagens">Buscar personagem</label>
+      <input type="search" id="busca-personagens" data-busca="personagens" placeholder="nome do personagem…" autocomplete="off" />
     </div>
+    <p class="busca-resultado" data-busca-resultado="personagens" aria-live="polite"></p>
+
+    <div class="cartas" data-busca-lista="personagens">
+      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
+        <span class="carta-miolo">
+          <span class="carta-face">
+            <span class="retrato-carta" aria-hidden="true">?</span>
+            <span class="carta-nome">Ainda não revelado</span>
+            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
+            <span class="carta-dica">Virar a carta</span>
+          </span>
+          <span class="carta-face carta-verso">
+            <span class="carta-nome">Quem será?</span>
+            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
+            <span class="carta-dica">Virar de volta</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
+        <span class="carta-miolo">
+          <span class="carta-face">
+            <span class="retrato-carta" aria-hidden="true">?</span>
+            <span class="carta-nome">Ainda não revelado</span>
+            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
+            <span class="carta-dica">Virar a carta</span>
+          </span>
+          <span class="carta-face carta-verso">
+            <span class="carta-nome">Quem será?</span>
+            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
+            <span class="carta-dica">Virar de volta</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda nao revelado. Ativar para virar a carta.">
+        <span class="carta-miolo">
+          <span class="carta-face">
+            <span class="retrato-carta" aria-hidden="true">?</span>
+            <span class="carta-nome">Ainda não revelado</span>
+            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
+            <span class="carta-dica">Virar a carta</span>
+          </span>
+          <span class="carta-face carta-verso">
+            <span class="carta-nome">Quem será?</span>
+            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
+            <span class="carta-dica">Virar de volta</span>
+          </span>
+        </span>
+      </button>
+    </div>
+    <p class="busca-vazia" data-busca-vazia="personagens" hidden>
+      Nenhuma carta com esse nome… ainda. Novas cartas entram na coleção
+      conforme os personagens são revelados.
+    </p>
+  </section>
+
+  <!-- ===== Notas: diário em linha do tempo ===== -->
+  <section class="livro-secao" role="tabpanel" id="secao-notas" aria-labelledby="botao-notas" tabindex="0" hidden>
+    <h2>Notas</h2>
+    <p class="secao-descricao">
+      O diário de bordo da escrita: registros datados do desenvolvimento
+      do livro. A história em si fica guardada para o livro.
+    </p>
+
+    <div class="secao-busca">
+      <label for="busca-notas">Buscar nas notas</label>
+      <input type="search" id="busca-notas" data-busca="notas" placeholder="palavra da nota…" autocomplete="off" />
+    </div>
+    <p class="busca-resultado" data-busca-resultado="notas" aria-live="polite"></p>
+
+    <div class="diario" data-busca-lista="notas">
+      <article class="nota" data-busca-item data-busca-texto="o caminho se abre dezembro 2026 primeiro prologo construcao notas registros jornada">
+        <p class="nota-data">Dezembro de 2026</p>
+        <h3>O caminho se abre</h3>
+        <p>
+          O Primeiro Prólogo está em construção. Esta página nasce para
+          guardar o que o caminho revelar: uma nota aqui, um mapa ali, uma
+          carta quando um personagem puder ser apresentado. Volte de tempos
+          em tempos — novas páginas serão escritas.
+        </p>
+      </article>
+      <article class="nota nota-em-branco" data-busca-item data-busca-texto="proxima nota ainda sendo escrita pagina em branco">
+        <p>A próxima nota ainda está sendo escrita…</p>
+        <div class="pautas" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </article>
+    </div>
+    <p class="busca-vazia" data-busca-vazia="notas" hidden>
+      Nenhuma nota com essa palavra… ainda. O diário ganha páginas novas
+      conforme a escrita avança.
+    </p>
+  </section>
+
+  <!-- ===== Artes: carrossel ===== -->
+  <section class="livro-secao" role="tabpanel" id="secao-artes" aria-labelledby="botao-artes" tabindex="0" hidden>
+    <h2>Artes</h2>
+    <p class="secao-descricao">
+      Ilustrações e estudos visuais do universo, uma de cada vez, como
+      pranchas folheadas à mão.
+    </p>
+
+    <div class="secao-busca">
+      <label for="busca-artes">Buscar arte</label>
+      <input type="search" id="busca-artes" data-busca="artes" placeholder="nome da arte…" autocomplete="off" />
+    </div>
+    <p class="busca-resultado" data-busca-resultado="artes" aria-live="polite"></p>
+
+    <div class="carrossel" id="carrosselArtes">
+      <div class="carrossel-janela" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Artes do universo">
+        <div class="carrossel-trilho" data-busca-lista="artes">
+          <div class="arte-slide" data-busca-item data-busca-texto="arte ainda sendo desenhada moldura vazia primeira">
+            <div class="arte-moldura">
+              <span class="arte-simbolo" aria-hidden="true">✦</span>
+              <p>A primeira arte ainda está sendo desenhada…</p>
+            </div>
+            <h3>Arte ainda não revelada</h3>
+            <p>Uma prancha em branco, esperando a tinta.</p>
+          </div>
+          <div class="arte-slide" data-busca-item data-busca-texto="arte ainda sendo desenhada moldura vazia estudo">
+            <div class="arte-moldura">
+              <span class="arte-simbolo" aria-hidden="true">✦</span>
+              <p>Um estudo visual a caminho…</p>
+            </div>
+            <h3>Arte ainda não revelada</h3>
+            <p>Uma prancha em branco, esperando a tinta.</p>
+          </div>
+          <div class="arte-slide" data-busca-item data-busca-texto="arte ainda sendo desenhada moldura vazia ilustracao">
+            <div class="arte-moldura">
+              <span class="arte-simbolo" aria-hidden="true">✦</span>
+              <p>Uma ilustração a caminho…</p>
+            </div>
+            <h3>Arte ainda não revelada</h3>
+            <p>Uma prancha em branco, esperando a tinta.</p>
+          </div>
+        </div>
+      </div>
+      <div class="carrossel-controles">
+        <button type="button" class="carrossel-seta" id="arteAnterior" aria-label="Arte anterior">‹</button>
+        <div class="carrossel-pontos" id="artePontos"></div>
+        <button type="button" class="carrossel-seta" id="arteProxima" aria-label="Próxima arte">›</button>
+      </div>
+    </div>
+    <p class="busca-vazia" data-busca-vazia="artes" hidden>
+      Nenhuma arte com esse nome… ainda. Novas pranchas entram no
+      carrossel conforme forem desenhadas.
+    </p>
+  </section>
+
+  <!-- ===== Mapas: atlas ===== -->
+  <section class="livro-secao" role="tabpanel" id="secao-mapas" aria-labelledby="botao-mapas" tabindex="0" hidden>
+    <h2>Mapas</h2>
+    <p class="secao-descricao">
+      O atlas do universo: as terras desenhadas à mão do escriba, uma
+      prancha de cada vez.
+    </p>
+
+    <div class="secao-busca">
+      <label for="busca-mapas">Buscar mapa</label>
+      <input type="search" id="busca-mapas" data-busca="mapas" placeholder="nome do mapa ou da terra…" autocomplete="off" />
+    </div>
+    <p class="busca-resultado" data-busca-resultado="mapas" aria-live="polite"></p>
+
+    <div class="atlas">
+      <div class="atlas-moldura">
+        <div id="atlasPranchaUniverso">
+          <img data-image="mapa" alt="Mapa desenhado do universo de O Bucalonês, ainda em construção" loading="lazy" />
+        </div>
+        <div class="atlas-vazio" id="atlasPranchaVazia" hidden>
+          <span class="atlas-simbolo" aria-hidden="true">✦</span>
+          <p>Estas terras ainda não foram desenhadas…</p>
+        </div>
+      </div>
+      <p class="atlas-legenda" id="atlasLegenda">
+        O mapa do universo, ainda em construção — as terras ganham nome e
+        forma conforme a história avança.
+      </p>
+
+      <div class="atlas-lista" data-busca-lista="mapas">
+        <button type="button" class="atlas-item" data-busca-item data-busca-texto="mapa do universo terras mundo" data-atlas="universo" aria-pressed="true">Mapa do universo</button>
+        <button type="button" class="atlas-item" data-busca-item data-busca-texto="terras ainda nao desenhadas mapa futuro" data-atlas="vazia" aria-pressed="false">Terras ainda não desenhadas</button>
+      </div>
+    </div>
+    <p class="busca-vazia" data-busca-vazia="mapas" hidden>
+      Nenhum mapa com esse nome no atlas… ainda. Novas pranchas entram
+      conforme as terras são desenhadas.
+    </p>
   </section>
 </div>
 
 <script>
   ;(() => {
-    const pagina = document.getElementById('ficharioPagina')
+    const pagina = document.getElementById('livroPagina')
     if (!pagina) return
 
-    const separadores = Array.from(pagina.querySelectorAll('.separador'))
+    function normalizar(texto) {
+      return (texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+    }
 
-    function abrirSeparador(separador, focar) {
-      separadores.forEach((item) => {
-        const ativo = item === separador
+    /* Navegação entre as cinco seções */
+    const botoes = Array.from(pagina.querySelectorAll('.secao-botao'))
+
+    function abrirSecao(botao, focar) {
+      botoes.forEach((item) => {
+        const ativo = item === botao
         item.setAttribute('aria-selected', ativo ? 'true' : 'false')
         item.tabIndex = ativo ? 0 : -1
         const painel = document.getElementById(
@@ -556,28 +1055,222 @@
         )
         if (painel) painel.hidden = !ativo
       })
-      if (focar) separador.focus()
+      if (focar) botao.focus()
     }
 
-    separadores.forEach((separador, indice) => {
-      separador.addEventListener('click', () => abrirSeparador(separador, false))
-      separador.addEventListener('keydown', (evento) => {
+    botoes.forEach((botao, indice) => {
+      botao.addEventListener('click', () => abrirSecao(botao, false))
+      botao.addEventListener('keydown', (evento) => {
         let destino = null
         if (evento.key === 'ArrowRight') {
-          destino = separadores[(indice + 1) % separadores.length]
+          destino = botoes[(indice + 1) % botoes.length]
         } else if (evento.key === 'ArrowLeft') {
-          destino =
-            separadores[
-              (indice - 1 + separadores.length) % separadores.length
-            ]
+          destino = botoes[(indice - 1 + botoes.length) % botoes.length]
         } else if (evento.key === 'Home') {
-          destino = separadores[0]
+          destino = botoes[0]
         } else if (evento.key === 'End') {
-          destino = separadores[separadores.length - 1]
+          destino = botoes[botoes.length - 1]
         }
         if (destino) {
           evento.preventDefault()
-          abrirSeparador(destino, true)
+          abrirSecao(destino, true)
+        }
+      })
+    })
+
+    /* Bestiário: tirar o livro da estante abre a página da criatura */
+    const lombadas = Array.from(pagina.querySelectorAll('.livro-lombada'))
+    lombadas.forEach((lombada) => {
+      lombada.addEventListener('click', () => {
+        const jaAberto = lombada.getAttribute('aria-expanded') === 'true'
+        lombadas.forEach((item) => {
+          item.setAttribute('aria-expanded', 'false')
+          const livro = document.getElementById(
+            item.getAttribute('aria-controls')
+          )
+          if (livro) livro.hidden = true
+        })
+        if (!jaAberto) {
+          lombada.setAttribute('aria-expanded', 'true')
+          const livro = document.getElementById(
+            lombada.getAttribute('aria-controls')
+          )
+          if (livro) livro.hidden = false
+        }
+      })
+    })
+
+    /* Personagens: tocar na carta vira a carta */
+    pagina.querySelectorAll('.carta').forEach((carta) => {
+      carta.addEventListener('click', () => {
+        const virada = carta.getAttribute('aria-expanded') === 'true'
+        carta.setAttribute('aria-expanded', virada ? 'false' : 'true')
+      })
+    })
+
+    /* Artes: carrossel */
+    const trilho = pagina.querySelector('.carrossel-trilho')
+    const slides = Array.from(pagina.querySelectorAll('.arte-slide'))
+    const pontosCaixa = document.getElementById('artePontos')
+    let slideAtual = 0
+
+    function slidesVisiveis() {
+      return slides.filter((slide) => !slide.hidden)
+    }
+
+    function mostrarSlide(indice) {
+      const visiveis = slidesVisiveis()
+      if (!visiveis.length) {
+        trilho.style.transform = 'translateX(0)'
+        pontosCaixa.innerHTML = ''
+        return
+      }
+      slideAtual = ((indice % visiveis.length) + visiveis.length) % visiveis.length
+      const alvo = visiveis[slideAtual]
+      const posicao = slides.indexOf(alvo)
+      trilho.style.transform = 'translateX(-' + posicao * 100 + '%)'
+      pontosCaixa.innerHTML = ''
+      visiveis.forEach((slide, i) => {
+        const ponto = document.createElement('button')
+        ponto.type = 'button'
+        ponto.className = 'carrossel-ponto'
+        ponto.setAttribute('aria-label', 'Ir para a arte ' + (i + 1))
+        ponto.setAttribute(
+          'aria-current',
+          i === slideAtual ? 'true' : 'false'
+        )
+        ponto.addEventListener('click', () => mostrarSlide(i))
+        pontosCaixa.appendChild(ponto)
+      })
+    }
+
+    document
+      .getElementById('arteAnterior')
+      .addEventListener('click', () => mostrarSlide(slideAtual - 1))
+    document
+      .getElementById('arteProxima')
+      .addEventListener('click', () => mostrarSlide(slideAtual + 1))
+
+    const janela = pagina.querySelector('.carrossel-janela')
+    janela.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowLeft') {
+        evento.preventDefault()
+        mostrarSlide(slideAtual - 1)
+      } else if (evento.key === 'ArrowRight') {
+        evento.preventDefault()
+        mostrarSlide(slideAtual + 1)
+      }
+    })
+
+    let toqueInicioX = null
+    janela.addEventListener(
+      'touchstart',
+      (evento) => {
+        toqueInicioX = evento.changedTouches[0].clientX
+      },
+      { passive: true }
+    )
+    janela.addEventListener(
+      'touchend',
+      (evento) => {
+        if (toqueInicioX === null) return
+        const deslocamento = evento.changedTouches[0].clientX - toqueInicioX
+        if (Math.abs(deslocamento) > 40) {
+          mostrarSlide(slideAtual + (deslocamento < 0 ? 1 : -1))
+        }
+        toqueInicioX = null
+      },
+      { passive: true }
+    )
+
+    mostrarSlide(0)
+
+    /* Mapas: atlas, trocar a prancha */
+    const atlasItens = Array.from(pagina.querySelectorAll('.atlas-item'))
+    const pranchaUniverso = document.getElementById('atlasPranchaUniverso')
+    const pranchaVazia = document.getElementById('atlasPranchaVazia')
+    const atlasLegenda = document.getElementById('atlasLegenda')
+    const legendas = {
+      universo:
+        'O mapa do universo, ainda em construção — as terras ganham nome e forma conforme a história avança.',
+      vazia:
+        'Uma prancha em branco do atlas, esperando as próximas terras serem desenhadas.',
+    }
+
+    function mostrarPrancha(item) {
+      atlasItens.forEach((outro) =>
+        outro.setAttribute('aria-pressed', outro === item ? 'true' : 'false')
+      )
+      const tipo = item.getAttribute('data-atlas')
+      pranchaUniverso.hidden = tipo !== 'universo'
+      pranchaVazia.hidden = tipo !== 'vazia'
+      atlasLegenda.textContent = legendas[tipo] || ''
+    }
+
+    atlasItens.forEach((item) => {
+      item.addEventListener('click', () => mostrarPrancha(item))
+    })
+
+    /* Busca própria de cada seção */
+    pagina.querySelectorAll('[data-busca]').forEach((campo) => {
+      const secao = campo.getAttribute('data-busca')
+      const lista = pagina.querySelector(
+        '[data-busca-lista="' + secao + '"]'
+      )
+      const itens = lista
+        ? Array.from(lista.querySelectorAll('[data-busca-item]'))
+        : []
+      const vazia = pagina.querySelector(
+        '[data-busca-vazia="' + secao + '"]'
+      )
+      const resultado = pagina.querySelector(
+        '[data-busca-resultado="' + secao + '"]'
+      )
+
+      campo.addEventListener('input', () => {
+        const termo = normalizar(campo.value)
+        let encontrados = 0
+        itens.forEach((item) => {
+          const texto = normalizar(
+            (item.getAttribute('data-busca-texto') || '') +
+              ' ' +
+              item.textContent
+          )
+          const combina = !termo || texto.includes(termo)
+          item.hidden = !combina
+          if (combina) encontrados += 1
+        })
+
+        if (vazia) vazia.hidden = encontrados > 0
+        if (resultado) {
+          resultado.textContent = !termo
+            ? ''
+            : encontrados === 0
+              ? 'Nada encontrado para “' + campo.value.trim() + '”.'
+              : encontrados === 1
+                ? '1 resultado para “' + campo.value.trim() + '”.'
+                : encontrados +
+                  ' resultados para “' +
+                  campo.value.trim() +
+                  '”.'
+        }
+
+        /* Ajustes por seção depois de filtrar */
+        if (secao === 'bestiario') {
+          lombadas.forEach((lombada) => {
+            if (lombada.hidden) {
+              lombada.setAttribute('aria-expanded', 'false')
+              const livro = document.getElementById(
+                lombada.getAttribute('aria-controls')
+              )
+              if (livro) livro.hidden = true
+            }
+          })
+        }
+        if (secao === 'artes') mostrarSlide(0)
+        if (secao === 'mapas') {
+          const visivel = atlasItens.find((item) => !item.hidden)
+          if (visivel) mostrarPrancha(visivel)
         }
       })
     })
