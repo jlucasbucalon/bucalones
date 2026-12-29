@@ -1,340 +1,837 @@
 <style>
-  .title_about {
-    margin: 50px auto;
-    text-align: center;
-    border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 20px 0;
-
-    p {
-      margin-top: 20px;
-      font-weight: 600;
-    }
+  /* ===== Ficha de personagem do escriba ===== */
+  .ficha-pagina {
+    text-align: left;
+    color: var(--color-theme);
   }
 
-  .link_about {
+  .ficha-pagina .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Divisores no espírito da home: linha do tema com espiral */
+  .ficha-pagina .mask_title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .ficha-pagina .mask_title h2 {
+    width: auto;
+    flex: none;
+    margin: 0;
+    text-align: center;
+  }
+
+  .ficha-pagina .mask_title hr {
+    flex: 1;
+    min-width: 10px;
+    height: 2px;
+    border: none;
+    background-color: var(--color-theme);
+  }
+
+  .ficha-pagina .espiral-divisor {
+    flex: none;
+    width: 34px;
+    height: 34px;
+  }
+
+  .ficha-pagina .espiral-divisor path,
+  .ficha-pagina .espiral-mini path {
+    fill: none;
+    stroke: var(--color-theme);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* A ficha em si: página desenhada, cantos marcados em linha */
+  .ficha {
+    position: relative;
+    margin: 50px auto;
+    padding: 34px 30px 30px;
+    border: 2px solid var(--color-theme);
+  }
+
+  .ficha::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--color-theme);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .ficha-canto {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--color-theme);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+  }
+
+  .ficha-canto--tl { top: -2px; left: -2px; border-top-width: 4px; border-left-width: 4px; }
+  .ficha-canto--tr { top: -2px; right: -2px; border-top-width: 4px; border-right-width: 4px; }
+  .ficha-canto--bl { bottom: -2px; left: -2px; border-bottom-width: 4px; border-left-width: 4px; }
+  .ficha-canto--br { bottom: -2px; right: -2px; border-bottom-width: 4px; border-right-width: 4px; }
+
+  .ficha-topo {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  /* Retrato em moldura desenhada */
+  .retrato {
+    flex: none;
+    width: 190px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .retrato-moldura {
+    position: relative;
+    padding: 8px;
+    border: 2px solid var(--color-theme);
+  }
+
+  .retrato-moldura::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--color-theme);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .retrato-moldura img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .retrato figcaption {
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .ficha-identidade {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ficha-rotulo {
+    margin: 0 0 6px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  .ficha-identidade h2 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .ficha-classe {
+    margin: 8px 0 0;
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+
+  .ficha-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .ficha-linha hr {
+    flex: 1;
+    height: 2px;
+    border: none;
+    background-color: var(--color-theme);
+  }
+
+  .espiral-mini {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+
+  .ficha-descricao {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  /* Atributos em tinta */
+  .atributos,
+  .inventario {
+    margin-top: 34px;
+  }
+
+  .atributos h3,
+  .inventario h3 {
+    margin: 0 0 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+
+  .atributos ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 34px;
+  }
+
+  .atributo-nome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+
+  .atributo-marcas {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .atributo-marcas .espiral-mini {
+    width: 15px;
+    height: 15px;
+  }
+
+  .atributo-frase {
+    margin: 4px 0 0;
+    font-style: italic;
+    opacity: 0.88;
+    line-height: 1.5;
+  }
+
+  /* Inventário: grade de quadradinhos desenhados */
+  .inventario-dica {
+    margin: -6px 0 16px;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .inventario-grade {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .item-inventario {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border: 2px solid var(--color-theme);
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .item-inventario::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--color-theme);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .item-inventario:hover,
+  .item-inventario.ativo {
+    transform: translateY(-3px);
+  }
+
+  .item-inventario.ativo {
+    box-shadow: 0 4px 0 -1px var(--color-theme);
+  }
+
+  .item-inventario:focus-visible,
+  .pergunta:focus-visible,
+  .revelar-tudo:focus-visible {
+    outline: 2px dashed var(--color-theme);
+    outline-offset: 4px;
+  }
+
+  .item-inventario svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: var(--color-theme);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .item-nome {
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .item-vazio {
+    border-style: dashed;
+    opacity: 0.75;
+  }
+
+  .item-revelado {
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--color-theme);
+    line-height: 1.6;
+    min-height: 3.2em;
+  }
+
+  .item-revelado strong {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Sobre o Bucalonês */
+  .sobre-bucalones {
+    margin-bottom: 50px;
+    text-align: center;
+  }
+
+  .sobre-bucalones p {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  /* Perguntas ao escriba, em pergaminho */
+  .perguntas-escriba {
+    margin-bottom: 50px;
+  }
+
+  .perguntas-caixa {
+    display: flex;
+    gap: 26px;
+    align-items: stretch;
+  }
+
+  .perguntas-lista {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .perguntas-lista h3 {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+  }
+
+  .perguntas-lista ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .perguntas-lista li {
+    margin-bottom: 14px;
+  }
+
+  .pergunta {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid var(--color-theme);
+    border-left: 3px solid transparent;
+    line-height: 1.45;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .pergunta:hover {
+    transform: translateX(5px);
+  }
+
+  .pergunta.ativa {
+    font-weight: 700;
+    border-left-color: var(--color-theme);
+  }
+
+  .pergaminho {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    padding: 30px 24px;
+    border-left: 2px solid var(--color-theme);
+    border-right: 2px solid var(--color-theme);
+    line-height: 1.7;
+  }
+
+  .pergaminho::before,
+  .pergaminho::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    height: 16px;
+    border: 2px solid var(--color-theme);
+    border-radius: 10px;
+    background: var(--bg-color);
+  }
+
+  .pergaminho::before { top: -8px; }
+  .pergaminho::after { bottom: -8px; }
+
+  .pergaminho p {
+    margin: 0;
+  }
+
+  .pergaminho .resposta-placeholder {
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .revelar-tudo {
+    margin-top: 16px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-style: italic;
+    cursor: pointer;
+    padding: 6px 12px;
+    border: 1px solid var(--color-theme);
+    border-radius: 10px;
+  }
+
+  .revelar-tudo[hidden] {
+    display: none;
+  }
+
+  /* Mensageiros do escriba */
+  .mensageiros-escriba {
     margin-bottom: 50px;
     display: flex;
     flex-direction: column;
-    width: 100%;
     gap: 20px;
-
-    p {
-      font-size: 2rem;
-    }
   }
 
-  .faq_about {
-    margin-bottom: 50px;
-
-    .faqbox_about {
-      margin-top: 20px;
-      display: flex;
-      border: 2px solid var(--color-theme);
-      border-radius: 10px;
-      justify-content: center;
-
-      h2 {
-        margin-bottom: 20px;
-      }
-    }
-
-    .perguntas_about {
-      width: 50%;
-      padding: 15px;
-    }
-
-    .respostas_about {
-      width: 50%;
-      padding: 15px;
-    }
-
-    #lista-perguntas li {
-      margin-bottom: 20px;
-      text-align: left;
-      cursor: pointer;
-      transition:
-        color 0.2s ease,
-        transform 0.2s ease;
-      border-bottom: 1px solid var(--color-theme);
-      border-left: 1px solid var(--color-theme);
-      border-right: 1px solid var(--color-theme);
-      border-radius: 10px;
-      padding: 5px 0 5px 10px;
-    }
-
-    #lista-perguntas li:hover {
-      transform: translateX(5px);
-    }
-
-    #lista-perguntas li.ativa {
-      font-weight: bold;
-    }
-
-    #campo-resposta {
-      resize: none;
-      width: 100%;
-      height: 100%;
-      color: var(--color-theme);
-      background-color: var(--bg-color);
-      border-radius: 10px;
-      padding: 15px;
-      font-size: large;
-    }
-
-    #campo-resposta::placeholder {
-      color: var(--color-theme);
-      font-style: italic;
-    }
+  .mensageiros-escriba p {
+    font-size: 2rem;
   }
 
-  .mask_title {
-    display: flex;
-    align-items: center;
-
-    h2 {
-      width: 100%;
+  @media (max-width: 640px) {
+    .ficha {
+      padding: 26px 18px 24px;
     }
 
-    hr {
-      width: 100%;
-      height: 2px;
-      background-color: black;
-    }
-  }
-
-  .autor_about {
-    margin-bottom: 50px;
-
-    .box_autor {
-      display: flex;
-      border: 2px solid var(--color-theme);
-      border-radius: 10px;
-      padding: 15px;
-      margin-top: 20px;
-      justify-content: center;
+    .ficha-topo {
+      flex-direction: column;
       align-items: center;
     }
 
-    .title_autor {
-      width: 55%;
-      text-align: left;
-
-      li {
-        margin-bottom: 20px;
-        p {
-          margin-left: 10px;
-          font-weight: 100;
-        }
-      }
+    .ficha-identidade {
+      text-align: center;
     }
 
-    .image_autor {
-      max-width: 45%;
-      margin-right: 20px;
-      background-color: var(--color-theme);
-      border-radius: 10px;
+    .ficha-descricao {
+      text-align: left;
+    }
 
-      img {
-        min-width: 100%;
-        max-height: 95%;
-        border-radius: 10px;
-        border: 1px solid var(--color-theme);
-      }
+    .atributos ul {
+      grid-template-columns: 1fr;
+    }
+
+    .inventario-grade {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .perguntas-caixa {
+      flex-direction: column;
+    }
+
+    .pergaminho {
+      min-height: 180px;
+    }
+
+    .ficha-pagina .espiral-divisor {
+      width: 26px;
+      height: 26px;
+    }
+
+    .ficha-pagina .mask_title {
+      gap: 8px;
     }
   }
 
-  @media (max-width: 500px) {
-    .faqbox_about {
-      flex-direction: column;
-
-      .perguntas_about {
-        width: 100%;
-      }
-
-      .respostas_about {
-        width: 100%;
-
-        #campo-resposta {
-          min-height: 300px;
-        }
-      }
+  @media (prefers-reduced-motion: reduce) {
+    .item-inventario,
+    .pergunta {
+      transition: none;
     }
 
-    .box_autor {
-      flex-direction: column;
-    }
-
-    .title_autor {
-      min-width: 100%;
-    }
-
-    .image_autor {
-      min-width: 60%;
-      margin-right: 0;
-      margin-bottom: 10px;
+    .item-inventario:hover,
+    .item-inventario.ativo,
+    .pergunta:hover {
+      transform: none;
     }
   }
 </style>
 
-<section class="title_about">
-  <h2>Sobre o Bucalonês</h2>
-  <p>
-    O Bucalonês é um universo de fantasia original,<br
-      class="desk"
-    />
-    criado do zero de forma independente.
-  </p>
-</section>
+<div class="ficha-pagina" id="fichaPagina">
+  <section class="ficha" aria-labelledby="ficha-nome">
+    <span class="ficha-canto ficha-canto--tl" aria-hidden="true"></span>
+    <span class="ficha-canto ficha-canto--tr" aria-hidden="true"></span>
+    <span class="ficha-canto ficha-canto--bl" aria-hidden="true"></span>
+    <span class="ficha-canto ficha-canto--br" aria-hidden="true"></span>
 
-<section class="faq_about">
-  <div class="mask_title">
-    <hr />
-    <h2>Curiosidades</h2>
-    <hr />
-  </div>
+    <div class="ficha-topo">
+      <figure class="retrato">
+        <div class="retrato-moldura">
+          <img
+            data-image="lucas"
+            alt="Lucas Bucalon, criador do projeto O Bucalonês"
+          />
+        </div>
+        <figcaption>O escriba</figcaption>
+      </figure>
 
-  <div class="faqbox_about">
-    <div class="perguntas_about">
-      <h2>Escolha o que quer saber</h2>
-      <ul id="lista-perguntas">
-        <li
-          data-resposta="O nome 'Bucalonês' vem de um trocadilho com o sobrenome do autor, que é 'Bucalon'. A ideia é brincar com a sonoridade, como se fossem os habitantes de um lugar, fazendo ligação com o local onde reside o universo do autor."
-        >
-          <p>Qual é a origem do nome "Bucalonês"?</p>
+      <div class="ficha-identidade">
+        <p class="ficha-rotulo">Ficha do personagem</p>
+        <h2 id="ficha-nome">João Lucas Bucalon</h2>
+        <p class="ficha-classe">Escriba e criador de universos</p>
+        <div class="ficha-linha" aria-hidden="true">
+          <hr />
+          <svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+          <hr />
+        </div>
+        <p class="ficha-descricao">Para mim, a escrita começou como um hobby, mas meu sonho é levar este projeto muito mais além. Depois de adulto, comecei a organizar minhas ideias de infância e, hoje, estou canonizando cada uma delas para dar origem ao meu próprio universo. Atualmente trabalho na área de tecnologia e quero trazer essa bagagem para a minha obra. Meu objetivo é dar estrutura e detalhes ao meu mundo com a minha cosmovisão de adulto, mas sem nunca deixar de fantasiá-los com a minha imaginação de criança.</p>
+      </div>
+    </div>
+
+    <div class="atributos">
+      <h3>Atributos</h3>
+      <ul>
+        <li>
+          <span class="atributo-nome">Imaginação <span class="atributo-marcas" aria-hidden="true"><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg></span></span>
+          <p class="atributo-frase">Mundos inventados desde a infância.</p>
         </li>
-
-        <li
-          data-resposta="Me inspiro muito em filmes e séries como Harry Potter, Game of Thrones, As Crônicas de Nárnia, Star Wars e Grimm. Nos jogos, bebo muito de fontes como The Witcher, The Elder Scrolls, Horizon e God of War. Além disso, gosto muito de animes como Naruto, One Piece, Dragon Ball, Black Clover, Demon Slayer e Shangri-La Frontier."
-        >
-          <p>Quais são as fontes de sua inspiração?</p>
+        <li>
+          <span class="atributo-nome">Construção de mundos <span class="atributo-marcas" aria-hidden="true"><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg></span></span>
+          <p class="atributo-frase">Histórias, lendas, mapas e bestiário em andamento.</p>
         </li>
-
-        <li
-          data-resposta="Novas histórias serão lançadas conforme o universo for se desenvolvendo. Porém, as notas, lendas, mapas e o bestiário receberão atualizações com muito mais frequência."
-        >
-          <p>Como se seguirá a continuidade do universo?</p>
+        <li>
+          <span class="atributo-nome">Mitologia <span class="atributo-marcas" aria-hidden="true"><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg></span></span>
+          <p class="atributo-frase">Referências de várias culturas, épocas e conflitos.</p>
         </li>
-
-        <li
-          data-resposta="Na literatura, de longe é J.R.R. Tolkien e toda a sua obra. Como livro de cabeceira, a Bíblia, pois é o que mais leio. Além disso, procuro ter muitas referências científicas modernas de diversas áreas, e a história da humanidade desde o início até o que vemos hoje, e mergulhar em suas mitologias, culturas e conflitos."
-        >
-          <p>Quais são as suas principais referências?</p>
-        </li>
-        <li
-          data-resposta="Bom, desde criança eu costumava me imaginar dentro dos desenhos e filmes que assistia, criando um personagem meu para fazer parte de cada história. Com o tempo, essa brincadeira cresceu e acabei criando o meu próprio mundo."
-        >
-          <p>Como surgiu a ideia do seu universo?</p>
+        <li>
+          <span class="atributo-nome">Tecnologia <span class="atributo-marcas" aria-hidden="true"><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><svg class="espiral-mini" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg></span></span>
+          <p class="atributo-frase">A bagagem do trabalho com tecnologia, trazida para a obra.</p>
         </li>
       </ul>
     </div>
 
-    <div class="respostas_about">
-      <textarea
-        id="campo-resposta"
-        readonly
-        placeholder="Clique em uma pergunta ao lado para revelar a resposta..."
-      ></textarea>
+    <div class="inventario">
+      <h3>Inventário do escriba</h3>
+      <p class="inventario-dica">Toque, passe o mouse ou use o teclado para revelar cada item.</p>
+      <ul class="inventario-grade">
+        <li>
+          <button type="button" class="item-inventario" aria-pressed="false"
+            data-nome="Pena e tinteiro"
+            data-frase="Para canonizar as ideias de infância, uma página de cada vez.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M46 6 C34 10 22 24 16 42 L12 56 L26 50 C42 42 50 26 50 12 C50 8 48 6 46 6 Z" />
+              <path d="M16 42 C24 32 34 20 46 12" />
+              <path d="M38 50 h16 l-2 8 H40 Z" />
+            </svg>
+            <span class="item-nome">Pena e tinteiro</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="item-inventario" aria-pressed="false"
+            data-nome="Mapa desenhado"
+            data-frase="Terras, lendas e caminhos de um universo em construção.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M8 14 L24 9 L40 14 L56 9 V50 L40 55 L24 50 L8 55 Z" />
+              <path d="M24 9 V50 M40 14 V55" />
+              <path d="M14 38 C20 30 26 36 32 28 C38 20 44 26 50 20" stroke-dasharray="3 4" />
+              <path d="M47 40 l6 6 M53 40 l-6 6" />
+            </svg>
+            <span class="item-nome">Mapa desenhado</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="item-inventario" aria-pressed="false"
+            data-nome="Caderno de ideias"
+            data-frase="Onde as brincadeiras de criança cresceram e viraram mundo.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M16 8 h34 a4 4 0 0 1 4 4 v40 a4 4 0 0 1 -4 4 H16 Z" />
+              <path d="M16 8 v48 M24 20 h20 M24 30 h20 M24 40 h13" />
+            </svg>
+            <span class="item-nome">Caderno de ideias</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="item-inventario" aria-pressed="false"
+            data-nome="Livro de cabeceira"
+            data-frase="A Bíblia, o livro que ele mais lê, ao lado das obras de Tolkien.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 16 C26 10 16 9 9 12 V52 C16 49 26 50 32 56 C38 50 48 49 55 52 V12 C48 9 38 10 32 16 Z" />
+              <path d="M32 16 V56" />
+            </svg>
+            <span class="item-nome">Livro de cabeceira</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="item-inventario" aria-pressed="false"
+            data-nome="Bússola em espiral"
+            data-frase="O símbolo desenhado na bandeira da torre, apontando o caminho.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="24" />
+              <circle cx="32" cy="32" r="19" opacity="0.55" />
+              <path d="M32 12 v5 M32 47 v5 M12 32 h5 M47 32 h5" />
+              <path d="M32.0 32.0 L32.3 32.2 L32.3 32.6 L31.9 33.1 L31.2 33.2 L30.3 32.7 L29.8 31.7 L30.0 30.4 L31.0 29.3 L32.6 28.8 L34.5 29.3 L35.9 30.8 L36.3 33.1 L35.3 35.4 L33.2 37.0 L30.3 37.2 L27.6 35.8 L25.9 33.0 L25.9 29.6 L27.8 26.5 L31.2 24.7 L35.3 25.0 L38.7 27.5 L40.4 31.6 L39.7 36.2 L36.6 39.9 L31.8 41.5 L26.7 40.4 L22.8 36.6 L21.4 31.1 L23.1 25.5" />
+            </svg>
+            <span class="item-nome">Bússola em espiral</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="item-inventario item-vazio" aria-pressed="false"
+            data-nome="Espaço livre"
+            data-frase="Um quadradinho vazio, esperando o próximo item da jornada.">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <path d="M32 18 v28 M18 32 h28" stroke-dasharray="4 5" />
+            </svg>
+            <span class="item-nome">Espaço livre</span>
+          </button>
+        </li>
+      </ul>
+      <p class="item-revelado" aria-live="polite">
+        <strong>Inventário</strong>
+        <span>Escolha um item para ver o que o escriba carrega.</span>
+      </p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="autor_about">
-  <div class="mask_title">
-    <hr />
-    <h2>Quem é o autor ?</h2>
-    <hr />
-  </div>
-  <div class="box_autor">
-    <div class="image_autor">
-      <img
-        data-image="lucas"
-        alt="Lucas Bucalon, criador do projeto O Bucalonês"
-      />
+  <section class="sobre-bucalones">
+    <div class="mask_title">
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+      <hr aria-hidden="true" />
+      <h2>Sobre o Bucalonês</h2>
+      <hr aria-hidden="true" />
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    </div>
+    <p>O Bucalonês é um universo de fantasia original, criado do zero de forma independente.</p>
+  </section>
+
+  <section class="perguntas-escriba">
+    <div class="mask_title">
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+      <hr aria-hidden="true" />
+      <h2>Perguntas ao escriba</h2>
+      <hr aria-hidden="true" />
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
     </div>
 
-    <ul class="title_autor">
-      <li>
-        <h3>Nome:</h3>
-        <p>João Lucas Bucalon</p>
-      </li>
-      <li>
-        <h3>Descrição:</h3>
-        <p>
-          Para mim, a escrita começou como um hobby, mas meu
-          sonho é levar este projeto muito mais além. Depois
-          de adulto, comecei a organizar minhas ideias de
-          infância e, hoje, estou canonizando cada uma delas
-          para dar origem ao meu próprio universo.
-          Atualmente trabalho na área de tecnologia e quero
-          trazer essa bagagem para a minha obra. Meu
-          objetivo é dar estrutura e detalhes ao meu mundo
-          com a minha cosmovisão de adulto, mas sem nunca
-          deixar de fantasiá-los com a minha imaginação de
-          criança.
+    <div class="perguntas-caixa">
+      <div class="perguntas-lista">
+        <h3>Escolha o que quer saber</h3>
+        <ul>
+          <li>
+            <button type="button" class="pergunta" aria-pressed="false" data-resposta="O nome 'Bucalonês' vem de um trocadilho com o sobrenome do autor, que é 'Bucalon'. A ideia é brincar com a sonoridade, como se fossem os habitantes de um lugar, fazendo ligação com o local onde reside o universo do autor.">Qual é a origem do nome "Bucalonês"?</button>
+          </li>
+          <li>
+            <button type="button" class="pergunta" aria-pressed="false" data-resposta="Me inspiro muito em filmes e séries como Harry Potter, Game of Thrones, As Crônicas de Nárnia, Star Wars e Grimm. Nos jogos, bebo muito de fontes como The Witcher, The Elder Scrolls, Horizon e God of War. Além disso, gosto muito de animes como Naruto, One Piece, Dragon Ball, Black Clover, Demon Slayer e Shangri-La Frontier.">Quais são as fontes de sua inspiração?</button>
+          </li>
+          <li>
+            <button type="button" class="pergunta" aria-pressed="false" data-resposta="Novas histórias serão lançadas conforme o universo for se desenvolvendo. Porém, as notas, lendas, mapas e o bestiário receberão atualizações com muito mais frequência.">Como se seguirá a continuidade do universo?</button>
+          </li>
+          <li>
+            <button type="button" class="pergunta" aria-pressed="false" data-resposta="Na literatura, de longe é J.R.R. Tolkien e toda a sua obra. Como livro de cabeceira, a Bíblia, pois é o que mais leio. Além disso, procuro ter muitas referências científicas modernas de diversas áreas, e a história da humanidade desde o início até o que vemos hoje, e mergulhar em suas mitologias, culturas e conflitos.">Quais são as suas principais referências?</button>
+          </li>
+          <li>
+            <button type="button" class="pergunta" aria-pressed="false" data-resposta="Bom, desde criança eu costumava me imaginar dentro dos desenhos e filmes que assistia, criando um personagem meu para fazer parte de cada história. Com o tempo, essa brincadeira cresceu e acabei criando o meu próprio mundo.">Como surgiu a ideia do seu universo?</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pergaminho">
+        <p class="resposta-placeholder">Escolha uma pergunta para revelar a resposta, escrita em tinta...</p>
+        <p class="resposta-texto" hidden>
+          <span class="resposta-visual" aria-hidden="true"></span>
+          <span class="sr-only resposta-completa"></span>
         </p>
-      </li>
-    </ul>
-  </div>
-</section>
+        <button type="button" class="revelar-tudo" hidden>Revelar tudo de uma vez</button>
+      </div>
+    </div>
+  </section>
 
-<section class="link_about">
-  <div class="mask_title">
-    <hr />
-    <h2>Redes sociais do autor</h2>
-    <hr />
-  </div>
+  <section class="mensageiros-escriba">
+    <div class="mask_title">
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+      <hr aria-hidden="true" />
+      <h2>Mensageiros do escriba</h2>
+      <hr aria-hidden="true" />
+      <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    </div>
 
-  <div
-    data-component="Link"
-    data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}'
-  ></div>
+  <div data-component="Link" data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}' ></div>
 
-  <div
-    data-component="Link"
-    data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}'
-  ></div>
+  <div data-component="Link" data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}' ></div>
 
-  <div
-    data-component="Link"
-    data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}'
-  ></div>
+  <div data-component="Link" data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}' ></div>
 
-  <div
-    data-component="Link"
-    data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}'
-  ></div>
-</section>
+  <div data-component="Link" data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}' ></div>
+  </section>
+</div>
 
 <script>
   ;(function () {
-    if (window.__aboutFaqBound) return
-    window.__aboutFaqBound = true
-    let intervaloDigitacao
-    document.addEventListener('click', (e) => {
-      const item = e.target.closest('#lista-perguntas li')
-      if (!item) return
-      const campoResposta = document.getElementById(
-        'campo-resposta'
-      )
-      if (!campoResposta) return
-      document
-        .querySelectorAll('#lista-perguntas li')
-        .forEach((p) => p.classList.remove('ativa'))
-      item.classList.add('ativa')
-      const textoResposta =
-        item.getAttribute('data-resposta') || ''
-      clearInterval(intervaloDigitacao)
-      campoResposta.value = ''
-      let i = 0
-      intervaloDigitacao = setInterval(() => {
-        if (i < textoResposta.length) {
-          campoResposta.value += textoResposta.charAt(i)
-          i++
-        } else {
-          clearInterval(intervaloDigitacao)
-        }
-      }, 20)
+    var pagina = document.getElementById('fichaPagina')
+    if (!pagina) return
+    if (window.__bucalonesPerfil) window.__bucalonesPerfil.destroy()
+
+    var reduzMovimento = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+    var controle = new AbortController()
+    var sinal = { signal: controle.signal }
+    var intervaloDigitacao = null
+    var vigia = null
+    var respostaAtual = ''
+    var perguntaAtiva = null
+
+    /* Inventário: revelar item no toque, mouse e teclado */
+    var revelado = pagina.querySelector('.item-revelado')
+    var reveladoNome = revelado.querySelector('strong')
+    var reveladoFrase = revelado.querySelector('span')
+    var itens = pagina.querySelectorAll('.item-inventario')
+
+    function revelarItem(item) {
+      itens.forEach(function (outro) {
+        outro.classList.toggle('ativo', outro === item)
+        outro.setAttribute(
+          'aria-pressed',
+          outro === item ? 'true' : 'false'
+        )
+      })
+      reveladoNome.textContent = item.getAttribute('data-nome') || ''
+      reveladoFrase.textContent = item.getAttribute('data-frase') || ''
+    }
+
+    itens.forEach(function (item) {
+      item.addEventListener('click', function () { revelarItem(item) }, sinal)
+      item.addEventListener('mouseenter', function () { revelarItem(item) }, sinal)
+      item.addEventListener('focus', function () { revelarItem(item) }, sinal)
     })
+
+    /* Perguntas ao escriba: resposta escrita em tinta no pergaminho */
+    var placeholder = pagina.querySelector('.resposta-placeholder')
+    var textoResposta = pagina.querySelector('.resposta-texto')
+    var visual = pagina.querySelector('.resposta-visual')
+    var completa = pagina.querySelector('.resposta-completa')
+    var botaoRevelar = pagina.querySelector('.revelar-tudo')
+    var perguntas = pagina.querySelectorAll('.pergunta')
+
+    function pararDigitacao() {
+      if (intervaloDigitacao) {
+        clearInterval(intervaloDigitacao)
+        intervaloDigitacao = null
+      }
+      botaoRevelar.hidden = true
+    }
+
+    function completarResposta() {
+      pararDigitacao()
+      visual.textContent = respostaAtual
+    }
+
+    function mostrarResposta(pergunta) {
+      var texto = pergunta.getAttribute('data-resposta') || ''
+
+      if (pergunta === perguntaAtiva && intervaloDigitacao) {
+        completarResposta()
+        return
+      }
+
+      perguntaAtiva = pergunta
+      respostaAtual = texto
+      perguntas.forEach(function (outra) {
+        outra.classList.toggle('ativa', outra === pergunta)
+        outra.setAttribute(
+          'aria-pressed',
+          outra === pergunta ? 'true' : 'false'
+        )
+      })
+
+      placeholder.hidden = true
+      textoResposta.hidden = false
+      completa.textContent = texto
+      pararDigitacao()
+
+      if (reduzMovimento) {
+        visual.textContent = texto
+        return
+      }
+
+      visual.textContent = ''
+      botaoRevelar.hidden = false
+      var passo = Math.max(1, Math.ceil(texto.length / 130))
+      var i = 0
+      intervaloDigitacao = setInterval(function () {
+        i += passo
+        visual.textContent = texto.slice(0, i)
+        if (i >= texto.length) completarResposta()
+      }, 14)
+    }
+
+    perguntas.forEach(function (pergunta) {
+      pergunta.addEventListener('click', function () {
+        mostrarResposta(pergunta)
+      }, sinal)
+    })
+    botaoRevelar.addEventListener('click', completarResposta, sinal)
+
+    var controlador = {
+      destroy: function () {
+        pararDigitacao()
+        controle.abort()
+        if (vigia) clearInterval(vigia)
+        if (window.__bucalonesPerfil === controlador) {
+          delete window.__bucalonesPerfil
+        }
+      },
+    }
+    window.__bucalonesPerfil = controlador
+
+    /* Ao trocar de rota, a página sai do documento: limpa tudo */
+    vigia = setInterval(function () {
+      if (!pagina.isConnected) controlador.destroy()
+    }, 1000)
   })()
 </script>

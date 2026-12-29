@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bucalones.vercel.app/sitemap.xml

@@ -191,7 +191,7 @@
     border-radius: 62px 62px 0 0;
   }
 
-  .porta-torre::before {
+  .porta-folha::before {
     content: '';
     position: absolute;
     inset: 8px 8px 0;
@@ -201,7 +201,7 @@
     pointer-events: none;
   }
 
-  .porta-torre::after {
+  .porta-folha::after {
     content: '';
     position: absolute;
     inset: 27px 12px 8px;
@@ -259,7 +259,226 @@
     border-radius: 10px;
     margin: 0 auto 40px;
   }
+
+  /* ===== Magia da torre: tinta viva no papel ===== */
+  .torre-pagina {
+    position: relative;
+  }
+
+  /* Título surgindo como tinta sendo escrita */
+  .titulo-escrito {
+    animation: tinta-escreve 1.5s ease-out both;
+  }
+
+  @keyframes tinta-escreve {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.35;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+
+  /* Divisores com espiral desenhada */
+  .mask_title {
+    gap: 12px;
+  }
+
+  .mask_title h2 {
+    width: auto;
+    flex: none;
+  }
+
+  .mask_title hr {
+    flex: 1;
+    background-color: var(--color-theme);
+  }
+
+  .espiral-divisor {
+    flex: none;
+    width: 34px;
+    height: 34px;
+  }
+
+  .espiral-divisor path {
+    fill: none;
+    stroke: var(--color-theme);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.3s ease-out;
+  }
+
+  .espiral-divisor.desenhada path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  /* Janela acesa no tema escuro, como vela lá dentro */
+  html[data-theme='dark'] .janela-torre {
+    background:
+      radial-gradient(
+        ellipse at 50% 62%,
+        rgba(255, 196, 96, 0.75) 0%,
+        rgba(255, 150, 48, 0.38) 55%,
+        rgba(255, 120, 20, 0.1) 100%
+      );
+    box-shadow:
+      0 4px 0 -1px var(--color-theme),
+      0 0 22px 4px rgba(255, 170, 60, 0.35);
+    animation: vela-tremula 2.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes vela-tremula {
+    from {
+      filter: brightness(0.92);
+    }
+    to {
+      filter: brightness(1.1);
+    }
+  }
+
+  /* Porta da torre (estática, leva ao livro) */
+  .porta-torre {
+    display: block;
+    cursor: pointer;
+  }
+
+  .porta-torre:focus-visible {
+    outline: 2px dashed var(--color-theme);
+    outline-offset: 5px;
+  }
+
+
+  .porta-folha {
+    position: absolute;
+    inset: 0;
+    border-radius: 62px 62px 0 0;
+    pointer-events: none;
+  }
+
+
+
+
+  /* Pegadas de tinta na parede, conforme desce a torre */
+  .pegadas-trilha {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 8px;
+    width: 28px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .pegada {
+    position: absolute;
+    width: 9px;
+    height: 15px;
+    border-radius: 50% 50% 46% 46%;
+    background: var(--color-theme);
+    opacity: 0;
+    transform: scale(0.75);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  .pegada::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-theme);
+  }
+
+  .pegada.pisada {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  /* Poeira de tinta subindo devagar */
+  .poeira-tinta {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .poeira-tinta span {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-theme);
+    opacity: 0;
+    animation-name: poeira-sobe;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  .poeira-tinta.pausada span {
+    animation-play-state: paused;
+  }
+
+  @keyframes poeira-sobe {
+    0% {
+      transform: translateY(34px);
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.32;
+    }
+    100% {
+      transform: translateY(-64px);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .espiral-divisor {
+      width: 26px;
+      height: 26px;
+    }
+
+    .mask_title {
+      gap: 8px;
+    }
+
+    .mask_title hr {
+      min-width: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .titulo-escrito {
+      animation: none;
+    }
+
+    .espiral-divisor path {
+      transition: none;
+      stroke-dashoffset: 0 !important;
+    }
+
+    html[data-theme='dark'] .janela-torre {
+      animation: none;
+    }
+
+    .pegada {
+      transition: none;
+    }
+
+    .poeira-tinta {
+      display: none;
+    }
+  }
 </style>
+
+<div class="torre-pagina" id="torrePagina">
+  <div class="pegadas-trilha" aria-hidden="true"></div>
+  <div class="poeira-tinta" aria-hidden="true"></div>
 
 <div class="torre">
   <div class="bandeira-container">
@@ -296,21 +515,21 @@
 </div>
 
 <section class="title_home">
-  <h2>Bem-vindo(a) à página de links</h2>
+  <h2 class="titulo-escrito">Bem-vindo à Torre</h2>
 
   <p>
-    Esta é a página inicial do site.<br class="cel" />
-    Aqui você encontra acesso a toda a rede<br
-      class="desk"
-    />
-    onde este universo chegou.
+    Você chegou à primeira página. Daqui, cada caminho
+    leva a um lugar onde este universo já chegou — e a
+    outros que ainda estão sendo escritos.
   </p>
 </section>
 
 <section class="link_home">
   <div class="mask_title">
     <hr />
-    <h2>Redes sociais</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
+    <h2>Mensageiros do universo</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
     <hr />
   </div>
 
@@ -331,7 +550,9 @@
 <section class="link_home">
   <div class="mask_title">
     <hr />
-    <h2>Redes sociais do autor</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
+    <h2>O escriba</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
     <hr />
   </div>
 
@@ -359,7 +580,9 @@
 <section class="link_home">
   <div class="mask_title">
     <hr />
-    <h2>Navegação Interna</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
+    <h2>Cômodos da torre</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
     <hr />
   </div>
 
@@ -370,52 +593,62 @@
 
   <div
     data-component="Link"
-    data-props='{"text":"Explore o univero", "icon":"book2", "url":"/livro", "tooltip":"Livro", "sinal":"⇌"}'
+    data-props='{"text":"Explore o universo", "icon":"book2", "url":"/livro", "tooltip":"Livro", "sinal":"⇌"}'
   ></div>
 
   <div
     data-component="Link"
-    data-props='{"text":"Conheça a nossa loja", "icon":"shop2", "url":"/mercador", "tooltip":"Loja", "sinal":"⇌"}'
+    data-props='{"text":"Visitar o mercador", "icon":"shop2", "url":"/mercador", "tooltip":"Loja", "sinal":"⇌"}'
   ></div>
 
   <div
     data-component="Link"
-    data-props='{"text":"Fique atualizado", "icon":"blog2", "url":"/quadro", "tooltip":"Novidades", "sinal":"⇌"}'
+    data-props='{"text":"Ler o quadro de avisos", "icon":"blog2", "url":"/quadro", "tooltip":"Novidades", "sinal":"⇌"}'
   ></div>
 
   <div
     data-component="Link"
-    data-props='{"text":"Participar do jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
+    data-props='{"text":"Entrar no jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
   ></div>
 </section>
 
 <section class="link_home">
   <div class="mask_title">
     <hr />
-    <h2>Ações do Site</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
+    <h2>Antes de partir</h2>
+    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
     <hr />
   </div>
 
   <div
     data-component="Link2"
-    data-props='{"text":"Compartilhar", "icon":"share", "tooltip":"Compartilhar", "sinal":"⇎"}'
+    data-props='{"text":"Espalhar a palavra", "icon":"share", "tooltip":"Compartilhar", "sinal":"⇎"}'
   ></div>
 
   <div
     data-component="Link"
-    data-props='{"text":"Doação", "icon":"help", "url":"https://livepix.gg/bucalones", "tooltip":"Doar", "sinal":"⇎"}'
+    data-props='{"text":"Apoiar a jornada", "icon":"help", "url":"https://livepix.gg/bucalones", "tooltip":"Doar", "sinal":"⇎"}'
   ></div>
 </section>
 
-<div class="base-torre" aria-hidden="true">
-  <div class="janela-torre">
+<div class="base-torre">
+  <div class="janela-torre" aria-hidden="true">
     <span class="janela-torre__divisao"></span>
   </div>
-  <div class="porta-torre">
-    <span class="porta-torre__puxador"></span>
-  </div>
+  <a
+    class="porta-torre"
+    href="/livro"
+    page
+    aria-label="Entrar pela porta da torre e explorar o universo do livro"
+  >
+    <span class="porta-folha" aria-hidden="true">
+      <span class="porta-torre__puxador"></span>
+    </span>
+  </a>
 </div>
 <div class="borda_baixo"></div>
+</div>
 
 <script>
   ;(() => {
@@ -571,17 +804,16 @@
 
       ctx.strokeStyle = getThemeColor()
       ctx.lineWidth = 1.8
-      ctx.shadowBlur = 6
+      ctx.shadowColor = getThemeColor()
+      ctx.shadowBlur = 4
       ctx.beginPath()
-      ctx.moveTo(0, -11)
-      ctx.lineTo(11, 0)
-      ctx.lineTo(0, 11)
-      ctx.lineTo(-11, 0)
-      ctx.closePath()
-      ctx.stroke()
-
-      ctx.beginPath()
-      ctx.arc(0, 0, 3, 0, Math.PI * 2)
+      for (let a = 0; a <= Math.PI * 4.6; a += 0.16) {
+        const r = 1.02 * a
+        const x = r * Math.cos(a)
+        const y = r * Math.sin(a) * 0.82
+        if (a === 0) ctx.moveTo(x, y)
+        else ctx.lineTo(x, y)
+      }
       ctx.stroke()
       ctx.restore()
 
@@ -603,5 +835,155 @@
     }
 
     desenharBandeira()
+  })()
+
+  ;(() => {
+    window.__bucalonesHomeMagic?.destroy()
+
+    const pagina = document.getElementById('torrePagina')
+    if (!pagina) return
+
+    const menosMovimento = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    const observadores = []
+    const criados = []
+    let vigia = null
+
+    function observar(elementos, aoEntrar, opcoes) {
+      if (!('IntersectionObserver' in window)) {
+        elementos.forEach(aoEntrar)
+        return
+      }
+      const obs = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            aoEntrar(entrada.target)
+            obs.unobserve(entrada.target)
+          }
+        })
+      }, opcoes)
+      elementos.forEach((el) => obs.observe(el))
+      observadores.push(obs)
+    }
+
+    // Espirais dos divisores se desenhando ao entrar na tela
+    const espirais = Array.from(
+      pagina.querySelectorAll('.espiral-divisor')
+    )
+    if (!menosMovimento) {
+      espirais.forEach((svg) => {
+        const caminho = svg.querySelector('path')
+        if (!caminho) return
+        const comprimento = caminho.getTotalLength()
+        caminho.style.strokeDasharray = String(comprimento)
+        caminho.style.strokeDashoffset = String(comprimento)
+      })
+      observar(
+        espirais,
+        (svg) => svg.classList.add('desenhada'),
+        { threshold: 0.6 }
+      )
+    } else {
+      espirais.forEach((svg) => svg.classList.add('desenhada'))
+    }
+
+    // Pegadas de tinta surgindo conforme desce a torre
+    const trilha = pagina.querySelector('.pegadas-trilha')
+    if (trilha) {
+      const altura = pagina.offsetHeight || 1600
+      const quantidade = Math.max(
+        10,
+        Math.min(28, Math.floor(altura / 170))
+      )
+      const pegadas = []
+      for (let i = 0; i < quantidade; i++) {
+        const pegada = document.createElement('span')
+        pegada.className = 'pegada'
+        const esquerda = i % 2 === 0
+        pegada.style.top =
+          ((i + 0.5) / quantidade) * 100 + '%'
+        pegada.style.left = esquerda ? '1px' : '14px'
+        pegada.style.rotate = esquerda ? '-14deg' : '14deg'
+        trilha.appendChild(pegada)
+        pegadas.push(pegada)
+        criados.push(pegada)
+      }
+      if (menosMovimento) {
+        pegadas.forEach((p) => p.classList.add('pisada'))
+      } else {
+        observar(
+          pegadas,
+          (p) => p.classList.add('pisada'),
+          { rootMargin: '0px 0px -12% 0px' }
+        )
+      }
+    }
+
+    // Poeira de tinta subindo devagar, pausada fora da tela
+    const poeira = pagina.querySelector('.poeira-tinta')
+    function pausarPoeira() {
+      if (!poeira) return
+      poeira.classList.toggle(
+        'pausada',
+        document.hidden || !paginaNaTela
+      )
+    }
+    let paginaNaTela = true
+    if (poeira && !menosMovimento) {
+      for (let i = 0; i < 14; i++) {
+        const grao = document.createElement('span')
+        const tamanho = 2 + Math.random() * 2
+        grao.style.width = tamanho + 'px'
+        grao.style.height = tamanho + 'px'
+        grao.style.left = 4 + Math.random() * 92 + '%'
+        grao.style.top = 5 + Math.random() * 90 + '%'
+        grao.style.animationDuration =
+          9 + Math.random() * 7 + 's'
+        grao.style.animationDelay = -Math.random() * 12 + 's'
+        poeira.appendChild(grao)
+        criados.push(grao)
+      }
+      if ('IntersectionObserver' in window) {
+        const obsPoeira = new IntersectionObserver(
+          (entradas) => {
+            paginaNaTela = entradas.some(
+              (e) => e.isIntersecting
+            )
+            pausarPoeira()
+          }
+        )
+        obsPoeira.observe(pagina)
+        observadores.push(obsPoeira)
+      }
+      document.addEventListener(
+        'visibilitychange',
+        pausarPoeira
+      )
+    }
+
+
+    const controller = {
+      destroy() {
+        observadores.forEach((obs) => obs.disconnect())
+        document.removeEventListener(
+          'visibilitychange',
+          pausarPoeira
+        )
+        criados.forEach((el) => el.remove())
+        if (vigia) clearInterval(vigia)
+        if (window.__bucalonesHomeMagic === controller) {
+          delete window.__bucalonesHomeMagic
+        }
+      },
+    }
+
+    window.__bucalonesHomeMagic = controller
+
+    // Ao trocar de rota, a página sai do documento: limpa tudo
+    vigia = setInterval(() => {
+      if (!pagina.isConnected) controller.destroy()
+    }, 2000)
   })()
 </script>
