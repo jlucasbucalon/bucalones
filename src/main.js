@@ -59,7 +59,8 @@ export const config = {
 
 export const animated = {
   scroll: {
-    enabled: true,
+    // Rolagem nativa do navegador: mais fluida que a customizada
+    enabled: false,
     mode: 'smooth',
 
     custom: {

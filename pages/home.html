@@ -332,10 +332,10 @@
 
   @keyframes vela-tremula {
     from {
-      filter: brightness(0.92);
+      opacity: 0.82;
     }
     to {
-      filter: brightness(1.1);
+      opacity: 1;
     }
   }
 
@@ -666,12 +666,17 @@
     let rajadaVento = 1.0
     let animationFrame = null
 
+    let corTema = null
+    let quadros = 0
     function getThemeColor() {
-      return (
-        getComputedStyle(document.documentElement)
-          .getPropertyValue('--color-theme')
-          .trim() || '#000'
-      )
+      // Lê a cor do tema só de vez em quando, não a cada traço
+      if (!corTema || quadros % 120 === 0) {
+        corTema =
+          getComputedStyle(document.documentElement)
+            .getPropertyValue('--color-theme')
+            .trim() || '#000'
+      }
+      return corTema
     }
 
     function handleMouseEnter() {
@@ -702,11 +707,29 @@
       handleMouseEnter
     )
 
-    function desenharBandeira() {
+    let ultimoQuadro = 0
+    const menosMovimento = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    function desenharBandeira(agora = 0) {
       if (!canvas.isConnected) {
         controller.destroy()
         return
       }
+
+      // ~30 quadros por segundo e pausa fora da tela/aba oculta
+      if (
+        !menosMovimento &&
+        (document.hidden || agora - ultimoQuadro < 33)
+      ) {
+        animationFrame = requestAnimationFrame(
+          desenharBandeira
+        )
+        return
+      }
+      ultimoQuadro = agora
+      quadros++
 
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
@@ -805,8 +828,6 @@
 
       ctx.strokeStyle = getThemeColor()
       ctx.lineWidth = 1.8
-      ctx.shadowColor = getThemeColor()
-      ctx.shadowBlur = 4
       ctx.beginPath()
       for (let a = 0; a <= Math.PI * 4.6; a += 0.16) {
         const r = 1.02 * a
@@ -830,9 +851,11 @@
         ctx.stroke()
       })
 
-      animationFrame = requestAnimationFrame(
-        desenharBandeira
-      )
+      if (!menosMovimento) {
+        animationFrame = requestAnimationFrame(
+          desenharBandeira
+        )
+      }
     }
 
     desenharBandeira()
