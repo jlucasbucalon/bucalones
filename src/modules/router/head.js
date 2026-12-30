@@ -28,24 +28,27 @@ const pageMetadata = {
   },
   '/pages/book': {
     path: '/livro',
-    title: 'Livro | O Bucalonês',
+    title: 'Por dentro da história | O Bucalonês',
     description:
-      'Acompanhe as novidades sobre o livro que faz parte do universo de fantasia de O Bucalonês. Página em desenvolvimento.',
+      'Por dentro da história: os elementos da construção do universo de O Bucalonês — bestiário, personagens, notas, artes e mapas — revelados aos poucos.',
   },
   '/pages/shop': {
     path: '/mercador',
+    robots: 'noindex, follow',
     title: 'Loja | O Bucalonês',
     description:
       'A área de loja de O Bucalonês reunirá novidades sobre produtos e itens do universo de fantasia. Página em desenvolvimento.',
   },
   '/pages/blog': {
     path: '/quadro',
+    robots: 'noindex, follow',
     title: 'Novidades | O Bucalonês',
     description:
       'Acompanhe novidades e bastidores da criação do universo de fantasia de O Bucalonês. Página em desenvolvimento.',
   },
   '/pages/game': {
     path: '/jogo',
+    robots: 'noindex, follow',
     title: 'Jogo | O Bucalonês',
     description:
       'Acompanhe novidades sobre o jogo planejado para o universo de fantasia de O Bucalonês. Página em desenvolvimento.',
@@ -78,6 +81,11 @@ export function updateHeadFromHTML(html, pagePath) {
       content: metaDesc,
     })
   }
+
+  updateOrCreateTag('meta[name="robots"]', 'meta', {
+    name: 'robots',
+    content: metadata?.robots || 'index, follow',
+  })
 
   const routePath =
     metadata?.path ||

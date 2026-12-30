@@ -10,12 +10,12 @@
 // o último número conhecido — a página nunca vê erro de parse.
 // --------------------------------------------------
 
-// Último número conhecido (cache de 2026-12-28), usado como
+// Último número conhecido (cache de 2026-12-30), usado como
 // reserva quando a atualização não é possível.
 const FALLBACK = {
-  followers: { instagram: 101, tiktok: 170, youtube: 64 },
-  total: 335,
-  updatedAt: '2026-12-29T01:52:00.000Z',
+  followers: { instagram: 102, tiktok: 170, youtube: 64 },
+  total: 336,
+  updatedAt: '2026-12-30T13:28:00.000Z',
   lastAttemptAt: '2026-12-29T01:52:00.000Z',
   usageMonth: '2026-12',
   monthlyRefreshes: 4,

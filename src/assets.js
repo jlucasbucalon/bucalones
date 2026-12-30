@@ -10,8 +10,8 @@ export const imageMap = {
     },
   },
   mapa: {
-    src: '/constant/images/mapa.jpg',
-    dark: '/constant/images/mapa2.jpg',
+    src: '/constant/images/mapa.webp',
+    dark: '/constant/images/mapa2.webp',
   },
   arte: {
     src: '/constant/images/optimized/arte.webp',
@@ -146,7 +146,7 @@ export const iconMap = {
     src: '/constant/icons/help.svg',
   },
   armor: {
-    src: '/constant/icons/armor.gif',
+    src: '/constant/icons/armor.webp',
   },
   git: {
     src: '/constant/icons/github.svg',
