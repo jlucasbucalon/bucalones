@@ -59,7 +59,7 @@
 
   /* Merlão (parte alta |-|) com cantos superiores arredondados */
   .merlao {
-    width: 60px;
+    width: clamp(24px, 7.5%, 60px);
     height: 50px;
     border: 2px solid var(--color-theme);
     border-bottom: none;
@@ -267,6 +267,7 @@
 
   /* Título surgindo como tinta sendo escrita */
   .titulo-escrito {
+    font-size: 1.5em;
     animation: tinta-escreve 1.5s ease-out both;
   }
 
@@ -515,7 +516,7 @@
 </div>
 
 <section class="title_home">
-  <h2 class="titulo-escrito">Bem-vindo à Torre</h2>
+  <h1 class="titulo-escrito">Bem-vindo à Torre</h1>
 
   <p>
     Você chegou à primeira página. Daqui, cada caminho

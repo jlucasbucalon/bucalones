@@ -168,7 +168,7 @@
   <hr />
 
   <div class="box">
-    <img src="/constant/icons/armor.webp" alt="" />
+    <img data-src="/constant/icons/armor.webp" alt="" width="216" height="384" decoding="async" />
 
     <div class="item_box">
       <div class="item">
@@ -257,6 +257,11 @@
       const modalSuporte =
         document.getElementById('suporte')
       if (modalSuporte) {
+        const armadura =
+          modalSuporte.querySelector('img[data-src]')
+        if (armadura && !armadura.getAttribute('src')) {
+          armadura.setAttribute('src', armadura.dataset.src)
+        }
         modalSuporte.classList.add('ativo')
       }
       return

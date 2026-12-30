@@ -32,6 +32,7 @@
       width: 100%;
       align-items: center;
       padding: 15px;
+      min-height: 48px;
       border-radius: 10px;
 
       my-icon {
@@ -57,16 +58,31 @@
 </style>
 
 <div class="link_box">
-  <a
-    href="{{url}}"
-    target="_blank"
-    data-tooltip="{{tooltip}}"
-  >
+  <a href="{{url}}" data-tooltip="{{tooltip}}">
     <my-icon data-icon="{{icon}}"></my-icon>
     <p>{{text}}</p>
     <p>{{sinal}}</p>
   </a>
 </div>
+
+<script>
+  ;(() => {
+    document
+      .querySelectorAll('.link_box a[href]')
+      .forEach((a) => {
+        const externo = /^https?:\/\//i.test(
+          a.getAttribute('href')
+        )
+        if (externo) {
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+        } else {
+          a.removeAttribute('target')
+          a.removeAttribute('rel')
+        }
+      })
+  })()
+</script>
 
 <script>
   ;(() => {

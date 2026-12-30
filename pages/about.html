@@ -92,7 +92,7 @@
   /* Retrato em moldura desenhada */
   .retrato {
     flex: none;
-    width: 190px;
+    width: min(190px, 70vw);
     margin: 0;
     text-align: center;
   }
@@ -137,7 +137,7 @@
     opacity: 0.8;
   }
 
-  .ficha-identidade h2 {
+  .ficha-identidade h1 {
     margin: 0;
     font-size: 2rem;
     line-height: 1.15;
@@ -424,7 +424,7 @@
     font: inherit;
     font-style: italic;
     cursor: pointer;
-    padding: 6px 12px;
+    padding: 10px 14px;
     border: 1px solid var(--color-theme);
     border-radius: 10px;
   }
@@ -516,6 +516,9 @@
           <img
             data-image="lucas"
             alt="Lucas Bucalon, criador do projeto O Bucalonês"
+            width="476"
+            height="595"
+            decoding="async"
           />
         </div>
         <figcaption>O escriba</figcaption>
@@ -523,7 +526,7 @@
 
       <div class="ficha-identidade">
         <p class="ficha-rotulo">Ficha do personagem</p>
-        <h2 id="ficha-nome">João Lucas Bucalon</h2>
+        <h1 id="ficha-nome">João Lucas Bucalon</h1>
         <p class="ficha-classe">Escriba e criador de universos</p>
         <div class="ficha-linha" aria-hidden="true">
           <hr />
