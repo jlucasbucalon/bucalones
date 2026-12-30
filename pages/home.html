@@ -667,10 +667,13 @@
     let animationFrame = null
 
     let corTema = null
+    let corDoQuadro = -1
     let quadros = 0
     function getThemeColor() {
-      // Lê a cor do tema só de vez em quando, não a cada traço
-      if (!corTema || quadros % 120 === 0) {
+      // Lê a cor do tema uma vez por quadro, não a cada traço:
+      // assim trocar para o modo escuro muda a bandeira na hora
+      if (corDoQuadro !== quadros) {
+        corDoQuadro = quadros
         corTema =
           getComputedStyle(document.documentElement)
             .getPropertyValue('--color-theme')
@@ -708,9 +711,6 @@
     )
 
     let ultimoQuadro = 0
-    const menosMovimento = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
 
     function desenharBandeira(agora = 0) {
       if (!canvas.isConnected) {
@@ -719,10 +719,7 @@
       }
 
       // ~30 quadros por segundo e pausa fora da tela/aba oculta
-      if (
-        !menosMovimento &&
-        (document.hidden || agora - ultimoQuadro < 33)
-      ) {
+      if (document.hidden || agora - ultimoQuadro < 33) {
         animationFrame = requestAnimationFrame(
           desenharBandeira
         )
@@ -733,7 +730,7 @@
 
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-      t += 0.055 * rajadaVento
+      t += 0.11 * rajadaVento
       rajadaVento += (1.0 - rajadaVento) * 0.03
 
       const comp = 135
@@ -851,11 +848,9 @@
         ctx.stroke()
       })
 
-      if (!menosMovimento) {
-        animationFrame = requestAnimationFrame(
-          desenharBandeira
-        )
-      }
+      animationFrame = requestAnimationFrame(
+        desenharBandeira
+      )
     }
 
     desenharBandeira()
