@@ -26,7 +26,7 @@ const componentLoads = new WeakMap()
 // --------------------------------------------------
 
 function getComponentPath(name) {
-  return `${globalConfig.dirs.layouts}/${name}.html?v=20261231d`
+  return `${globalConfig.dirs.layouts}/${name}.html?v=20261231e`
 }
 
 // --------------------------------------------------
