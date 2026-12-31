@@ -1,5 +1,9 @@
 // ---------- Mapas de recursos ----------
 export const imageMap = {
+  logo: {
+    src: '/constant/images/logo.svg',
+    dark: '/constant/images/logo.svg',
+  },
   foto: {
     src: '/constant/images/fotoperfil.png',
     dark: '/constant/images/fotoperfil.png',
