@@ -1,7 +1,7 @@
 [
   {
     "nome": "Minotauro",
-    "descricao": "Metade homem, metade touro, o Minotauro guarda passagens onde o caminho se estreita e o viajante precisa escolher entre recuar ou encarar os chifres. Dizem que ele sente o cheiro do medo antes de ouvir os passos — e que nenhum labirinto o prende, porque ele mesmo é a parede que se move.",
+    "descricao": "Metade homem, metade touro, guarda os corredores de pedra onde o caminho se perde. Quem entra no seu labirinto ouve primeiro a respiração — depois, os cascos. Poucos voltam para contar.",
     "imagem": "/constant/bestiario/minotauro.svg",
     "ficha": {
       "classe": "Besta de passagem",
@@ -45,7 +45,7 @@
   },
   {
     "nome": "Boitatá",
-    "descricao": "Uma serpente de fogo que protege as matas e os campos. O Boitatá surge como uma luz que dança entre as árvores e persegue quem ateia fogo por maldade, cegando os olhos de quem o encara. Quem respeita a floresta, ele apenas observa — e deixa passar.",
+    "descricao": "Serpente de fogo que protege as matas e os animais. Seus olhos brilham como brasas entre as árvores, e quem incendeia a floresta sente primeiro o calor — depois, o olhar que não perdoa.",
     "imagem": "/constant/bestiario/boitata.svg",
     "ficha": {
       "classe": "Guardião das matas",
@@ -67,7 +67,7 @@
   },
   {
     "nome": "Oni",
-    "descricao": "Vindo de terras distantes, o Oni é um demônio de pele vermelha, chifres e presas, que carrega um porrete de ferro maior que um homem. Gosta de festa, de bebida e de briga — nessa ordem, quando está de bom humor. Quando não está, a ordem muda.",
+    "descricao": "Demônio guerreiro de chifres e clava de ferro, temido nas aldeias da montanha. Ri alto antes de atacar e coleciona promessas quebradas como quem coleciona moedas antigas.",
     "imagem": "/constant/bestiario/oni.svg",
     "ficha": {
       "classe": "Demônio guerreiro",

@@ -183,7 +183,7 @@
     "nome": "Espada da Espiral",
     "raca": "Arma mágica",
     "categoria": "Objeto",
-    "descricao": "Lâmina lendária com a espiral gravada em ouro. Dizem que ela só corta de verdade nas mãos de quem sabe para onde está indo.",
+    "descricao": "Lâmina lendária com a espiral gravada em ouro. Só corta de verdade nas mãos de quem sabe para onde vai.",
     "imagem": "/constant/personagens/espada.svg",
     "ficha": {
       "classe": "Arma mágica",
@@ -228,7 +228,7 @@
     "nome": "Orbe de Celibot",
     "raca": "Objeto mágico",
     "categoria": "Objeto",
-    "descricao": "Esfera de cristal com uma espiral de luz girando por dentro, apoiada em galhos da árvore seca. Mostra caminhos — mas nunca diz o preço.",
+    "descricao": "Cristal com uma espiral de luz girando por dentro. Mostra caminhos escondidos — mas nunca diz o preço.",
     "imagem": "/constant/personagens/orbe.svg",
     "ficha": {
       "classe": "Objeto mágico",

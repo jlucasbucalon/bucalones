@@ -1488,6 +1488,14 @@
     const pagina = document.getElementById('livroPagina')
     if (!pagina) return
 
+    /* Limite de caracteres da descrição (contando espaços e pontos),
+       para nenhuma folha ou carta ficar mais esticada que a outra */
+    function limitarDescricao(texto, limite) {
+      const limpo = (texto || '').trim()
+      if (limpo.length <= limite) return limpo
+      return limpo.slice(0, limite - 1).trimEnd() + '…'
+    }
+
     function normalizar(texto) {
       return (texto || '')
         .toLowerCase()
@@ -1864,7 +1872,7 @@
       const ladoDescricao = document.createElement('div')
       ladoDescricao.className = 'besta-descricao'
       const descricao = document.createElement('p')
-      descricao.textContent = besta.descricao
+      descricao.textContent = limitarDescricao(besta.descricao, 230)
       ladoDescricao.appendChild(descricao)
       if (besta.ficha && typeof besta.ficha === 'object') {
         const saberMais = document.createElement('button')
@@ -1904,7 +1912,7 @@
         if (!validas.length || virandoFolha) return
         dadosBestas = validas.map((besta) => ({
           nome: besta.nome.trim(),
-          descricao: besta.descricao.trim(),
+          descricao: limitarDescricao(besta.descricao, 230),
           imagem: besta.imagem,
           ficha: besta.ficha,
         }))
@@ -1969,7 +1977,7 @@
       const caixaDescricao = document.createElement('div')
       caixaDescricao.className = 'carta-descricao'
       const descricao = document.createElement('p')
-      descricao.textContent = personagem.descricao
+      descricao.textContent = limitarDescricao(personagem.descricao, 110)
       caixaDescricao.appendChild(descricao)
       carta.appendChild(caixaDescricao)
       if (personagem.ficha) {
