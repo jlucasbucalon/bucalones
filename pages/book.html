@@ -674,6 +674,25 @@
   }
 
 
+
+  .popup-x {
+    position: sticky;
+    top: 0;
+    float: right;
+    appearance: none;
+    cursor: pointer;
+    background: var(--bg-color);
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: inherit;
+    z-index: 2;
+  }
+
   .ficha-fechar {
     appearance: none;
     cursor: pointer;
@@ -1345,6 +1364,7 @@
 
     <dialog class="busca-popup" id="buscaPopup" aria-labelledby="buscaTitulo">
       <div class="busca-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <h3 id="buscaTitulo">Buscar no bestiário</h3>
         <input type="search" class="busca-campo" id="buscaCampo" placeholder="nome da besta…" autocomplete="off" aria-label="Nome da besta" />
         <ul class="busca-lista" id="buscaLista"></ul>
@@ -1354,6 +1374,7 @@
     </dialog>
     <dialog class="ficha-popup" id="fichaPopup" aria-labelledby="fichaNome">
       <div class="ficha-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <div class="ficha-cabecalho">
           <img id="fichaImagem" alt="" />
           <div>
@@ -1410,6 +1431,7 @@
 
     <dialog class="busca-popup" id="buscaPersonagemPopup" aria-labelledby="buscaPersonagemTitulo">
       <div class="busca-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <h3 id="buscaPersonagemTitulo">Buscar personagem ou objeto</h3>
         <input type="search" class="busca-campo" id="buscaPersonagemCampo" placeholder="nome do personagem…" autocomplete="off" aria-label="Nome do personagem" />
         <div class="busca-filtros" id="buscaPersonagemFiltros" role="group" aria-label="Filtrar por personagens ou objetos"></div>
@@ -1449,6 +1471,7 @@
 
     <dialog class="busca-popup" id="buscaExtensaoPopup" aria-labelledby="buscaExtensaoTitulo">
       <div class="busca-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <h3 id="buscaExtensaoTitulo">Buscar na Extensão</h3>
         <input type="search" class="busca-campo" id="buscaExtensaoCampo" placeholder="título do texto…" autocomplete="off" aria-label="Título do texto" />
         <div class="busca-filtros" id="buscaExtensaoFiltros" role="group" aria-label="Filtrar por tipo de texto"></div>
@@ -1460,6 +1483,7 @@
 
     <dialog class="extensao-popup" id="extensaoPopup" aria-labelledby="extensaoPopupTitulo">
       <div class="extensao-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <span class="roleta-tipo" id="extensaoPopupTipo"></span>
         <h3 id="extensaoPopupTitulo"></h3>
         <p class="extensao-texto" id="extensaoPopupTexto"></p>
@@ -1495,6 +1519,7 @@
 
     <dialog class="busca-popup" id="buscaArtesPopup" aria-labelledby="buscaArtesTitulo">
       <div class="busca-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <h3 id="buscaArtesTitulo">Buscar nas Artes</h3>
         <input type="search" class="busca-campo" id="buscaArtesCampo" placeholder="título da foto…" autocomplete="off" aria-label="Título da foto" />
         <div class="busca-filtros" id="buscaArtesFiltros" role="group" aria-label="Filtrar por mapa, ilustração ou registro"></div>
@@ -1506,6 +1531,7 @@
 
     <dialog class="arte-popup" id="artePopup" aria-labelledby="artePopupTitulo">
       <div class="arte-conteudo">
+        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
         <span class="galeria-tipo" id="artePopupTipo"></span>
         <h3 id="artePopupTitulo"></h3>
         <img id="artePopupImagem" alt="" />
