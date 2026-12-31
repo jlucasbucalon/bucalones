@@ -61,6 +61,25 @@
     border: 1px solid var(--color-theme);
   }
 
+  .menu-rotulo {
+    display: none;
+  }
+
+  /* Tablet e celular: título embaixo do ícone */
+  @media (max-width: 1024px) {
+    .box_menu2 a {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-rotulo {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.1;
+      text-align: center;
+    }
+  }
+
   /* Responsivo corrigido para as novas classes de menu */
 
   @media (min-width: 501px) and (max-width: 1024px) {
