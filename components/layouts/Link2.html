@@ -55,15 +55,6 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .link_box {
-      transition: none;
-
-      &.balancando {
-        animation: none;
-      }
-    }
-  }
 </style>
 
 <div class="link_box">
@@ -83,9 +74,6 @@
     if (window.__linkBalanceInitialized) return
     window.__linkBalanceInitialized = true
 
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
 
     let lastLink = null
 
