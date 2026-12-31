@@ -97,7 +97,7 @@ export async function loadModels(root = document, config) {
     if (!parsed) return Promise.resolve()
 
     const { category, name } = parsed
-    const cssPath = `${config.dirs.models}/${category}/${name}/styles.css`
+    const cssPath = `${config.dirs.models}/${category}/${name}/styles.css?v=20261231`
     return loadStylesheet(cssPath)
   })
 
@@ -107,7 +107,7 @@ export async function loadModels(root = document, config) {
     if (!parsed) return Promise.resolve()
 
     const { category, name } = parsed
-    const jsPath = `${config.dirs.models}/${category}/${name}/script.js`
+    const jsPath = `${config.dirs.models}/${category}/${name}/script.js?v=20261231`
     return loadScript(jsPath, comp)
   })
 
