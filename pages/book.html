@@ -2498,6 +2498,26 @@
     let dadosArtes = []
     let paginaArtes = 0
 
+    function abrirArte(arte) {
+      document.getElementById('artePopupTipo').textContent = arte.tipo
+      document.getElementById('artePopupTitulo').textContent = arte.titulo
+      const imagem = document.getElementById('artePopupImagem')
+      imagem.src = arte.imagem
+      imagem.alt = arte.titulo
+      if (typeof artePopup.showModal === 'function') {
+        artePopup.showModal()
+      } else {
+        artePopup.setAttribute('open', '')
+      }
+    }
+    if (artePopup) {
+      document
+        .getElementById('artePopupFechar')
+        .addEventListener('click', () => artePopup.close())
+      artePopup.addEventListener('click', (evento) => {
+        if (evento.target === artePopup) artePopup.close()
+      })
+    }
     const galeriaJanela = document.getElementById('galeriaJanela')
     let colunaArtes = 0
     let posicaoArtes = 0
