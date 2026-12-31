@@ -38,5 +38,15 @@
     "tipo": "Música",
     "titulo": "Canção dos que voltam",
     "conteudo": "(para cantar em volta da fogueira)\n\nEu fui pela estrada de pedra e poeira,\ncom a espada curta e a alma inteira.\nSe o vento perguntar por onde andei,\ndiz que eu voltei, diz que eu voltei.\n\nRefrão:\nVolta, viajante, volta pra casa,\na espiral gira e o fogo não apaga.\nQuem sai pelo mundo em busca de si\nencontra o caminho de volta praqui."
+  },
+  {
+    "tipo": "Grimório",
+    "titulo": "Página do grimório: o feitiço da espiral",
+    "conteudo": "Feitiço da Espiral — para encontrar o que foi perdido.\n\nDesenhe uma espiral no chão, de fora para dentro, sem levantar o dedo ou a pena. Enquanto desenha, diga o nome da coisa perdida três vezes, cada vez mais baixo. Ao chegar no centro, feche os olhos: o caminho até ela aparece como um fio de luz dourada, visível só para quem desenhou.\n\nAviso do escriba: nunca desenhe a espiral de dentro para fora. Isso é outra coisa. Isso é a maldição do desencontro — quem a recebe perde o caminho de casa por sete dias, e nem o orbe de Celibot consegue ajudar."
+  },
+  {
+    "tipo": "Língua",
+    "titulo": "Língua antiga: as primeiras palavras",
+    "conteudo": "A língua antiga era falada antes das árvores terem nome. Dela restaram poucas palavras, gravadas em pedra e repetidas em feitiços:\n\n• Yul — luz que volta\n• Vora — pedra que guarda\n• Cel — raiz, origem, o que está embaixo\n• Bot — seco, esquecido, o que espera\n• Ka — espada, decisão\n• El — estrela, promessa\n\nÉ daí que vêm nomes como Yul'vora, a batalha da luz que volta, e Celibot, a raiz esquecida. Quem aprende a língua antiga aprende, sem perceber, a história do mundo."
   }
 ]
