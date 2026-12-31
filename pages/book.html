@@ -2042,6 +2042,7 @@
     const cartaIndicador = document.getElementById('cartaIndicador')
     let dadosPersonagens = []
     let cartaAtual = 0
+    let posicaoCarta = 0
 
     function nivelDaCarta(personagem) {
       const poder =
@@ -2104,44 +2105,74 @@
         carta.appendChild(saberMais)
       }
       carta.addEventListener('click', () => {
-        if (indice !== cartaAtual) mostrarCarta(indice)
+        if (indice !== posicaoCarta) {
+          passarCarta(indice > posicaoCarta ? 1 : -1)
+        }
       })
       return carta
     }
 
-    function mostrarCarta(indice) {
-      if (!dadosPersonagens.length) return
-      cartaAtual =
-        ((indice % dadosPersonagens.length) + dadosPersonagens.length) %
-        dadosPersonagens.length
+    /* Carrossel em loop infinito: o trilho tem três cópias das cartas
+       e sempre trabalha na cópia do meio, então sempre há uma carta
+       antes e uma depois, sem nunca bater no fim */
+    function posicionarTrilho(semAnimacao) {
       const cartas = Array.from(cartasTrilho.children)
       cartas.forEach((carta, i) =>
-        carta.classList.toggle('ativa', i === cartaAtual)
+        carta.classList.toggle('ativa', i === posicaoCarta)
       )
       const larguraCarta = cartas[0] ? cartas[0].offsetWidth : 300
       const deslocamento =
         cartasJanela.clientWidth / 2 -
         larguraCarta / 2 -
-        cartaAtual * (larguraCarta + 26)
+        posicaoCarta * (larguraCarta + 26)
+      if (semAnimacao) {
+        cartasTrilho.style.transition = 'none'
+      }
       cartasTrilho.style.transform =
         'translateX(' + deslocamento + 'px)'
+      if (semAnimacao) {
+        void cartasTrilho.offsetWidth
+        cartasTrilho.style.transition = ''
+      }
       cartaIndicador.textContent =
         'Carta ' + (cartaAtual + 1) + ' de ' + dadosPersonagens.length
     }
 
+    function mostrarCarta(indice) {
+      if (!dadosPersonagens.length) return
+      const total = dadosPersonagens.length
+      cartaAtual = ((indice % total) + total) % total
+      posicaoCarta = total + cartaAtual
+      posicionarTrilho(false)
+    }
+
+    function passarCarta(direcao) {
+      if (!dadosPersonagens.length) return
+      const total = dadosPersonagens.length
+      posicaoCarta += direcao
+      cartaAtual = ((posicaoCarta % total) + total) % total
+      posicionarTrilho(false)
+      window.setTimeout(() => {
+        if (posicaoCarta >= total * 2 || posicaoCarta < total) {
+          posicaoCarta = total + cartaAtual
+          posicionarTrilho(true)
+        }
+      }, 580)
+    }
+
     document
       .getElementById('cartaAnterior')
-      .addEventListener('click', () => mostrarCarta(cartaAtual - 1))
+      .addEventListener('click', () => passarCarta(-1))
     document
       .getElementById('cartaProxima')
-      .addEventListener('click', () => mostrarCarta(cartaAtual + 1))
+      .addEventListener('click', () => passarCarta(1))
     cartasJanela.addEventListener('keydown', (evento) => {
       if (evento.key === 'ArrowLeft') {
         evento.preventDefault()
-        mostrarCarta(cartaAtual - 1)
+        passarCarta(-1)
       } else if (evento.key === 'ArrowRight') {
         evento.preventDefault()
-        mostrarCarta(cartaAtual + 1)
+        passarCarta(1)
       }
     })
     let cartaToqueX = null
@@ -2159,13 +2190,13 @@
         const deslocamento =
           evento.changedTouches[0].clientX - cartaToqueX
         if (Math.abs(deslocamento) > 40) {
-          mostrarCarta(cartaAtual + (deslocamento < 0 ? 1 : -1))
+          passarCarta(deslocamento < 0 ? 1 : -1)
         }
         cartaToqueX = null
       },
       { passive: true }
     )
-    window.addEventListener('resize', () => mostrarCarta(cartaAtual))
+    window.addEventListener('resize', () => posicionarTrilho(true))
 
     /* Busca de personagens: mesma ideia da lupa do bestiário */
     const buscaPersonagemPopup = document.getElementById(
@@ -2256,12 +2287,18 @@
             typeof personagem.descricao === 'string' &&
             personagem.descricao.trim()
         )
-        cartasTrilho.replaceChildren(
-          ...dadosPersonagens.map((personagem, indice) =>
-            criarCarta(personagem, indice)
+        const copias = [0, 1, 2].flatMap((copia) =>
+          dadosPersonagens.map((personagem, indice) =>
+            criarCarta(
+              personagem,
+              copia * dadosPersonagens.length + indice
+            )
           )
         )
-        mostrarCarta(0)
+        cartasTrilho.replaceChildren(...copias)
+        cartaAtual = 0
+        posicaoCarta = dadosPersonagens.length
+        posicionarTrilho(true)
       })
       .catch(() => {})
 
