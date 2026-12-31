@@ -1580,10 +1580,10 @@
          a outra já revela a besta que vem */
       let base = null
       if (celular) {
-        /* Avançando, a próxima já está embaixo; voltando, a atual fica
-           embaixo até a folha pousar com a anterior */
+        /* A besta de destino já está embaixo; a folha que gira
+           carrega a atual e sai de cena revelando o destino */
         bestas.forEach((besta, i) => {
-          besta.hidden = i !== (direcao > 0 ? destino : bestaAtual)
+          besta.hidden = i !== destino
         })
       } else {
         base = document.createElement('article')
@@ -1614,12 +1614,8 @@
       const verso = document.createElement('div')
       verso.className = 'folha-face folha-verso'
       if (celular) {
-        frente.appendChild(
-          clonarPaginaInteira(direcao > 0 ? atual : proxima)
-        )
-        verso.appendChild(
-          clonarPaginaInteira(direcao > 0 ? proxima : atual)
-        )
+        frente.appendChild(clonarPaginaInteira(atual))
+        verso.appendChild(clonarPaginaInteira(proxima))
       } else if (direcao > 0) {
         frente.appendChild(clonarMetade(atual, '.besta-descricao'))
         verso.appendChild(clonarMetade(proxima, '.besta-imagem'))
