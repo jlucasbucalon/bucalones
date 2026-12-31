@@ -421,6 +421,10 @@ window.Components['effect-marauders'] = (function () {
       }
 
       @media (max-width: 700px) {
+        .marauders-map__ribbon {
+          scale: 1.35 !important;
+        }
+
         .marauders-map__ribbon-inner {
           height: 82px !important;
           max-width: 360px !important;
