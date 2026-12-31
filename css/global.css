@@ -424,3 +424,13 @@ a,
     pointer-events: auto;
   }
 }
+
+/* Logo ao lado do nome no header, maior no celular */
+@media (max-width: 700px) {
+  .img_tx img {
+    width: 92px !important;
+    max-width: 92px !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
