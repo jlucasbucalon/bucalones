@@ -685,6 +685,24 @@
   }
 
 
+
+  @media (max-width: 640px) {
+    .bestiario-livro { padding: 10px; }
+    .besta-pagina {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .besta-pagina::before, .besta-pagina::after { display: none; }
+    .besta-imagem, .besta-descricao { padding: 20px 20px 26px; }
+    .besta-imagem { padding-bottom: 6px; }
+    .besta-nome { font-size: 1.4rem; margin-bottom: 12px; }
+    .besta-retrato { max-width: 240px; }
+    .bestiario-controles { flex-wrap: wrap; gap: 10px; }
+    .bestiario-indicador { min-width: 0; order: 3; width: 100%; }
+    .folha-virando.para-frente { right: 10px; }
+    .folha-virando.para-tras { left: 10px; }
+  }
+
   .bestiario-busca-botao {
     appearance: none;
     cursor: pointer;
