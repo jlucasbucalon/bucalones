@@ -756,6 +756,39 @@
     margin-bottom: 18px;
   }
 
+
+  .busca-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .busca-filtro {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 7px 16px;
+    min-height: 38px;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: inherit;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .busca-filtro:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .busca-filtro[aria-pressed='true'] {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
   .busca-lista {
     list-style: none;
     margin: 0 0 18px;
@@ -1526,7 +1559,8 @@
     <dialog class="busca-popup" id="buscaExtensaoPopup" aria-labelledby="buscaExtensaoTitulo">
       <div class="busca-conteudo">
         <h3 id="buscaExtensaoTitulo">Buscar na Extensão</h3>
-        <input type="search" class="busca-campo" id="buscaExtensaoCampo" placeholder="título ou tipo: carta, lenda, poesia…" autocomplete="off" aria-label="Título ou tipo do texto" />
+        <input type="search" class="busca-campo" id="buscaExtensaoCampo" placeholder="título do texto…" autocomplete="off" aria-label="Título do texto" />
+        <div class="busca-filtros" id="buscaExtensaoFiltros" role="group" aria-label="Filtrar por tipo de texto"></div>
         <ul class="busca-lista" id="buscaExtensaoLista"></ul>
         <p class="busca-vazia-bestiario" id="buscaExtensaoVazia" hidden>Nenhum texto com esse nome… ainda.</p>
         <button type="button" class="ficha-fechar" id="buscaExtensaoFechar">Fechar</button>
@@ -2507,13 +2541,35 @@
     const buscaExtensaoCampo = document.getElementById('buscaExtensaoCampo')
     const buscaExtensaoLista = document.getElementById('buscaExtensaoLista')
     const buscaExtensaoVazia = document.getElementById('buscaExtensaoVazia')
+    let filtroTipoExtensao = ''
+    function montarFiltrosExtensao() {
+      const caixa = document.getElementById('buscaExtensaoFiltros')
+      const tipos = [...new Set(dadosExtensao.map((item) => item.tipo))]
+      caixa.replaceChildren()
+      ;['', ...tipos].forEach((tipo) => {
+        const chip = document.createElement('button')
+        chip.type = 'button'
+        chip.className = 'busca-filtro'
+        chip.textContent = tipo || 'Todos'
+        chip.setAttribute(
+          'aria-pressed',
+          filtroTipoExtensao === tipo ? 'true' : 'false'
+        )
+        chip.addEventListener('click', () => {
+          filtroTipoExtensao =
+            filtroTipoExtensao === tipo && tipo ? '' : tipo
+          montarFiltrosExtensao()
+          montarListaExtensao(buscaExtensaoCampo.value)
+        })
+        caixa.appendChild(chip)
+      })
+    }
     function montarListaExtensao(termo) {
       const filtro = normalizar(termo)
       const encontrados = dadosExtensao.filter(
         (item) =>
-          !filtro ||
-          normalizar(item.titulo).includes(filtro) ||
-          normalizar(item.tipo).includes(filtro)
+          (!filtroTipoExtensao || item.tipo === filtroTipoExtensao) &&
+          (!filtro || normalizar(item.titulo).includes(filtro))
       )
       buscaExtensaoLista.replaceChildren()
       encontrados.forEach((item) => {
@@ -2542,6 +2598,8 @@
         .getElementById('extensaoBuscar')
         .addEventListener('click', () => {
           buscaExtensaoCampo.value = ''
+          filtroTipoExtensao = ''
+          montarFiltrosExtensao()
           montarListaExtensao('')
           if (typeof buscaExtensaoPopup.showModal === 'function') {
             buscaExtensaoPopup.showModal()
