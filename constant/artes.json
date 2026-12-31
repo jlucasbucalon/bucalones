@@ -1,13 +1,13 @@
 [
   {
-    "titulo": "Mapa do universo",
+    "titulo": "Mapa do mundo",
     "tipo": "Mapa",
-    "imagem": "/constant/images/mapa.webp"
+    "imagem": "/constant/images/mapa-mundo.svg"
   },
   {
-    "titulo": "Mapa do universo à noite",
+    "titulo": "Mapa de navegação",
     "tipo": "Mapa",
-    "imagem": "/constant/images/mapa2.webp"
+    "imagem": "/constant/images/mapa-navegacao.svg"
   },
   {
     "titulo": "Espada da Espiral",

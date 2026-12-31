@@ -1130,12 +1130,20 @@
 
 
   /* ===== Artes: galeria de mapas, ilustrações e registros ===== */
-  .galeria {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+  .galeria-janela {
+    overflow: hidden;
     max-width: 860px;
     margin: 0 auto;
+    touch-action: pan-y;
+  }
+
+  .galeria {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    gap: 18px;
+    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    will-change: transform;
   }
 
   .galeria-card {
@@ -1234,7 +1242,7 @@
   }
 
   @media (max-width: 640px) {
-    .galeria { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .galeria { gap: 12px; }
     .arte-conteudo { padding: 22px 20px 26px; }
   }
 
@@ -1451,7 +1459,7 @@
       foto para ver de perto.
     </p>
 
-    <div class="galeria" id="galeriaArtes"></div>
+    <div class="galeria-janela" id="galeriaJanela"><div class="galeria" id="galeriaArtes"></div></div>
     <div class="galeria-controles">
       <button type="button" class="bestiario-botao" id="artesAnterior">‹ Voltar</button>
       <button type="button" class="bestiario-busca-botao" id="artesBuscar" aria-label="Buscar nas Artes">
@@ -2492,74 +2500,106 @@
     let dadosArtes = []
     let paginaArtes = 0
 
-    function porPaginaArtes() {
-      return window.matchMedia('(max-width: 640px)').matches ? 4 : 6
+    const galeriaJanela = document.getElementById('galeriaJanela')
+    let colunaArtes = 0
+    let posicaoArtes = 0
+    function colunasVisiveisArtes() {
+      return window.matchMedia('(max-width: 640px)').matches ? 2 : 3
     }
-    function totalPaginasArtes() {
-      return Math.max(1, Math.ceil(dadosArtes.length / porPaginaArtes()))
+    function totalColunasArtes() {
+      return Math.ceil(dadosArtes.length / 2)
     }
-    function abrirArte(arte) {
-      document.getElementById('artePopupTipo').textContent = arte.tipo
-      document.getElementById('artePopupTitulo').textContent = arte.titulo
-      const imagem = document.getElementById('artePopupImagem')
+    function criarCardArte(arte) {
+      const card = document.createElement('button')
+      card.type = 'button'
+      card.className = 'galeria-card'
+      const imagem = document.createElement('img')
       imagem.src = arte.imagem
       imagem.alt = arte.titulo
-      if (typeof artePopup.showModal === 'function') {
-        artePopup.showModal()
-      } else {
-        artePopup.setAttribute('open', '')
-      }
+      imagem.loading = 'lazy'
+      card.appendChild(imagem)
+      const tipo = document.createElement('span')
+      tipo.className = 'galeria-tipo'
+      tipo.textContent = arte.tipo
+      card.appendChild(tipo)
+      const titulo = document.createElement('h3')
+      titulo.textContent = arte.titulo
+      card.appendChild(titulo)
+      card.addEventListener('click', () => abrirArte(arte))
+      return card
     }
-    if (artePopup) {
-      document
-        .getElementById('artePopupFechar')
-        .addEventListener('click', () => artePopup.close())
-      artePopup.addEventListener('click', (evento) => {
-        if (evento.target === artePopup) artePopup.close()
+    function posicionarGaleria(semAnimacao) {
+      const visiveis = colunasVisiveisArtes()
+      const gap = window.matchMedia('(max-width: 640px)').matches ? 12 : 18
+      const larguraColuna =
+        (galeriaJanela.clientWidth - gap * (visiveis - 1)) / visiveis
+      Array.from(galeriaArtes.children).forEach((card) => {
+        card.style.width = larguraColuna + 'px'
       })
+      if (semAnimacao) galeriaArtes.style.transition = 'none'
+      galeriaArtes.style.transform =
+        'translateX(' + -posicaoArtes * (larguraColuna + gap) + 'px)'
+      if (semAnimacao) {
+        void galeriaArtes.offsetWidth
+        galeriaArtes.style.transition = ''
+      }
+      artesIndicador.textContent =
+        'Foto ' +
+        (colunaArtes * 2 + 1) +
+        ' de ' +
+        dadosArtes.length
+    }
+    function passarArtes(direcao) {
+      if (!dadosArtes.length) return
+      const total = totalColunasArtes()
+      posicaoArtes += direcao
+      colunaArtes = ((posicaoArtes % total) + total) % total
+      posicionarGaleria(false)
+      window.setTimeout(() => {
+        if (posicaoArtes >= total * 2 || posicaoArtes < total) {
+          posicaoArtes = total + colunaArtes
+          posicionarGaleria(true)
+        }
+      }, 580)
     }
     function montarGaleria() {
-      const porPagina = porPaginaArtes()
-      const total = totalPaginasArtes()
-      paginaArtes = ((paginaArtes % total) + total) % total
-      const inicio = paginaArtes * porPagina
-      galeriaArtes.replaceChildren()
-      dadosArtes.slice(inicio, inicio + porPagina).forEach((arte) => {
-        const card = document.createElement('button')
-        card.type = 'button'
-        card.className = 'galeria-card'
-        const imagem = document.createElement('img')
-        imagem.src = arte.imagem
-        imagem.alt = arte.titulo
-        imagem.loading = 'lazy'
-        card.appendChild(imagem)
-        const tipo = document.createElement('span')
-        tipo.className = 'galeria-tipo'
-        tipo.textContent = arte.tipo
-        card.appendChild(tipo)
-        const titulo = document.createElement('h3')
-        titulo.textContent = arte.titulo
-        card.appendChild(titulo)
-        card.addEventListener('click', () => abrirArte(arte))
-        galeriaArtes.appendChild(card)
-      })
-      artesIndicador.textContent =
-        'Página ' + (paginaArtes + 1) + ' de ' + total
+      const copias = [0, 1, 2].flatMap(() =>
+        dadosArtes.map((arte) => criarCardArte(arte))
+      )
+      galeriaArtes.replaceChildren(...copias)
+      colunaArtes = 0
+      posicaoArtes = totalColunasArtes()
+      posicionarGaleria(true)
     }
     document
       .getElementById('artesAnterior')
-      .addEventListener('click', () => {
-        paginaArtes -= 1
-        montarGaleria()
-      })
+      .addEventListener('click', () => passarArtes(-1))
     document
       .getElementById('artesProxima')
-      .addEventListener('click', () => {
-        paginaArtes += 1
-        montarGaleria()
-      })
+      .addEventListener('click', () => passarArtes(1))
+    let galeriaToqueX = null
+    galeriaJanela.addEventListener(
+      'touchstart',
+      (evento) => {
+        galeriaToqueX = evento.changedTouches[0].clientX
+      },
+      { passive: true }
+    )
+    galeriaJanela.addEventListener(
+      'touchend',
+      (evento) => {
+        if (galeriaToqueX === null) return
+        const deslocamento =
+          evento.changedTouches[0].clientX - galeriaToqueX
+        if (Math.abs(deslocamento) > 40) {
+          passarArtes(deslocamento < 0 ? 1 : -1)
+        }
+        galeriaToqueX = null
+      },
+      { passive: true }
+    )
     window.addEventListener('resize', () => {
-      if (dadosArtes.length) montarGaleria()
+      if (dadosArtes.length) posicionarGaleria(true)
     })
 
     /* Busca das Artes: lupa com filtros Mapa / Ilustração / Registro */
