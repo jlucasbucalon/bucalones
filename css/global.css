@@ -152,9 +152,11 @@ body::before {
 
 .nexo-loading-spinner {
   display: block;
-  width: 8rem;
-  height: 8rem;
-  animation: nexo-loading-spin 1.8s linear infinite;
+  width: 11rem;
+  height: 11rem;
+  object-fit: contain;
+  border-radius: 50%;
+  animation: nexo-loading-spin 7s linear infinite;
 }
 
 .nexo-loading-label {
