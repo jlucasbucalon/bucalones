@@ -670,6 +670,25 @@
     line-height: 1.65;
   }
 
+
+  .popup-x {
+    position: sticky;
+    top: 0;
+    float: right;
+    appearance: none;
+    cursor: pointer;
+    background: var(--bg-color);
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1;
+    color: inherit;
+    z-index: 2;
+  }
+
   .ficha-fechar {
     appearance: none;
     cursor: pointer;
@@ -1334,6 +1353,7 @@
     </dialog>
     <dialog class="ficha-popup" id="fichaPopup" aria-labelledby="fichaNome">
       <div class="ficha-conteudo">
+        <button type="button" class="popup-x" data-fechar="fichaFechar" aria-label="Fechar">✕</button>
         <div class="ficha-cabecalho">
           <img id="fichaImagem" alt="" />
           <div>
@@ -1440,6 +1460,7 @@
 
     <dialog class="extensao-popup" id="extensaoPopup" aria-labelledby="extensaoPopupTitulo">
       <div class="extensao-conteudo">
+        <button type="button" class="popup-x" data-fechar="extensaoPopupFechar" aria-label="Fechar">✕</button>
         <span class="roleta-tipo" id="extensaoPopupTipo"></span>
         <h3 id="extensaoPopupTitulo"></h3>
         <p class="extensao-texto" id="extensaoPopupTexto"></p>
@@ -1486,6 +1507,7 @@
 
     <dialog class="arte-popup" id="artePopup" aria-labelledby="artePopupTitulo">
       <div class="arte-conteudo">
+        <button type="button" class="popup-x" data-fechar="artePopupFechar" aria-label="Fechar">✕</button>
         <span class="galeria-tipo" id="artePopupTipo"></span>
         <h3 id="artePopupTitulo"></h3>
         <img id="artePopupImagem" alt="" />
@@ -2370,15 +2392,6 @@
         roletaToqueY = null
       },
       { passive: true }
-    )
-    roletaJanela.addEventListener(
-      'wheel',
-      (evento) => {
-        if (Math.abs(evento.deltaY) < 24) return
-        evento.preventDefault()
-        passarRoleta(evento.deltaY > 0 ? 1 : -1)
-      },
-      { passive: false }
     )
     window.addEventListener('resize', () => {
       if (dadosExtensao.length) posicionarRoleta(true)
