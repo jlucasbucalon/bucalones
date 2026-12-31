@@ -577,6 +577,7 @@
     max-height: calc(100dvh - 48px);
     padding: 0;
     box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+      overflow: hidden;
   }
 
   .ficha-popup::backdrop {
@@ -780,6 +781,7 @@
     max-height: calc(100dvh - 48px);
     padding: 0;
     box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+      overflow: hidden;
   }
 
   .busca-popup::backdrop {
@@ -1101,6 +1103,7 @@
     max-height: calc(100dvh - 48px);
     padding: 0;
     box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+      overflow: hidden;
   }
 
   .extensao-popup::backdrop {
@@ -1215,6 +1218,7 @@
     max-height: calc(100dvh - 32px);
     padding: 0;
     box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+      overflow: hidden;
   }
 
   .arte-popup::backdrop {
@@ -1561,7 +1565,7 @@
       if (!bestas.length || virandoFolha) return
       const destino =
         ((indice % bestas.length) + bestas.length) % bestas.length
-      if (!direcao || destino === bestaAtual || semMovimento.matches) {
+      if (!direcao || destino === bestaAtual) {
         aplicarBesta(destino)
         return
       }
