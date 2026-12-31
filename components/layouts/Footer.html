@@ -13,6 +13,8 @@
   }
 
   #footer .icons a {
+    flex-direction: column;
+    gap: 4px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -94,6 +96,13 @@
     margin: 0 5px;
   }
 
+  #footer .menu-rotulo {
+    color: var(--color-theme);
+    font-size: 0.85rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+
   #footer a[data-tooltip] {
     --tooltip-offset: -35px;
   }
@@ -148,54 +157,53 @@
     <a data-tooltip="Trocar Tema" class="themeButton">
       <my-icon class="claro" data-icon="sun3"></my-icon>
       <my-icon class="escuro" data-icon="moon3"></my-icon>
-    </a>
+    <span class="menu-rotulo">Tema</span></a>
     <a data-tooltip="Suporte" id="open"
       ><my-icon data-icon="plus3"></my-icon
-    ></a>
+    ><span class="menu-rotulo">Suporte</span></a>
     <a
       href="/quadro"
       page
       aria-label="Novidades"
       data-tooltip="Novidades"
       ><my-icon data-icon="faq"></my-icon
-    ></a>
+    ><span class="menu-rotulo">Novidades</span></a>
     <a
       href="https://instagram.com/bucalones"
       target="_blank"
       rel="noopener noreferrer"
       data-tooltip="Instagram"
       ><my-icon data-icon="instagram"></my-icon
-    ></a>
+    ><span class="menu-rotulo">Instagram</span></a>
     <a
       href="https://tiktok.com/@bucalones"
       target="_blank"
       rel="noopener noreferrer"
       data-tooltip="TikTok"
       ><my-icon data-icon="tiktok"></my-icon
-    ></a>
+    ><span class="menu-rotulo">TikTok</span></a>
     <a
       href="https://youtube.com/@bucalones"
       target="_blank"
       rel="noopener noreferrer"
       data-tooltip="Youtube"
       ><my-icon data-icon="youtube"></my-icon
-    ></a>
+    ><span class="menu-rotulo">Youtube</span></a>
   </div>
 
   <div class="fim">
     <div class="p_fim">
       <p>
-        • Design e desenvolvimento totalmente concebidos por
-        mim, o próprio Bucalonês.
+        Viajante, se chegaste até aqui, é porque a espiral
+        também te chamou. Este universo nasceu no quintal da
+        casa da minha avó e cresce um pouco a cada visita —
+        cada folha virada, cada carta aberta, cada arte vista.
       </p>
       <p>
-        • Este espaço foi criado para expandir os horizontes
-        da sua imersão neste universo.
+        Volta sempre. A casa na árvore fica acesa para quem
+        quiser continuar a jornada.
       </p>
-      <p>
-        • Faça parte desta jornada e ajude a transformar
-        este grande sonho em realidade.
-      </p>
+      <p>— O Bucalonês, escriba deste universo</p>
     </div>
 
     <div class="img_fim">
@@ -213,7 +221,7 @@
 
   <div class="return">
     <i
-      >© 2026 O Bucalonês <br class="cel" />- Todos os
+      ><img data-image="logo" alt="" />© 2026 O Bucalonês <br class="cel" />- Todos os
       direitos reservados.</i
     >
     <a href="#header" move data-tooltip="Subir"
