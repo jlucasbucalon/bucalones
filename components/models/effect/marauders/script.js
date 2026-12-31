@@ -422,26 +422,26 @@ window.Components['effect-marauders'] = (function () {
 
       @media (max-width: 700px) {
         .marauders-map__ribbon-inner {
-          height: 54px !important;
-          max-width: 270px !important;
+          height: 68px !important;
+          max-width: 320px !important;
           padding: 0 18px !important;
         }
 
         .marauders-map__ribbon-name {
-          font-size: 14px !important;
+          font-size: 17px !important;
         }
 
         .marauders-map__ribbon-tail {
-          width: 21px !important;
-          height: 54px !important;
+          width: 26px !important;
+          height: 68px !important;
         }
 
         .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-inner {
-          min-width: 240px !important;
+          min-width: 280px !important;
         }
 
         .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-name {
-          font-size: 12.5px !important;
+          font-size: 15px !important;
         }
       }
     `
