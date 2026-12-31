@@ -419,6 +419,31 @@ window.Components['effect-marauders'] = (function () {
       .marauders-map__ribbons.is-hidden {
         opacity: 0 !important;
       }
+
+      @media (max-width: 700px) {
+        .marauders-map__ribbon-inner {
+          height: 54px !important;
+          max-width: 270px !important;
+          padding: 0 18px !important;
+        }
+
+        .marauders-map__ribbon-name {
+          font-size: 14px !important;
+        }
+
+        .marauders-map__ribbon-tail {
+          width: 21px !important;
+          height: 54px !important;
+        }
+
+        .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-inner {
+          min-width: 240px !important;
+        }
+
+        .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-name {
+          font-size: 12.5px !important;
+        }
+      }
     `
 
     document.head.appendChild(style)
