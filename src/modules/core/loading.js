@@ -12,7 +12,7 @@ let loadingVisible = false
 let loadingShownAt = 0
 
 /* Tempo mínimo que o loading fica na tela, em milissegundos */
-const LOADING_MIN_MS = 5000
+const LOADING_MIN_MS = 3000
 
 // --------------------------------------------------
 // CONFIGURE
