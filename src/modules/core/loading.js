@@ -9,6 +9,10 @@
 
 let loadingConfigured = false
 let loadingVisible = false
+let loadingShownAt = 0
+
+/* Tempo mínimo que o loading fica na tela, em milissegundos */
+const LOADING_MIN_MS = 5000
 
 // --------------------------------------------------
 // CONFIGURE
@@ -52,6 +56,7 @@ export function showLoading() {
   }
 
   loadingVisible = true
+  loadingShownAt = Date.now()
 
   document.documentElement.classList.add('is-loading')
   loading.removeAttribute('aria-hidden')
@@ -66,6 +71,13 @@ export function hideLoading() {
   const loading = getLoadingElement()
 
   if (!loading) {
+    return
+  }
+
+  /* Respeita o tempo mínimo: se carregou rápido, espera completar */
+  const restante = LOADING_MIN_MS - (Date.now() - loadingShownAt)
+  if (loadingShownAt && restante > 0) {
+    window.setTimeout(hideLoading, restante)
     return
   }
 
