@@ -425,7 +425,15 @@ a,
   }
 }
 
-/* Logo ao lado do nome no header, maior no celular */
+/* Logo ao lado do nome no header */
+@media (min-width: 701px) {
+  .img_tx img {
+    width: 140px !important;
+    max-width: 140px !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+}
 @media (max-width: 700px) {
   .img_tx img {
     width: 92px !important;
