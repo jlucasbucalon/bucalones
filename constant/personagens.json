@@ -41,7 +41,8 @@
       "fraqueza": "Age antes de pensar — e paga o preço depois.",
       "sinais": "Botas sempre sujas de lama e um corte na sobrancelha esquerda.",
       "nota": "Ele ainda não sabe, mas a espada dele já escolheu o caminho."
-    }
+    },
+    "categoria": "Personagem"
   },
   {
     "nome": "Lyra",
@@ -85,7 +86,8 @@
       "fraqueza": "Não suporta espaços fechados nem ordens sem sentido.",
       "sinais": "Flechas de penas prateadas e cheiro de resina por onde passa.",
       "nota": "Quando Lyra abaixa o arco, é porque já acertou."
-    }
+    },
+    "categoria": "Personagem"
   },
   {
     "nome": "Thorg",
@@ -129,7 +131,8 @@
       "fraqueza": "Orgulho. Nunca recusa um desafio — nem um caneco.",
       "sinais": "Barba trançada com argolas de cobre e cheiro de carvão.",
       "nota": "Se o martelo dele cantou, alguém vai dançar."
-    }
+    },
+    "categoria": "Personagem"
   },
   {
     "nome": "Mira",
@@ -173,6 +176,97 @@
       "fraqueza": "A própria magia cobra preço: cada feitiço grande apaga uma lembrança.",
       "sinais": "Uma pequena espiral de luz que a segue e cheiro de chuva sem nuvem.",
       "nota": "Mira não aprendeu magia. Ela lembrou."
+    },
+    "categoria": "Personagem"
+  },
+  {
+    "nome": "Espada da Espiral",
+    "raca": "Arma mágica",
+    "categoria": "Objeto",
+    "descricao": "Lâmina lendária com a espiral gravada em ouro. Dizem que ela só corta de verdade nas mãos de quem sabe para onde está indo.",
+    "imagem": "/constant/personagens/espada.svg",
+    "ficha": {
+      "classe": "Arma mágica",
+      "perigo": "Poder 5 de 5",
+      "campos": [
+        [
+          "Tipo",
+          "Espada longa"
+        ],
+        [
+          "Material",
+          "Aço antigo e ouro"
+        ],
+        [
+          "Origem",
+          "Forjada sob as raízes da Yggdrasil"
+        ],
+        [
+          "Portador",
+          "Desconhecido"
+        ],
+        [
+          "Habilidades",
+          "A espiral da lâmina brilha perto de magia antiga; o fio nunca perde o corte e a guarda de galhos protege a mão de feitiços"
+        ],
+        [
+          "Fraqueza",
+          "Pesa como chumbo nas mãos de quem luta sem propósito"
+        ],
+        [
+          "Sinais da passagem",
+          "Cortes perfeitos em pedra e um zumbido grave, como corda de instrumento"
+        ],
+        [
+          "Nota do escriba",
+          "Toda espada famosa tem um nome. Esta ainda está esperando o dono dizer o dela."
+        ]
+      ]
+    }
+  },
+  {
+    "nome": "Orbe de Celibot",
+    "raca": "Objeto mágico",
+    "categoria": "Objeto",
+    "descricao": "Esfera de cristal com uma espiral de luz girando por dentro, apoiada em galhos da árvore seca. Mostra caminhos — mas nunca diz o preço.",
+    "imagem": "/constant/personagens/orbe.svg",
+    "ficha": {
+      "classe": "Objeto mágico",
+      "perigo": "Poder 4 de 5",
+      "campos": [
+        [
+          "Tipo",
+          "Orbe de cristal"
+        ],
+        [
+          "Material",
+          "Cristal e madeira de Celibot"
+        ],
+        [
+          "Origem",
+          "Achado entre as raízes da árvore seca"
+        ],
+        [
+          "Portador",
+          "Mira, a feiticeira"
+        ],
+        [
+          "Habilidades",
+          "Revela trilhas escondidas, mostra lugares distantes e guarda memórias de quem já o segurou"
+        ],
+        [
+          "Fraqueza",
+          "Cada resposta cobra uma lembrança de quem pergunta"
+        ],
+        [
+          "Sinais da passagem",
+          "Luz dourada em espiral e um silêncio estranho ao redor"
+        ],
+        [
+          "Nota do escriba",
+          "Perguntei uma vez onde ficava o fim do universo. Ele me mostrou um quintal."
+        ]
+      ]
     }
   }
 ]

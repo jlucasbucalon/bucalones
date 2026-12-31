@@ -1499,14 +1499,14 @@
 
   <!-- ===== Personagens: cartas colecionáveis ===== -->
   <section class="livro-secao" id="secao-personagens" aria-labelledby="secao-personagens-titulo">
-    <h2 id="secao-personagens-titulo">Personagens</h2>
+    <h2 id="secao-personagens-titulo">Personagens e Objetos</h2>
     <p class="secao-descricao">
-      Quem habita este universo, carta a carta. Deslize ou use os botões
-      para passar as cartas e toque em "Saber mais" para abrir a ficha
-      completa de cada personagem.
+      Quem habita este universo — e os objetos mágicos e armas que o
+      acompanham — carta a carta. Deslize ou use os botões para passar
+      as cartas e toque em "Saber mais" para abrir a ficha completa.
     </p>
 
-    <div class="cartas-janela" id="cartasJanela" tabindex="0" role="region" aria-roledescription="carrossel de cartas" aria-label="Cartas de personagens. Deslize para o lado ou use as setas do teclado.">
+    <div class="cartas-janela" id="cartasJanela" tabindex="0" role="region" aria-roledescription="carrossel de cartas" aria-label="Cartas de personagens e objetos. Deslize para o lado ou use as setas do teclado.">
       <div class="cartas-trilho" id="cartasTrilho"></div>
     </div>
     <div class="cartas-controles">
@@ -1520,8 +1520,9 @@
 
     <dialog class="busca-popup" id="buscaPersonagemPopup" aria-labelledby="buscaPersonagemTitulo">
       <div class="busca-conteudo">
-        <h3 id="buscaPersonagemTitulo">Buscar personagem</h3>
+        <h3 id="buscaPersonagemTitulo">Buscar personagem ou objeto</h3>
         <input type="search" class="busca-campo" id="buscaPersonagemCampo" placeholder="nome do personagem…" autocomplete="off" aria-label="Nome do personagem" />
+        <div class="busca-filtros" id="buscaPersonagemFiltros" role="group" aria-label="Filtrar por personagens ou objetos"></div>
         <ul class="busca-lista" id="buscaPersonagemLista"></ul>
         <p class="busca-vazia-bestiario" id="buscaPersonagemVazia" hidden>Nenhum personagem com esse nome… ainda.</p>
         <button type="button" class="ficha-fechar" id="buscaPersonagemFechar">Fechar</button>
@@ -2296,11 +2297,43 @@
     const buscaPersonagemVazia = document.getElementById(
       'buscaPersonagemVazia'
     )
+    let filtroCategoriaCarta = ''
+    function montarFiltrosPersonagens() {
+      const caixa = document.getElementById('buscaPersonagemFiltros')
+      caixa.replaceChildren()
+      ;['', 'Personagem', 'Objeto'].forEach((categoria) => {
+        const chip = document.createElement('button')
+        chip.type = 'button'
+        chip.className = 'busca-filtro'
+        chip.textContent =
+          categoria === 'Personagem'
+            ? 'Personagens'
+            : categoria === 'Objeto'
+              ? 'Objetos'
+              : 'Todos'
+        chip.setAttribute(
+          'aria-pressed',
+          filtroCategoriaCarta === categoria ? 'true' : 'false'
+        )
+        chip.addEventListener('click', () => {
+          filtroCategoriaCarta =
+            filtroCategoriaCarta === categoria && categoria
+              ? ''
+              : categoria
+          montarFiltrosPersonagens()
+          montarListaPersonagens(buscaPersonagemCampo.value)
+        })
+        caixa.appendChild(chip)
+      })
+    }
     function montarListaPersonagens(termo) {
       const filtro = normalizar(termo)
       const encontrados = dadosPersonagens.filter(
         (personagem) =>
-          !filtro || normalizar(personagem.nome).includes(filtro)
+          (!filtroCategoriaCarta ||
+            (personagem.categoria || 'Personagem') ===
+              filtroCategoriaCarta) &&
+          (!filtro || normalizar(personagem.nome).includes(filtro))
       )
       buscaPersonagemLista.replaceChildren()
       encontrados.forEach((personagem) => {
@@ -2339,6 +2372,8 @@
         .getElementById('personagemBuscar')
         .addEventListener('click', () => {
           buscaPersonagemCampo.value = ''
+          filtroCategoriaCarta = ''
+          montarFiltrosPersonagens()
           montarListaPersonagens('')
           if (typeof buscaPersonagemPopup.showModal === 'function') {
             buscaPersonagemPopup.showModal()
