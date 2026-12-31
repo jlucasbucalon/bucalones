@@ -10,16 +10,6 @@
     "imagem": "/constant/images/mapa2.webp"
   },
   {
-    "titulo": "Estudo de ilustração I",
-    "tipo": "Ilustração",
-    "imagem": "/constant/images/arte.webp"
-  },
-  {
-    "titulo": "Estudo de ilustração II",
-    "tipo": "Ilustração",
-    "imagem": "/constant/images/arte2.webp"
-  },
-  {
     "titulo": "Espada da Espiral",
     "tipo": "Ilustração",
     "imagem": "/constant/personagens/espada.svg"
