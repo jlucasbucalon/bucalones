@@ -930,79 +930,127 @@
     flex-wrap: wrap;
   }
 
-  /* ===== Notas: páginas de diário em linha do tempo ===== */
-  .diario {
-    position: relative;
+
+  /* ===== Extensão: roleta vertical de textos curtos ===== */
+  .roleta-janela {
+    overflow: hidden;
     max-width: 680px;
+    height: 430px;
     margin: 0 auto;
-    padding-left: 34px;
-  }
-
-  .diario::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    bottom: 6px;
-    left: 9px;
-    width: 2px;
-    background-color: var(--color-theme);
-    opacity: 0.5;
-  }
-
-  .nota {
     position: relative;
+    touch-action: pan-x;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+
+  .roleta-trilho {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    will-change: transform;
+  }
+
+  .roleta-item {
+    flex: 0 0 132px;
     border: 2px solid var(--color-theme);
-    border-radius: 10px;
-    padding: 20px 24px;
+    border-radius: 12px;
+    padding: 16px 22px;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    opacity: 0.4;
+    transform: scale(0.94);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .roleta-item.ativo {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+  }
+
+  .roleta-tipo {
+    display: inline-block;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .roleta-item h3 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+
+  .roleta-trecho {
+    margin: 0;
+    line-height: 1.55;
+    opacity: 0.9;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .roleta-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .extensao-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    border: 3px solid var(--color-theme);
+    border-radius: 8px 20px 20px 8px;
+    background-color: var(--bg-color);
+    color: inherit;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+  }
+
+  .extensao-popup::backdrop {
+    background: rgba(20, 14, 6, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .extensao-conteudo {
+    padding: 30px 34px 34px;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+  }
+
+  .extensao-conteudo h3 {
+    margin: 0 0 18px;
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+
+  .extensao-texto {
+    white-space: pre-line;
+    line-height: 1.85;
+    font-size: 1.05rem;
     margin-bottom: 24px;
   }
 
-  .nota::before {
-    content: '';
-    position: absolute;
-    top: 26px;
-    left: -33px;
-    width: 14px;
-    height: 14px;
-    border: 2px solid var(--color-theme);
-    border-radius: 50%;
-    background-color: var(--bg-color);
-  }
-
-  .nota-data {
-    margin: 0 0 8px;
-    font-size: 0.9rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-
-  .nota h3 {
-    margin: 0 0 8px;
-    font-size: 1.35rem;
-  }
-
-  .nota p {
-    margin: 0;
-    line-height: 1.65;
-  }
-
-  .nota-em-branco {
-    border-style: dashed;
-    font-style: italic;
-  }
-
-  .nota .pautas {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    margin-top: 16px;
-  }
-
-  .nota .pautas span {
-    border-bottom: 1px solid var(--color-theme);
-    opacity: 0.4;
-    height: 1px;
+  @media (max-width: 640px) {
+    .roleta-janela { height: 400px; }
+    .extensao-conteudo { padding: 24px 22px 28px; }
   }
 
   /* ===== Artes: carrossel ===== */
@@ -1454,42 +1502,45 @@
     <hr />
   </div>
 
-  <!-- ===== Notas: diário em linha do tempo ===== -->
-  <section class="livro-secao" id="secao-notas" aria-labelledby="secao-notas-titulo">
-    <h2 id="secao-notas-titulo">Notas</h2>
+  <!-- ===== Extensão: roleta de textos curtos do universo ===== -->
+  <section class="livro-secao" id="secao-extensao" aria-labelledby="secao-extensao-titulo">
+    <h2 id="secao-extensao-titulo">Extensão</h2>
     <p class="secao-descricao">
-      O diário de bordo da escrita: registros datados do desenvolvimento
-      do livro. A história em si fica guardada para o livro.
+      Pedaços curtos do universo: cartas, notas, lendas, contos,
+      poesias, profecias, receitas e músicas. Gire a roleta e toque
+      num texto para ler por inteiro.
     </p>
 
-    <div class="secao-busca">
-      <label for="busca-notas">Buscar nas notas</label>
-      <input type="search" id="busca-notas" data-busca="notas" placeholder="palavra da nota…" autocomplete="off" />
+    <div class="roleta-janela" id="roletaJanela" tabindex="0" role="region" aria-roledescription="roleta de textos" aria-label="Roleta de textos da Extensão. Deslize para cima ou para baixo, ou use as setas do teclado.">
+      <div class="roleta-trilho" id="roletaTrilho"></div>
     </div>
-    <p class="busca-resultado" data-busca-resultado="notas" aria-live="polite"></p>
+    <div class="roleta-controles">
+      <button type="button" class="bestiario-botao" id="extensaoAnterior">↑ Anterior</button>
+      <button type="button" class="bestiario-busca-botao" id="extensaoBuscar" aria-label="Buscar na Extensão">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      </button>
+      <span class="bestiario-indicador" id="extensaoIndicador" aria-live="polite"></span>
+      <button type="button" class="bestiario-botao" id="extensaoProximo">Próximo ↓</button>
+    </div>
 
-    <div class="diario" data-busca-lista="notas">
-      <article class="nota" data-busca-item data-busca-texto="o caminho se abre dezembro 2026 primeiro prologo construcao notas registros jornada">
-        <p class="nota-data">Dezembro de 2026</p>
-        <h3>O caminho se abre</h3>
-        <p>
-          O Primeiro Prólogo está em construção. Esta página nasce para
-          guardar o que o caminho revelar: uma nota aqui, um mapa ali, uma
-          carta quando um personagem puder ser apresentado. Volte de tempos
-          em tempos — novas páginas serão escritas.
-        </p>
-      </article>
-      <article class="nota nota-em-branco" data-busca-item data-busca-texto="proxima nota ainda sendo escrita pagina em branco">
-        <p>A próxima nota ainda está sendo escrita…</p>
-        <div class="pautas" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-      </article>
-    </div>
-    <p class="busca-vazia" data-busca-vazia="notas" hidden>
-      Nenhuma nota com essa palavra… ainda. O diário ganha páginas novas
-      conforme a escrita avança.
-    </p>
+    <dialog class="busca-popup" id="buscaExtensaoPopup" aria-labelledby="buscaExtensaoTitulo">
+      <div class="busca-conteudo">
+        <h3 id="buscaExtensaoTitulo">Buscar na Extensão</h3>
+        <input type="search" class="busca-campo" id="buscaExtensaoCampo" placeholder="título ou tipo: carta, lenda, poesia…" autocomplete="off" aria-label="Título ou tipo do texto" />
+        <ul class="busca-lista" id="buscaExtensaoLista"></ul>
+        <p class="busca-vazia-bestiario" id="buscaExtensaoVazia" hidden>Nenhum texto com esse nome… ainda.</p>
+        <button type="button" class="ficha-fechar" id="buscaExtensaoFechar">Fechar</button>
+      </div>
+    </dialog>
+
+    <dialog class="extensao-popup" id="extensaoPopup" aria-labelledby="extensaoPopupTitulo">
+      <div class="extensao-conteudo">
+        <span class="roleta-tipo" id="extensaoPopupTipo"></span>
+        <h3 id="extensaoPopupTitulo"></h3>
+        <p class="extensao-texto" id="extensaoPopupTexto"></p>
+        <button type="button" class="ficha-fechar" id="extensaoPopupFechar">Fechar</button>
+      </div>
+    </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
@@ -2299,6 +2350,240 @@
         cartaAtual = 0
         posicaoCarta = dadosPersonagens.length
         posicionarTrilho(true)
+      })
+      .catch(() => {})
+
+/* Extensão: roleta vertical em loop de textos curtos */
+    const roletaTrilho = document.getElementById('roletaTrilho')
+    const roletaJanela = document.getElementById('roletaJanela')
+    const extensaoIndicador = document.getElementById('extensaoIndicador')
+    const extensaoPopup = document.getElementById('extensaoPopup')
+    let dadosExtensao = []
+    let extensaoAtual = 0
+    let posicaoRoleta = 0
+    const LIMITE_TRECHO = 110
+
+    function abrirExtensao(item) {
+      document.getElementById('extensaoPopupTipo').textContent = item.tipo
+      document.getElementById('extensaoPopupTitulo').textContent =
+        item.titulo
+      document.getElementById('extensaoPopupTexto').textContent =
+        item.conteudo
+      if (typeof extensaoPopup.showModal === 'function') {
+        extensaoPopup.showModal()
+      } else {
+        extensaoPopup.setAttribute('open', '')
+      }
+    }
+    if (extensaoPopup) {
+      document
+        .getElementById('extensaoPopupFechar')
+        .addEventListener('click', () => extensaoPopup.close())
+      extensaoPopup.addEventListener('click', (evento) => {
+        if (evento.target === extensaoPopup) extensaoPopup.close()
+      })
+    }
+
+    function criarItemRoleta(item, posicao) {
+      const caixa = document.createElement('article')
+      caixa.className = 'roleta-item'
+      const tipo = document.createElement('span')
+      tipo.className = 'roleta-tipo'
+      tipo.textContent = item.tipo
+      caixa.appendChild(tipo)
+      const titulo = document.createElement('h3')
+      titulo.textContent = item.titulo
+      caixa.appendChild(titulo)
+      const trecho = document.createElement('p')
+      trecho.className = 'roleta-trecho'
+      const textoLimpo = item.conteudo.replace(/\s+/g, ' ').trim()
+      trecho.textContent =
+        textoLimpo.length > LIMITE_TRECHO
+          ? textoLimpo.slice(0, LIMITE_TRECHO).trimEnd() + '…'
+          : textoLimpo
+      caixa.appendChild(trecho)
+      caixa.addEventListener('click', () => {
+        if (posicao === posicaoRoleta) {
+          abrirExtensao(item)
+        } else {
+          passarRoleta(posicao > posicaoRoleta ? 1 : -1)
+        }
+      })
+      return caixa
+    }
+
+    function posicionarRoleta(semAnimacao) {
+      const itens = Array.from(roletaTrilho.children)
+      itens.forEach((item, i) =>
+        item.classList.toggle('ativo', i === posicaoRoleta)
+      )
+      const alturaItem = itens[0] ? itens[0].offsetHeight : 132
+      const deslocamento =
+        roletaJanela.clientHeight / 2 -
+        alturaItem / 2 -
+        posicaoRoleta * (alturaItem + 18)
+      if (semAnimacao) roletaTrilho.style.transition = 'none'
+      roletaTrilho.style.transform =
+        'translateY(' + deslocamento + 'px)'
+      if (semAnimacao) {
+        void roletaTrilho.offsetHeight
+        roletaTrilho.style.transition = ''
+      }
+      extensaoIndicador.textContent =
+        dadosExtensao[extensaoAtual].tipo +
+        ' · ' +
+        (extensaoAtual + 1) +
+        ' de ' +
+        dadosExtensao.length
+    }
+
+    function passarRoleta(direcao) {
+      if (!dadosExtensao.length) return
+      const total = dadosExtensao.length
+      posicaoRoleta += direcao
+      extensaoAtual = ((posicaoRoleta % total) + total) % total
+      posicionarRoleta(false)
+      window.setTimeout(() => {
+        if (posicaoRoleta >= total * 2 || posicaoRoleta < total) {
+          posicaoRoleta = total + extensaoAtual
+          posicionarRoleta(true)
+        }
+      }, 580)
+    }
+
+    document
+      .getElementById('extensaoAnterior')
+      .addEventListener('click', () => passarRoleta(-1))
+    document
+      .getElementById('extensaoProximo')
+      .addEventListener('click', () => passarRoleta(1))
+    roletaJanela.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowUp') {
+        evento.preventDefault()
+        passarRoleta(-1)
+      } else if (evento.key === 'ArrowDown') {
+        evento.preventDefault()
+        passarRoleta(1)
+      } else if (evento.key === 'Enter' && dadosExtensao.length) {
+        abrirExtensao(dadosExtensao[extensaoAtual])
+      }
+    })
+    let roletaToqueY = null
+    roletaJanela.addEventListener(
+      'touchstart',
+      (evento) => {
+        roletaToqueY = evento.changedTouches[0].clientY
+      },
+      { passive: true }
+    )
+    roletaJanela.addEventListener(
+      'touchend',
+      (evento) => {
+        if (roletaToqueY === null) return
+        const deslocamento =
+          evento.changedTouches[0].clientY - roletaToqueY
+        if (Math.abs(deslocamento) > 40) {
+          passarRoleta(deslocamento < 0 ? 1 : -1)
+        }
+        roletaToqueY = null
+      },
+      { passive: true }
+    )
+    roletaJanela.addEventListener(
+      'wheel',
+      (evento) => {
+        if (Math.abs(evento.deltaY) < 24) return
+        evento.preventDefault()
+        passarRoleta(evento.deltaY > 0 ? 1 : -1)
+      },
+      { passive: false }
+    )
+    window.addEventListener('resize', () => {
+      if (dadosExtensao.length) posicionarRoleta(true)
+    })
+
+    /* Busca da Extensão: lupa, lista e popup do conteúdo completo */
+    const buscaExtensaoPopup = document.getElementById('buscaExtensaoPopup')
+    const buscaExtensaoCampo = document.getElementById('buscaExtensaoCampo')
+    const buscaExtensaoLista = document.getElementById('buscaExtensaoLista')
+    const buscaExtensaoVazia = document.getElementById('buscaExtensaoVazia')
+    function montarListaExtensao(termo) {
+      const filtro = normalizar(termo)
+      const encontrados = dadosExtensao.filter(
+        (item) =>
+          !filtro ||
+          normalizar(item.titulo).includes(filtro) ||
+          normalizar(item.tipo).includes(filtro)
+      )
+      buscaExtensaoLista.replaceChildren()
+      encontrados.forEach((item) => {
+        const li = document.createElement('li')
+        const botao = document.createElement('button')
+        botao.type = 'button'
+        botao.className = 'busca-item'
+        const nome = document.createElement('span')
+        nome.className = 'busca-item-nome'
+        nome.textContent = item.tipo + ' · ' + item.titulo
+        botao.appendChild(nome)
+        botao.addEventListener('click', () => {
+          buscaExtensaoPopup.close()
+          extensaoAtual = dadosExtensao.indexOf(item)
+          posicaoRoleta = dadosExtensao.length + extensaoAtual
+          posicionarRoleta(true)
+          abrirExtensao(item)
+        })
+        li.appendChild(botao)
+        buscaExtensaoLista.appendChild(li)
+      })
+      buscaExtensaoVazia.hidden = encontrados.length > 0
+    }
+    if (buscaExtensaoPopup) {
+      document
+        .getElementById('extensaoBuscar')
+        .addEventListener('click', () => {
+          buscaExtensaoCampo.value = ''
+          montarListaExtensao('')
+          if (typeof buscaExtensaoPopup.showModal === 'function') {
+            buscaExtensaoPopup.showModal()
+          } else {
+            buscaExtensaoPopup.setAttribute('open', '')
+          }
+          buscaExtensaoCampo.focus()
+        })
+      buscaExtensaoCampo.addEventListener('input', () =>
+        montarListaExtensao(buscaExtensaoCampo.value)
+      )
+      document
+        .getElementById('buscaExtensaoFechar')
+        .addEventListener('click', () => buscaExtensaoPopup.close())
+      buscaExtensaoPopup.addEventListener('click', (evento) => {
+        if (evento.target === buscaExtensaoPopup) {
+          buscaExtensaoPopup.close()
+        }
+      })
+    }
+
+    fetch('/constant/extensao.json', { cache: 'no-cache' })
+      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((publicados) => {
+        if (!Array.isArray(publicados)) return
+        dadosExtensao = publicados.filter(
+          (item) =>
+            item &&
+            typeof item.tipo === 'string' &&
+            typeof item.titulo === 'string' &&
+            typeof item.conteudo === 'string' &&
+            item.conteudo.trim()
+        )
+        const copias = [0, 1, 2].flatMap((copia) =>
+          dadosExtensao.map((item, indice) =>
+            criarItemRoleta(item, copia * dadosExtensao.length + indice)
+          )
+        )
+        roletaTrilho.replaceChildren(...copias)
+        extensaoAtual = 0
+        posicaoRoleta = dadosExtensao.length
+        posicionarRoleta(true)
       })
       .catch(() => {})
 

@@ -1,0 +1,42 @@
+[
+  {
+    "tipo": "Carta",
+    "titulo": "Carta de Lyra para Kael",
+    "conteudo": "Eu estou escrevendo esta carta para te dizer que eu te esperei na pedra alta até a lua nascer duas vezes.\n\nSe você não veio, é porque o caminho te prendeu — e eu conheço bem o peso das correntes que não se veem. Não te culpo. Mas da próxima vez, Kael, manda um sinal: uma flecha na árvore, uma pedra no rio, qualquer coisa que diga \"estou vivo\".\n\nA floresta anda quieta demais. Até os pássaros pararam de cantar perto da garganta de pedra, e você sabe o que mora lá.\n\nVolta inteiro. É uma ordem.\n\n— Lyra"
+  },
+  {
+    "tipo": "Nota",
+    "titulo": "Nota do escriba: sobre a espiral",
+    "conteudo": "Hoje percebi que a espiral não é um símbolo que eu inventei. Ela já estava lá, desenhada no tronco da árvore do quintal da minha avó, antes de eu saber o que era um universo.\n\nTalvez criar um mundo seja isso: não inventar do nada, mas reconhecer o que já estava esperando ser notado.\n\nAnotar para o prólogo: a espiral aparece antes de ser explicada. Sempre."
+  },
+  {
+    "tipo": "Lenda",
+    "titulo": "A lenda da árvore de Celibot",
+    "conteudo": "Contam os velhos que, debaixo da Yggdrasil, onde as raízes tocam o escuro, cresce outra árvore — seca, retorcida e quase morta: a árvore de Celibot.\n\nEla não dá frutos nem sombra. Dá apenas um aviso. Dizem que cada galho seco é um mundo que desistiu, e que a espiral entre as duas árvores é o caminho que ainda resta para quem não desistiu.\n\nQuem desce até lá e volta, volta diferente. Quem desce e não volta, vira galho."
+  },
+  {
+    "tipo": "Conto",
+    "titulo": "O ferreiro e a última ferradura",
+    "conteudo": "Thorg forjou mil ferraduras na vida, mas nenhuma como a última.\n\n— Para o cavalo de quem? — perguntou o aprendiz.\n— Para o cavalo que ainda não chegou — respondeu o anão, sem levantar os olhos da forja.\n\nNaquela noite, um cavaleiro sem rosto bateu à porta da forja, montado num cavalo sem sombra. Thorg entregou a ferradura, recebeu uma moeda de um reino que não existe mais e nunca contou a ninguém o que o cavaleiro sussurrou antes de partir."
+  },
+  {
+    "tipo": "Poesia",
+    "titulo": "Versos do quintal",
+    "conteudo": "No quintal da minha avó\ncabia o mundo inteiro:\numa árvore era torre,\no tanque era um oceano,\ne eu, pequeno escriba,\nrei de um reino de poeira.\n\nHoje volto com caderno e tinta\npara cobrar da memória\no que ela me prometeu:\num universo inteiro,\ncomeçando pelo quintal."
+  },
+  {
+    "tipo": "Profecia",
+    "titulo": "Profecia da espiral dupla",
+    "conteudo": "Quando a árvore viva e a árvore morta\nencontrarem as pontas no centro do mundo,\na espiral se fechará como um olho que acorda.\n\nEntão o escriba terá de escolher:\nescrever o fim ou rasgar a página.\n\nE ai de quem ler esta profecia em voz alta\nperto das raízes de Celibot."
+  },
+  {
+    "tipo": "Receita",
+    "titulo": "Sopa de raízes da Floresta Alta",
+    "conteudo": "Ingredientes: três raízes doces, uma cebola roxa, folhas de louro da mata, água de rio (ou da torneira, em tempos difíceis), sal grosso e paciência.\n\nModo de preparo: corte as raízes em rodelas grossas, como moedas antigas. Ferva a água com o louro, junte as raízes e deixe cozinhar em fogo baixo até a casa cheirar a floresta depois da chuva. Amasse metade com a colher de pau para engrossar.\n\nSirva em tigela de madeira. Lyra garante que cura saudade; Thorg garante que só cura com pão do lado."
+  },
+  {
+    "tipo": "Música",
+    "titulo": "Canção dos que voltam",
+    "conteudo": "(para cantar em volta da fogueira)\n\nEu fui pela estrada de pedra e poeira,\ncom a espada curta e a alma inteira.\nSe o vento perguntar por onde andei,\ndiz que eu voltei, diz que eu voltei.\n\nRefrão:\nVolta, viajante, volta pra casa,\na espiral gira e o fogo não apaga.\nQuem sai pelo mundo em busca de si\nencontra o caminho de volta praqui."
+  }
+]
