@@ -420,34 +420,6 @@ window.Components['effect-marauders'] = (function () {
         opacity: 0 !important;
       }
 
-      @media (max-width: 700px) {
-        .marauders-map__ribbon {
-          scale: 1.35 !important;
-        }
-
-        .marauders-map__ribbon-inner {
-          height: 82px !important;
-          max-width: 360px !important;
-          padding: 0 22px !important;
-        }
-
-        .marauders-map__ribbon-name {
-          font-size: 20px !important;
-        }
-
-        .marauders-map__ribbon-tail {
-          width: 31px !important;
-          height: 82px !important;
-        }
-
-        .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-inner {
-          min-width: 320px !important;
-        }
-
-        .marauders-map__ribbon[data-long-name="true"] .marauders-map__ribbon-name {
-          font-size: 18px !important;
-        }
-      }
     `
 
     document.head.appendChild(style)
@@ -814,9 +786,10 @@ window.Components['effect-marauders'] = (function () {
     progress = 0
   ) {
     const laneHeight = height / MAX_ACTIVE_CHARACTERS
+    const celular = width <= 700
     const bannerWidth = Math.min(
-      width * 0.24,
-      laneHeight * (16 / 9) * config.characterScale
+      width * (celular ? 0.4 : 0.24),
+      laneHeight * (16 / 9) * config.characterScale * (celular ? 1.6 : 1)
     )
     const direction = lane % 2 === 0 ? 1 : -1
     const margin = bannerWidth / 2 + 10
