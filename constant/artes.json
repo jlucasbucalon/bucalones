@@ -1,0 +1,42 @@
+[
+  {
+    "titulo": "Mapa do universo",
+    "tipo": "Mapa",
+    "imagem": "/constant/images/mapa.webp"
+  },
+  {
+    "titulo": "Mapa do universo à noite",
+    "tipo": "Mapa",
+    "imagem": "/constant/images/mapa2.webp"
+  },
+  {
+    "titulo": "Estudo de ilustração I",
+    "tipo": "Ilustração",
+    "imagem": "/constant/images/arte.webp"
+  },
+  {
+    "titulo": "Estudo de ilustração II",
+    "tipo": "Ilustração",
+    "imagem": "/constant/images/arte2.webp"
+  },
+  {
+    "titulo": "Espada da Espiral",
+    "tipo": "Ilustração",
+    "imagem": "/constant/personagens/espada.svg"
+  },
+  {
+    "titulo": "Orbe de Celibot",
+    "tipo": "Ilustração",
+    "imagem": "/constant/personagens/orbe.svg"
+  },
+  {
+    "titulo": "Língua antiga na parede da ruína",
+    "tipo": "Registro",
+    "imagem": "/constant/images/registro-lingua.svg"
+  },
+  {
+    "titulo": "Logo oficial do universo",
+    "tipo": "Registro",
+    "imagem": "/constant/images/logo.svg"
+  }
+]
