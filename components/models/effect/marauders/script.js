@@ -787,10 +787,12 @@ window.Components['effect-marauders'] = (function () {
   ) {
     const laneHeight = height / MAX_ACTIVE_CHARACTERS
     const celular = width <= 700
-    const bannerWidth = Math.min(
-      width * (celular ? 0.4 : 0.24),
-      laneHeight * (16 / 9) * config.characterScale * (celular ? 1.6 : 1)
-    )
+    const bannerWidth = celular
+      ? width * 0.52
+      : Math.min(
+          width * 0.24,
+          laneHeight * (16 / 9) * config.characterScale
+        )
     const direction = lane % 2 === 0 ? 1 : -1
     const margin = bannerWidth / 2 + 10
     const startX = direction > 0 ? -margin : width + margin
