@@ -1,0 +1,178 @@
+[
+  {
+    "nome": "Kael",
+    "raca": "Humano",
+    "descricao": "Um jovem guerreiro que trocou a enxada pela espada curta e nunca mais olhou para trás.",
+    "imagem": "/constant/personagens/kael.svg",
+    "ficha": {
+      "classe": "Humano · Guerreiro",
+      "perigo": "Poder 3 de 5",
+      "campos": [
+        [
+          "Raça",
+          "Humano"
+        ],
+        [
+          "Classe",
+          "Guerreiro"
+        ],
+        [
+          "Idade",
+          "21 anos"
+        ],
+        [
+          "Origem",
+          "Aldeia do Vale Baixo"
+        ],
+        [
+          "Arma",
+          "Espada curta e capa de viagem"
+        ],
+        [
+          "Personalidade",
+          "Teimoso, leal e péssimo em desistir"
+        ]
+      ],
+      "habilidades": [
+        "Combate com espada curta",
+        "Rastreio em mata fechada",
+        "Coragem que beira a imprudência"
+      ],
+      "fraqueza": "Age antes de pensar — e paga o preço depois.",
+      "sinais": "Botas sempre sujas de lama e um corte na sobrancelha esquerda.",
+      "nota": "Ele ainda não sabe, mas a espada dele já escolheu o caminho."
+    }
+  },
+  {
+    "nome": "Lyra",
+    "raca": "Elfa",
+    "descricao": "Arqueira de cabelos prateados que enxerga o alvo antes de o vento decidir para onde soprar.",
+    "imagem": "/constant/personagens/lyra.svg",
+    "ficha": {
+      "classe": "Elfa · Arqueira",
+      "perigo": "Poder 4 de 5",
+      "campos": [
+        [
+          "Raça",
+          "Elfa"
+        ],
+        [
+          "Classe",
+          "Arqueira"
+        ],
+        [
+          "Idade",
+          "147 anos (aparenta 25)"
+        ],
+        [
+          "Origem",
+          "Floresta Alta"
+        ],
+        [
+          "Arma",
+          "Arco longo de madeira branca"
+        ],
+        [
+          "Personalidade",
+          "Calma, observadora e de poucas palavras"
+        ]
+      ],
+      "habilidades": [
+        "Tiro a mais de duzentos passos",
+        "Passos silenciosos",
+        "Visão noturna élfica"
+      ],
+      "fraqueza": "Não suporta espaços fechados nem ordens sem sentido.",
+      "sinais": "Flechas de penas prateadas e cheiro de resina por onde passa.",
+      "nota": "Quando Lyra abaixa o arco, é porque já acertou."
+    }
+  },
+  {
+    "nome": "Thorg",
+    "raca": "Anão",
+    "descricao": "Ferreiro de barba ruiva que forja armas, conta histórias e resolve discussões com o martelo.",
+    "imagem": "/constant/personagens/thorg.svg",
+    "ficha": {
+      "classe": "Anão · Ferreiro guerreiro",
+      "perigo": "Poder 4 de 5",
+      "campos": [
+        [
+          "Raça",
+          "Anão"
+        ],
+        [
+          "Classe",
+          "Ferreiro guerreiro"
+        ],
+        [
+          "Idade",
+          "98 anos"
+        ],
+        [
+          "Origem",
+          "Forjas da Montanha Cinzenta"
+        ],
+        [
+          "Arma",
+          "Martelo de guerra forjado por ele mesmo"
+        ],
+        [
+          "Personalidade",
+          "Barulhento, generoso e orgulhoso do próprio trabalho"
+        ]
+      ],
+      "habilidades": [
+        "Forja de armas e armaduras",
+        "Força de três homens",
+        "Conhece pedra como quem lê um livro"
+      ],
+      "fraqueza": "Orgulho. Nunca recusa um desafio — nem um caneco.",
+      "sinais": "Barba trançada com argolas de cobre e cheiro de carvão.",
+      "nota": "Se o martelo dele cantou, alguém vai dançar."
+    }
+  },
+  {
+    "nome": "Mira",
+    "raca": "Humana",
+    "descricao": "Feiticeira de cajado retorcido que conversa com a espiral como quem conversa com uma velha amiga.",
+    "imagem": "/constant/personagens/mira.svg",
+    "ficha": {
+      "classe": "Humana · Feiticeira",
+      "perigo": "Poder 5 de 5",
+      "campos": [
+        [
+          "Raça",
+          "Humana"
+        ],
+        [
+          "Classe",
+          "Feiticeira"
+        ],
+        [
+          "Idade",
+          "19 anos"
+        ],
+        [
+          "Origem",
+          "Desconhecida — apareceu numa noite de eclipse"
+        ],
+        [
+          "Arma",
+          "Cajado de madeira retorcida"
+        ],
+        [
+          "Personalidade",
+          "Curiosa, distraída e perigosa quando se concentra"
+        ]
+      ],
+      "habilidades": [
+        "Magia da espiral",
+        "Luz e ilusões",
+        "Pressente lugares onde o véu é fino"
+      ],
+      "fraqueza": "A própria magia cobra preço: cada feitiço grande apaga uma lembrança.",
+      "sinais": "Uma pequena espiral de luz que a segue e cheiro de chuva sem nuvem.",
+      "nota": "Mira não aprendeu magia. Ela lembrou."
+    }
+  }
+]

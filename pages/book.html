@@ -807,105 +807,127 @@
     margin: 0 0 18px;
   }
 
-  /* ===== Personagens: cartas colecionáveis ===== */
-  .cartas {
+
+  /* ===== Personagens: cartas colecionáveis estilo Yu-Gi-Oh ===== */
+  .cartas-janela {
+    overflow: hidden;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 0 10px;
+    touch-action: pan-y;
+  }
+
+  .cartas-trilho {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
+    gap: 26px;
+    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    will-change: transform;
   }
 
-  .carta {
-    appearance: none;
+  .carta-personagem {
+    flex: 0 0 min(300px, 72vw);
+    border: 3px solid var(--color-theme);
+    border-radius: 14px;
+    padding: 14px;
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+    opacity: 0.45;
+    transform: scale(0.9);
+    transition: opacity 0.45s ease, transform 0.45s ease;
     cursor: pointer;
-    background: transparent;
-    border: none;
-    padding: 0;
-    width: min(220px, 100%);
-    height: 320px;
-    perspective: 900px;
   }
 
-  .carta-miolo {
-    position: relative;
+  .carta-personagem.ativa {
+    opacity: 1;
+    transform: scale(1);
+    cursor: default;
+  }
+
+  .carta-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+
+  .carta-cabecalho h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .carta-raca {
+    font-style: italic;
+    white-space: nowrap;
+    opacity: 0.85;
+  }
+
+  .carta-nivel {
+    letter-spacing: 0.35em;
+    text-align: right;
+    margin: 0 2px 8px;
+    font-size: 0.95rem;
+  }
+
+  .carta-imagem {
+    border: 2px solid var(--color-theme);
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    margin-bottom: 10px;
+  }
+
+  .carta-imagem img {
     width: 100%;
     height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.55s ease;
+    object-fit: cover;
+    display: block;
   }
 
-  .carta[aria-expanded='true'] .carta-miolo {
-    transform: rotateY(180deg);
-  }
-
-  .carta-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border: 2px solid var(--color-theme);
-    border-radius: 14px;
-    padding: 18px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .carta-face::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 1px solid var(--color-theme);
-    border-radius: 10px;
-    opacity: 0.45;
-    pointer-events: none;
-  }
-
-  .carta-verso {
-    transform: rotateY(180deg);
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .carta .retrato-carta {
-    width: 120px;
-    height: 140px;
-    margin: 8px 0 14px;
-    border: 2px dashed var(--color-theme);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.4rem;
-    opacity: 0.75;
-  }
-
-  .carta .carta-nome {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin: 0 0 6px;
-  }
-
-  .carta .carta-classe {
-    margin: 0;
-    font-style: italic;
-    opacity: 0.85;
-    line-height: 1.5;
-  }
-
-  .carta .carta-dica {
-    margin-top: auto;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.7;
-  }
-
-  .carta-verso p {
-    margin: 0;
+  .carta-descricao {
+    border: 1.5px solid var(--color-theme);
+    border-radius: 8px;
+    padding: 12px 14px;
     line-height: 1.6;
+    font-size: 0.98rem;
+    min-height: 76px;
+    box-sizing: border-box;
+  }
+
+  .carta-descricao p { margin: 0; }
+
+  .carta-saber-mais {
+    appearance: none;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 12px;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 10px 22px;
+    min-height: 44px;
+    font-weight: 600;
+    color: inherit;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .carta-saber-mais:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .cartas-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+    flex-wrap: wrap;
   }
 
   /* ===== Notas: páginas de diário em linha do tempo ===== */
@@ -1398,68 +1420,32 @@
   <section class="livro-secao" id="secao-personagens" aria-labelledby="secao-personagens-titulo">
     <h2 id="secao-personagens-titulo">Personagens</h2>
     <p class="secao-descricao">
-      Quem habita este universo, carta a carta. Toque numa carta para
-      virá-la — os personagens são revelados somente quando puderem sair
-      do livro.
+      Quem habita este universo, carta a carta. Deslize ou use os botões
+      para passar as cartas e toque em "Saber mais" para abrir a ficha
+      completa de cada personagem.
     </p>
 
-    <div class="secao-busca">
-      <label for="busca-personagens">Buscar personagem</label>
-      <input type="search" id="busca-personagens" data-busca="personagens" placeholder="nome do personagem…" autocomplete="off" />
+    <div class="cartas-janela" id="cartasJanela" tabindex="0" role="region" aria-roledescription="carrossel de cartas" aria-label="Cartas de personagens. Deslize para o lado ou use as setas do teclado.">
+      <div class="cartas-trilho" id="cartasTrilho"></div>
     </div>
-    <p class="busca-resultado" data-busca-resultado="personagens" aria-live="polite"></p>
+    <div class="cartas-controles">
+      <button type="button" class="bestiario-botao" id="cartaAnterior">‹ Carta anterior</button>
+      <button type="button" class="bestiario-busca-botao" id="personagemBuscar" aria-label="Buscar personagem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      </button>
+      <span class="bestiario-indicador" id="cartaIndicador" aria-live="polite"></span>
+      <button type="button" class="bestiario-botao" id="cartaProxima">Próxima carta ›</button>
+    </div>
 
-    <div class="cartas" data-busca-lista="personagens">
-      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
-        <span class="carta-miolo">
-          <span class="carta-face">
-            <span class="retrato-carta" aria-hidden="true">?</span>
-            <span class="carta-nome">Ainda não revelado</span>
-            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
-            <span class="carta-dica">Virar a carta</span>
-          </span>
-          <span class="carta-face carta-verso">
-            <span class="carta-nome">Quem será?</span>
-            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
-            <span class="carta-dica">Virar de volta</span>
-          </span>
-        </span>
-      </button>
-      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
-        <span class="carta-miolo">
-          <span class="carta-face">
-            <span class="retrato-carta" aria-hidden="true">?</span>
-            <span class="carta-nome">Ainda não revelado</span>
-            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
-            <span class="carta-dica">Virar a carta</span>
-          </span>
-          <span class="carta-face carta-verso">
-            <span class="carta-nome">Quem será?</span>
-            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
-            <span class="carta-dica">Virar de volta</span>
-          </span>
-        </span>
-      </button>
-      <button type="button" class="carta" data-busca-item data-busca-texto="personagem ainda nao revelado carta virada" aria-expanded="false" aria-label="Carta de personagem ainda não revelado. Ativar para virar a carta.">
-        <span class="carta-miolo">
-          <span class="carta-face">
-            <span class="retrato-carta" aria-hidden="true">?</span>
-            <span class="carta-nome">Ainda não revelado</span>
-            <span class="carta-classe">Um personagem espera<br />a hora de aparecer</span>
-            <span class="carta-dica">Virar a carta</span>
-          </span>
-          <span class="carta-face carta-verso">
-            <span class="carta-nome">Quem será?</span>
-            <p>Esta carta ainda está virada. O escriba revela cada personagem quando a história permitir.</p>
-            <span class="carta-dica">Virar de volta</span>
-          </span>
-        </span>
-      </button>
-    </div>
-    <p class="busca-vazia" data-busca-vazia="personagens" hidden>
-      Nenhuma carta com esse nome… ainda. Novas cartas entram na coleção
-      conforme os personagens são revelados.
-    </p>
+    <dialog class="busca-popup" id="buscaPersonagemPopup" aria-labelledby="buscaPersonagemTitulo">
+      <div class="busca-conteudo">
+        <h3 id="buscaPersonagemTitulo">Buscar personagem</h3>
+        <input type="search" class="busca-campo" id="buscaPersonagemCampo" placeholder="nome do personagem…" autocomplete="off" aria-label="Nome do personagem" />
+        <ul class="busca-lista" id="buscaPersonagemLista"></ul>
+        <p class="busca-vazia-bestiario" id="buscaPersonagemVazia" hidden>Nenhum personagem com esse nome… ainda.</p>
+        <button type="button" class="ficha-fechar" id="buscaPersonagemFechar">Fechar</button>
+      </div>
+    </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
@@ -1818,12 +1804,12 @@
       document.getElementById('fichaNome').textContent = besta.nome
       document.getElementById('fichaClasse').textContent = ficha.classe || ''
       const perigo = document.getElementById('fichaPerigo')
-      perigo.textContent = ficha.perigo ? 'Perigo: ' + ficha.perigo : ''
+      perigo.textContent = ficha.perigo ? (ficha.perigo.startsWith('Poder') ? ficha.perigo : 'Perigo: ' + ficha.perigo) : ''
       perigo.hidden = !ficha.perigo
       const imagem = document.getElementById('fichaImagem')
       if (
         typeof besta.imagem === 'string' &&
-        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+        /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
       ) {
         imagem.src = besta.imagem
         imagem.alt = besta.nome
@@ -1831,13 +1817,15 @@
       } else {
         imagem.hidden = true
       }
-      const campos = [
-        ['Habitat', ficha.habitat],
-        ['Tamanho', ficha.tamanho],
-        ['Peso', ficha.peso],
-        ['Alimentação', ficha.alimentacao],
-        ['Comportamento', ficha.comportamento],
-      ]
+      const campos = Array.isArray(ficha.campos)
+        ? ficha.campos
+        : [
+            ['Habitat', ficha.habitat],
+            ['Tamanho', ficha.tamanho],
+            ['Peso', ficha.peso],
+            ['Alimentação', ficha.alimentacao],
+            ['Comportamento', ficha.comportamento],
+          ]
       const lista = document.getElementById('fichaCampos')
       lista.replaceChildren()
       campos.forEach(([rotulo, valor]) => {
@@ -1913,7 +1901,7 @@
         )
         if (
           typeof besta.imagem === 'string' &&
-          /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+          /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
         ) {
           const foto = document.createElement('img')
           foto.src = besta.imagem
@@ -1974,7 +1962,7 @@
       retrato.className = 'besta-retrato'
       if (
         typeof besta.imagem === 'string' &&
-        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
+        /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
           besta.imagem
         )
       ) {
@@ -2047,13 +2035,235 @@
         /* Sem JSON ou com erro, ficam as folhas em branco. */
       })
 
-    /* Personagens: tocar na carta vira a carta */
-    pagina.querySelectorAll('.carta').forEach((carta) => {
+/* Personagens: cartas colecionáveis em carrossel, carta do meio
+       em destaque e as vizinhas aparecendo nas laterais */
+    const cartasTrilho = document.getElementById('cartasTrilho')
+    const cartasJanela = document.getElementById('cartasJanela')
+    const cartaIndicador = document.getElementById('cartaIndicador')
+    let dadosPersonagens = []
+    let cartaAtual = 0
+
+    function nivelDaCarta(personagem) {
+      const poder =
+        personagem.ficha && personagem.ficha.perigo
+          ? parseInt(personagem.ficha.perigo.replace(/\D/g, ''), 10)
+          : 0
+      return '✦'.repeat(Math.min(Math.max(poder || 0, 0), 5))
+    }
+
+    function criarCarta(personagem, indice) {
+      const carta = document.createElement('article')
+      carta.className = 'carta-personagem'
+      const cabecalho = document.createElement('div')
+      cabecalho.className = 'carta-cabecalho'
+      const nome = document.createElement('h3')
+      nome.textContent = personagem.nome
+      const raca = document.createElement('span')
+      raca.className = 'carta-raca'
+      raca.textContent = personagem.raca || ''
+      cabecalho.appendChild(nome)
+      cabecalho.appendChild(raca)
+      carta.appendChild(cabecalho)
+      const nivel = document.createElement('p')
+      nivel.className = 'carta-nivel'
+      nivel.setAttribute('aria-hidden', 'true')
+      nivel.textContent = nivelDaCarta(personagem)
+      carta.appendChild(nivel)
+      const caixaImagem = document.createElement('div')
+      caixaImagem.className = 'carta-imagem'
+      if (
+        typeof personagem.imagem === 'string' &&
+        /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(personagem.imagem)
+      ) {
+        const imagem = document.createElement('img')
+        imagem.src = personagem.imagem
+        imagem.alt = personagem.nome
+        imagem.loading = 'lazy'
+        caixaImagem.appendChild(imagem)
+      }
+      carta.appendChild(caixaImagem)
+      const caixaDescricao = document.createElement('div')
+      caixaDescricao.className = 'carta-descricao'
+      const descricao = document.createElement('p')
+      descricao.textContent = personagem.descricao
+      caixaDescricao.appendChild(descricao)
+      carta.appendChild(caixaDescricao)
+      if (personagem.ficha) {
+        const saberMais = document.createElement('button')
+        saberMais.type = 'button'
+        saberMais.className = 'carta-saber-mais'
+        saberMais.textContent = 'Saber mais'
+        saberMais.setAttribute(
+          'aria-label',
+          'Saber mais sobre ' + personagem.nome + ': abrir a ficha completa'
+        )
+        saberMais.addEventListener('click', (evento) => {
+          evento.stopPropagation()
+          abrirFicha(personagem)
+        })
+        carta.appendChild(saberMais)
+      }
       carta.addEventListener('click', () => {
-        const virada = carta.getAttribute('aria-expanded') === 'true'
-        carta.setAttribute('aria-expanded', virada ? 'false' : 'true')
+        if (indice !== cartaAtual) mostrarCarta(indice)
       })
+      return carta
+    }
+
+    function mostrarCarta(indice) {
+      if (!dadosPersonagens.length) return
+      cartaAtual =
+        ((indice % dadosPersonagens.length) + dadosPersonagens.length) %
+        dadosPersonagens.length
+      const cartas = Array.from(cartasTrilho.children)
+      cartas.forEach((carta, i) =>
+        carta.classList.toggle('ativa', i === cartaAtual)
+      )
+      const larguraCarta = cartas[0] ? cartas[0].offsetWidth : 300
+      const deslocamento =
+        cartasJanela.clientWidth / 2 -
+        larguraCarta / 2 -
+        cartaAtual * (larguraCarta + 26)
+      cartasTrilho.style.transform =
+        'translateX(' + deslocamento + 'px)'
+      cartaIndicador.textContent =
+        'Carta ' + (cartaAtual + 1) + ' de ' + dadosPersonagens.length
+    }
+
+    document
+      .getElementById('cartaAnterior')
+      .addEventListener('click', () => mostrarCarta(cartaAtual - 1))
+    document
+      .getElementById('cartaProxima')
+      .addEventListener('click', () => mostrarCarta(cartaAtual + 1))
+    cartasJanela.addEventListener('keydown', (evento) => {
+      if (evento.key === 'ArrowLeft') {
+        evento.preventDefault()
+        mostrarCarta(cartaAtual - 1)
+      } else if (evento.key === 'ArrowRight') {
+        evento.preventDefault()
+        mostrarCarta(cartaAtual + 1)
+      }
     })
+    let cartaToqueX = null
+    cartasJanela.addEventListener(
+      'touchstart',
+      (evento) => {
+        cartaToqueX = evento.changedTouches[0].clientX
+      },
+      { passive: true }
+    )
+    cartasJanela.addEventListener(
+      'touchend',
+      (evento) => {
+        if (cartaToqueX === null) return
+        const deslocamento =
+          evento.changedTouches[0].clientX - cartaToqueX
+        if (Math.abs(deslocamento) > 40) {
+          mostrarCarta(cartaAtual + (deslocamento < 0 ? 1 : -1))
+        }
+        cartaToqueX = null
+      },
+      { passive: true }
+    )
+    window.addEventListener('resize', () => mostrarCarta(cartaAtual))
+
+    /* Busca de personagens: mesma ideia da lupa do bestiário */
+    const buscaPersonagemPopup = document.getElementById(
+      'buscaPersonagemPopup'
+    )
+    const buscaPersonagemCampo = document.getElementById(
+      'buscaPersonagemCampo'
+    )
+    const buscaPersonagemLista = document.getElementById(
+      'buscaPersonagemLista'
+    )
+    const buscaPersonagemVazia = document.getElementById(
+      'buscaPersonagemVazia'
+    )
+    function montarListaPersonagens(termo) {
+      const filtro = normalizar(termo)
+      const encontrados = dadosPersonagens.filter(
+        (personagem) =>
+          !filtro || normalizar(personagem.nome).includes(filtro)
+      )
+      buscaPersonagemLista.replaceChildren()
+      encontrados.forEach((personagem) => {
+        const li = document.createElement('li')
+        const item = document.createElement('button')
+        item.type = 'button'
+        item.className = 'busca-item'
+        if (
+          typeof personagem.imagem === 'string' &&
+          /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(personagem.imagem)
+        ) {
+          const foto = document.createElement('img')
+          foto.src = personagem.imagem
+          foto.alt = ''
+          foto.loading = 'lazy'
+          item.appendChild(foto)
+        }
+        const nome = document.createElement('span')
+        nome.className = 'busca-item-nome'
+        nome.textContent =
+          personagem.nome +
+          (personagem.raca ? ' · ' + personagem.raca : '')
+        item.appendChild(nome)
+        item.addEventListener('click', () => {
+          buscaPersonagemPopup.close()
+          mostrarCarta(dadosPersonagens.indexOf(personagem))
+          abrirFicha(personagem)
+        })
+        li.appendChild(item)
+        buscaPersonagemLista.appendChild(li)
+      })
+      buscaPersonagemVazia.hidden = encontrados.length > 0
+    }
+    if (buscaPersonagemPopup) {
+      document
+        .getElementById('personagemBuscar')
+        .addEventListener('click', () => {
+          buscaPersonagemCampo.value = ''
+          montarListaPersonagens('')
+          if (typeof buscaPersonagemPopup.showModal === 'function') {
+            buscaPersonagemPopup.showModal()
+          } else {
+            buscaPersonagemPopup.setAttribute('open', '')
+          }
+          buscaPersonagemCampo.focus()
+        })
+      buscaPersonagemCampo.addEventListener('input', () =>
+        montarListaPersonagens(buscaPersonagemCampo.value)
+      )
+      document
+        .getElementById('buscaPersonagemFechar')
+        .addEventListener('click', () => buscaPersonagemPopup.close())
+      buscaPersonagemPopup.addEventListener('click', (evento) => {
+        if (evento.target === buscaPersonagemPopup) {
+          buscaPersonagemPopup.close()
+        }
+      })
+    }
+
+    fetch('/constant/personagens.json', { cache: 'no-cache' })
+      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((publicados) => {
+        if (!Array.isArray(publicados)) return
+        dadosPersonagens = publicados.filter(
+          (personagem) =>
+            personagem &&
+            typeof personagem.nome === 'string' &&
+            personagem.nome.trim() &&
+            typeof personagem.descricao === 'string' &&
+            personagem.descricao.trim()
+        )
+        cartasTrilho.replaceChildren(
+          ...dadosPersonagens.map((personagem, indice) =>
+            criarCarta(personagem, indice)
+          )
+        )
+        mostrarCarta(0)
+      })
+      .catch(() => {})
 
     /* Artes: carrossel */
     const trilho = pagina.querySelector('.carrossel-trilho')
