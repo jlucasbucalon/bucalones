@@ -684,6 +684,129 @@
     }
   }
 
+
+  .bestiario-busca-botao {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    flex: 0 0 auto;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .bestiario-busca-botao:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .bestiario-busca-botao svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .busca-popup {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    border: 3px solid var(--color-theme);
+    border-radius: 8px 20px 20px 8px;
+    background-color: var(--bg-color);
+    color: inherit;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+  }
+
+  .busca-popup::backdrop {
+    background: rgba(20, 14, 6, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .busca-conteudo {
+    padding: 28px 30px 30px;
+    box-sizing: border-box;
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+  }
+
+  .busca-conteudo h3 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+  }
+
+  .busca-campo {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    margin-bottom: 18px;
+  }
+
+  .busca-lista {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .busca-item {
+    appearance: none;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    background: transparent;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: inherit;
+    font: inherit;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .busca-item:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .busca-item img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1.5px solid var(--color-theme);
+    flex: 0 0 auto;
+  }
+
+  .busca-item-nome {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .busca-vazia-bestiario {
+    font-style: italic;
+    opacity: 0.8;
+    margin: 0 0 18px;
+  }
+
   /* ===== Personagens: cartas colecionáveis ===== */
   .cartas {
     display: flex;
@@ -1220,9 +1343,22 @@
     </div>
     <div class="bestiario-controles">
       <button type="button" class="bestiario-botao" id="bestaAnterior">‹ Folha anterior</button>
+      <button type="button" class="bestiario-busca-botao" id="bestaBuscar" aria-label="Buscar besta no bestiário">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      </button>
       <span class="bestiario-indicador" id="bestaIndicador" aria-live="polite">Folha 1 de 4</span>
       <button type="button" class="bestiario-botao" id="bestaProxima">Virar a folha ›</button>
     </div>
+
+    <dialog class="busca-popup" id="buscaPopup" aria-labelledby="buscaTitulo">
+      <div class="busca-conteudo">
+        <h3 id="buscaTitulo">Buscar no bestiário</h3>
+        <input type="search" class="busca-campo" id="buscaCampo" placeholder="nome da besta…" autocomplete="off" aria-label="Nome da besta" />
+        <ul class="busca-lista" id="buscaLista"></ul>
+        <p class="busca-vazia-bestiario" id="buscaVazia" hidden>Nenhuma besta com esse nome… ainda.</p>
+        <button type="button" class="ficha-fechar" id="buscaFechar">Fechar</button>
+      </div>
+    </dialog>
     <dialog class="ficha-popup" id="fichaPopup" aria-labelledby="fichaNome">
       <div class="ficha-conteudo">
         <div class="ficha-cabecalho">
@@ -1504,6 +1640,7 @@
     )
     let bestaAtual = 0
     let virandoFolha = false
+    let dadosBestas = []
 
     function aplicarBesta(indice) {
       bestaAtual =
@@ -1751,6 +1888,77 @@
       })
     }
 
+
+    /* Busca do bestiário: lupa abre popup com campo e lista de bestas;
+       tocar numa besta troca para o popup da ficha completa dela */
+    const buscaPopup = document.getElementById('buscaPopup')
+    const buscaCampo = document.getElementById('buscaCampo')
+    const buscaLista = document.getElementById('buscaLista')
+    const buscaVazia = document.getElementById('buscaVazia')
+
+    function montarListaBusca(termo) {
+      const filtro = normalizar(termo)
+      const encontradas = dadosBestas.filter(
+        (besta) => !filtro || normalizar(besta.nome).includes(filtro)
+      )
+      buscaLista.replaceChildren()
+      encontradas.forEach((besta) => {
+        const li = document.createElement('li')
+        const item = document.createElement('button')
+        item.type = 'button'
+        item.className = 'busca-item'
+        item.setAttribute(
+          'aria-label',
+          'Abrir a ficha completa de ' + besta.nome
+        )
+        if (
+          typeof besta.imagem === 'string' &&
+          /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+        ) {
+          const foto = document.createElement('img')
+          foto.src = besta.imagem
+          foto.alt = ''
+          foto.loading = 'lazy'
+          item.appendChild(foto)
+        }
+        const nome = document.createElement('span')
+        nome.className = 'busca-item-nome'
+        nome.textContent = besta.nome
+        item.appendChild(nome)
+        item.addEventListener('click', () => {
+          buscaPopup.close()
+          abrirFicha(besta)
+        })
+        li.appendChild(item)
+        buscaLista.appendChild(li)
+      })
+      buscaVazia.hidden = encontradas.length > 0
+    }
+
+    if (buscaPopup) {
+      document
+        .getElementById('bestaBuscar')
+        .addEventListener('click', () => {
+          buscaCampo.value = ''
+          montarListaBusca('')
+          if (typeof buscaPopup.showModal === 'function') {
+            buscaPopup.showModal()
+          } else {
+            buscaPopup.setAttribute('open', '')
+          }
+          buscaCampo.focus()
+        })
+      buscaCampo.addEventListener('input', () =>
+        montarListaBusca(buscaCampo.value)
+      )
+      document
+        .getElementById('buscaFechar')
+        .addEventListener('click', () => buscaPopup.close())
+      buscaPopup.addEventListener('click', (evento) => {
+        if (evento.target === buscaPopup) buscaPopup.close()
+      })
+    }
+
     function criarFolhaBesta(besta, indice) {
       const folha = document.createElement('article')
       folha.className = 'besta-pagina'
@@ -1823,11 +2031,14 @@
             besta.descricao.trim()
         )
         if (!validas.length || virandoFolha) return
-        bestas = validas.map((besta, indice) =>
-          criarFolhaBesta(
-            { nome: besta.nome.trim(), descricao: besta.descricao.trim(), imagem: besta.imagem, ficha: besta.ficha },
-            indice
-          )
+        dadosBestas = validas.map((besta) => ({
+          nome: besta.nome.trim(),
+          descricao: besta.descricao.trim(),
+          imagem: besta.imagem,
+          ficha: besta.ficha,
+        }))
+        bestas = dadosBestas.map((besta, indice) =>
+          criarFolhaBesta(besta, indice)
         )
         bestiarioLivro.replaceChildren(...bestas)
         aplicarBesta(0)
