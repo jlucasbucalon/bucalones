@@ -2531,6 +2531,11 @@
       .catch(() => {})
 
 /* Artes: galeria paginada de mapas, ilustrações e registros */
+    document.addEventListener('click', (evento) => {
+      const x = evento.target.closest('.popup-x')
+      if (x) x.closest('dialog')?.close()
+    })
+
     const galeriaArtes = document.getElementById('galeriaArtes')
     const artesIndicador = document.getElementById('artesIndicador')
     const artePopup = document.getElementById('artePopup')
