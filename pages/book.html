@@ -353,7 +353,7 @@
       color-mix(in srgb, var(--color-theme) 34%, transparent) 50%,
       transparent 82%
     );
-    animation: sombra-do-folhear 1.05s ease-in-out forwards;
+    animation: sombra-do-folhear 0.85s ease-in-out forwards;
   }
 
   @keyframes sombra-do-folhear {
@@ -377,13 +377,13 @@
   .folha-virando.para-frente {
     right: 18px;
     transform-origin: left center;
-    animation: folhear-frente 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    animation: folhear-frente 0.85s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
   }
 
   .folha-virando.para-tras {
     left: 18px;
     transform-origin: right center;
-    animation: folhear-tras 1.05s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+    animation: folhear-tras 0.85s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
   }
 
   .folha-face {
@@ -406,7 +406,7 @@
     inset: 0;
     pointer-events: none;
     opacity: 0;
-    animation: sombra-na-folha 1.05s ease-in-out forwards;
+    animation: sombra-na-folha 0.85s ease-in-out forwards;
   }
 
   .folha-virando.para-frente .folha-frente::after,
@@ -514,6 +514,170 @@
     font-style: italic;
     min-width: 110px;
     text-align: center;
+  }
+
+
+  .besta-descricao {
+    flex-direction: column;
+  }
+
+  .besta-saber-mais {
+    appearance: none;
+    cursor: pointer;
+    align-self: flex-start;
+    margin-top: 22px;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 10px 22px;
+    min-height: 44px;
+    font-weight: 600;
+    color: inherit;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .besta-saber-mais:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .ficha-popup {
+    border: 3px solid var(--color-theme);
+    border-radius: 8px 20px 20px 8px;
+    background-color: var(--bg-color);
+    color: inherit;
+    max-width: min(680px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+  }
+
+  .ficha-popup::backdrop {
+    background: rgba(20, 14, 6, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .ficha-conteudo {
+    padding: 30px 34px 34px;
+    overflow-y: auto;
+    max-height: calc(100dvh - 48px);
+    box-sizing: border-box;
+  }
+
+  .ficha-cabecalho {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .ficha-cabecalho img {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border: 2px solid var(--color-theme);
+    border-radius: 6px;
+    flex: 0 0 auto;
+  }
+
+  .ficha-cabecalho h3 {
+    margin: 0 0 6px;
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+
+  .ficha-classe {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.85;
+  }
+
+  .ficha-perigo {
+    display: inline-block;
+    margin-top: 10px;
+    border: 1.5px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .ficha-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 26px;
+    margin: 0 0 18px;
+  }
+
+  .ficha-campos dt {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+  }
+
+  .ficha-campos dd {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .ficha-bloco {
+    margin-bottom: 16px;
+    line-height: 1.65;
+  }
+
+  .ficha-bloco h4 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .ficha-bloco ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .ficha-nota {
+    font-style: italic;
+    border-left: 3px solid var(--color-theme);
+    padding-left: 14px;
+    margin: 20px 0;
+    line-height: 1.65;
+  }
+
+  .ficha-fechar {
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border: 2px solid var(--color-theme);
+    border-radius: 999px;
+    padding: 10px 26px;
+    min-height: 44px;
+    font-weight: 600;
+    color: inherit;
+  }
+
+  .ficha-fechar:hover {
+    background-color: var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  @media (max-width: 640px) {
+    .ficha-conteudo {
+      padding: 24px 22px 28px;
+    }
+
+    .ficha-cabecalho {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .ficha-cabecalho img {
+      width: 180px;
+      height: 180px;
+    }
+
+    .ficha-campos {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ===== Personagens: cartas colecionáveis ===== */
@@ -921,6 +1085,9 @@
     }
 
     .folha-virando.para-tras {
+      left: 12px;
+      right: auto;
+      transform-origin: left center;
       animation-name: folhear-tras-celular;
     }
 
@@ -1052,6 +1219,33 @@
       <span class="bestiario-indicador" id="bestaIndicador" aria-live="polite">Folha 1 de 4</span>
       <button type="button" class="bestiario-botao" id="bestaProxima">Virar a folha ›</button>
     </div>
+    <dialog class="ficha-popup" id="fichaPopup" aria-labelledby="fichaNome">
+      <div class="ficha-conteudo">
+        <div class="ficha-cabecalho">
+          <img id="fichaImagem" alt="" />
+          <div>
+            <h3 id="fichaNome"></h3>
+            <p class="ficha-classe" id="fichaClasse"></p>
+            <span class="ficha-perigo" id="fichaPerigo"></span>
+          </div>
+        </div>
+        <dl class="ficha-campos" id="fichaCampos"></dl>
+        <div class="ficha-bloco" id="fichaHabilidadesBloco">
+          <h4>Habilidades</h4>
+          <ul id="fichaHabilidades"></ul>
+        </div>
+        <div class="ficha-bloco" id="fichaFraquezaBloco">
+          <h4>Fraqueza conhecida</h4>
+          <p id="fichaFraqueza"></p>
+        </div>
+        <div class="ficha-bloco" id="fichaSinaisBloco">
+          <h4>Sinais da sua passagem</h4>
+          <p id="fichaSinais"></p>
+        </div>
+        <p class="ficha-nota" id="fichaNota"></p>
+        <button type="button" class="ficha-fechar" id="fichaFechar">Fechar a ficha</button>
+      </div>
+    </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
@@ -1425,7 +1619,7 @@
         aplicarBesta(destino)
       }
       folha.addEventListener('animationend', concluirFolhear)
-      window.setTimeout(concluirFolhear, 1200)
+      window.setTimeout(concluirFolhear, 950)
     }
 
     bestaAnterior.addEventListener('click', () =>
@@ -1474,6 +1668,85 @@
     /* Bestas publicadas pelo Portal: nome sobre a imagem, descrição
        do outro lado. Texto entra com textContent (sem HTML), e a
        imagem só é aceita de dentro de /constant/bestiario/. */
+
+    /* Popup com a ficha técnica completa da besta */
+    const fichaPopup = document.getElementById('fichaPopup')
+    function abrirFicha(besta) {
+      if (!fichaPopup || !besta.ficha) return
+      const ficha = besta.ficha
+      document.getElementById('fichaNome').textContent = besta.nome
+      document.getElementById('fichaClasse').textContent = ficha.classe || ''
+      const perigo = document.getElementById('fichaPerigo')
+      perigo.textContent = ficha.perigo ? 'Perigo: ' + ficha.perigo : ''
+      perigo.hidden = !ficha.perigo
+      const imagem = document.getElementById('fichaImagem')
+      if (
+        typeof besta.imagem === 'string' &&
+        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+      ) {
+        imagem.src = besta.imagem
+        imagem.alt = besta.nome
+        imagem.hidden = false
+      } else {
+        imagem.hidden = true
+      }
+      const campos = [
+        ['Habitat', ficha.habitat],
+        ['Tamanho', ficha.tamanho],
+        ['Peso', ficha.peso],
+        ['Alimentação', ficha.alimentacao],
+        ['Comportamento', ficha.comportamento],
+      ]
+      const lista = document.getElementById('fichaCampos')
+      lista.replaceChildren()
+      campos.forEach(([rotulo, valor]) => {
+        if (!valor) return
+        const dt = document.createElement('dt')
+        dt.textContent = rotulo
+        const dd = document.createElement('dd')
+        dd.textContent = valor
+        const div = document.createElement('div')
+        div.appendChild(dt)
+        div.appendChild(dd)
+        lista.appendChild(div)
+      })
+      const habilidades = Array.isArray(ficha.habilidades)
+        ? ficha.habilidades.filter((h) => typeof h === 'string' && h.trim())
+        : []
+      document.getElementById('fichaHabilidadesBloco').hidden =
+        !habilidades.length
+      const ul = document.getElementById('fichaHabilidades')
+      ul.replaceChildren()
+      habilidades.forEach((habilidade) => {
+        const li = document.createElement('li')
+        li.textContent = habilidade
+        ul.appendChild(li)
+      })
+      document.getElementById('fichaFraquezaBloco').hidden = !ficha.fraqueza
+      document.getElementById('fichaFraqueza').textContent =
+        ficha.fraqueza || ''
+      document.getElementById('fichaSinaisBloco').hidden = !ficha.sinais
+      document.getElementById('fichaSinais').textContent = ficha.sinais || ''
+      const nota = document.getElementById('fichaNota')
+      nota.hidden = !ficha.nota
+      nota.textContent = ficha.nota
+        ? 'Nota do escriba: \u201C' + ficha.nota + '\u201D'
+        : ''
+      if (typeof fichaPopup.showModal === 'function') {
+        fichaPopup.showModal()
+      } else {
+        fichaPopup.setAttribute('open', '')
+      }
+    }
+    if (fichaPopup) {
+      document
+        .getElementById('fichaFechar')
+        .addEventListener('click', () => fichaPopup.close())
+      fichaPopup.addEventListener('click', (evento) => {
+        if (evento.target === fichaPopup) fichaPopup.close()
+      })
+    }
+
     function criarFolhaBesta(besta, indice) {
       const folha = document.createElement('article')
       folha.className = 'besta-pagina'
@@ -1489,7 +1762,7 @@
       retrato.className = 'besta-retrato'
       if (
         typeof besta.imagem === 'string' &&
-        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)$/.test(
+        /^\/constant\/bestiario\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
           besta.imagem
         )
       ) {
@@ -1510,6 +1783,18 @@
       const descricao = document.createElement('p')
       descricao.textContent = besta.descricao
       ladoDescricao.appendChild(descricao)
+      if (besta.ficha && typeof besta.ficha === 'object') {
+        const saberMais = document.createElement('button')
+        saberMais.type = 'button'
+        saberMais.className = 'besta-saber-mais'
+        saberMais.textContent = 'Saber mais'
+        saberMais.setAttribute(
+          'aria-label',
+          'Saber mais sobre ' + besta.nome + ': abrir a ficha completa'
+        )
+        saberMais.addEventListener('click', () => abrirFicha(besta))
+        ladoDescricao.appendChild(saberMais)
+      }
       folha.appendChild(ladoDescricao)
 
       const folio = document.createElement('span')
@@ -1536,7 +1821,7 @@
         if (!validas.length || virandoFolha) return
         bestas = validas.map((besta, indice) =>
           criarFolhaBesta(
-            { nome: besta.nome.trim(), descricao: besta.descricao.trim(), imagem: besta.imagem },
+            { nome: besta.nome.trim(), descricao: besta.descricao.trim(), imagem: besta.imagem, ficha: besta.ficha },
             indice
           )
         )

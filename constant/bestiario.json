@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "nome": "Minotauro",
+    "descricao": "Metade homem, metade touro, o Minotauro guarda passagens onde o caminho se estreita e o viajante precisa escolher entre recuar ou encarar os chifres. Dizem que ele sente o cheiro do medo antes de ouvir os passos — e que nenhum labirinto o prende, porque ele mesmo é a parede que se move.",
+    "imagem": "/constant/bestiario/minotauro.svg",
+    "ficha": {
+      "classe": "Besta de passagem",
+      "habitat": "Labirintos, gargantas de pedra e ruínas antigas",
+      "tamanho": "2,6 m de altura",
+      "peso": "Cerca de 480 kg",
+      "alimentacao": "Onívoro — raízes, grãos e o que o labirinto lhe entrega",
+      "comportamento": "Territorial. Marca o território riscando os chifres na pedra e ataca quem avança sem anunciar presença.",
+      "perigo": "Alto — 4 de 5",
+      "habilidades": [
+        "Investida capaz de derrubar portões",
+        "Olfato que fareja medo e sangue",
+        "Memória perfeita de cada corredor"
+      ],
+      "fraqueza": "O fio. Quem entra marcando o caminho de volta confunde o seu senso de território.",
+      "sinais": "Riscos paralelos na pedra à altura dos ombros e pegadas fundas de casco.",
+      "nota": "Não tente correr em linha reta. Ele nasceu para corredores."
+    }
+  },
+  {
+    "nome": "Gigante",
+    "descricao": "Os Gigantes são montanhas que aprenderam a andar. Dormem por estações inteiras cobertos de musgo e, quando despertam, o chão treme antes da sombra chegar. Não são maus por natureza — são grandes demais para perceber o que esmagam.",
+    "imagem": "/constant/bestiario/gigante.svg",
+    "ficha": {
+      "classe": "Colosso ancestral",
+      "habitat": "Cordilheiras, vales de pedra e florestas velhas",
+      "tamanho": "Entre 9 e 14 m de altura",
+      "peso": "Impossível pesar — estima-se o de uma casa de pedra",
+      "alimentacao": "Frutas, troncos tenros, mel e, raramente, rebanhos inteiros",
+      "comportamento": "Lento e contemplativo. Ignora quase tudo que é pequeno; só se enfurece quando ferido ou acordado à força.",
+      "perigo": "Extremo — 5 de 5",
+      "habilidades": [
+        "Força para arrancar árvores e mover rochedos",
+        "Pele de pedra rachada, quase impenetrável",
+        "Passos que fazem tremer a terra"
+      ],
+      "fraqueza": "Os olhos e os ouvidos. Som agudo e luz forte o desorientam.",
+      "sinais": "Pegadas do tamanho de poças, árvores quebradas na mesma altura e silêncio súbito dos pássaros.",
+      "nota": "Se a montanha se mexeu, não era a montanha."
+    }
+  },
+  {
+    "nome": "Boitatá",
+    "descricao": "Uma serpente de fogo que protege as matas e os campos. O Boitatá surge como uma luz que dança entre as árvores e persegue quem ateia fogo por maldade, cegando os olhos de quem o encara. Quem respeita a floresta, ele apenas observa — e deixa passar.",
+    "imagem": "/constant/bestiario/boitata.svg",
+    "ficha": {
+      "classe": "Guardião das matas",
+      "habitat": "Florestas, campos e margens de rios",
+      "tamanho": "Até 18 m de comprimento",
+      "peso": "Não se pesa o fogo — onde passa, a grama não queima",
+      "alimentacao": "Não come: alimenta-se da própria chama e dos olhos dos animais mortos que encontra",
+      "comportamento": "Protetor. Persegue incendiários e quem destrói por prazer; poupa quem pede licença à mata.",
+      "perigo": "Alto — 4 de 5 (só para quem destrói)",
+      "habilidades": [
+        "Corpo de chamas azuis e laranjas",
+        "Olhos que cegam quem os encara",
+        "Atravessa a mata sem deixar rastro de queimada"
+      ],
+      "fraqueza": "Deitar-se de bruços, fechar os olhos e ficar imóvel até a luz passar.",
+      "sinais": "Um clarão que se move contra o vento e cheiro de fumaça sem fogo por perto.",
+      "nota": "Ele não guarda a floresta dos homens. Guarda os homens deles mesmos."
+    }
+  },
+  {
+    "nome": "Oni",
+    "descricao": "Vindo de terras distantes, o Oni é um demônio de pele vermelha, chifres e presas, que carrega um porrete de ferro maior que um homem. Gosta de festa, de bebida e de briga — nessa ordem, quando está de bom humor. Quando não está, a ordem muda.",
+    "imagem": "/constant/bestiario/oni.svg",
+    "ficha": {
+      "classe": "Demônio guerreiro",
+      "habitat": "Montanhas remotas, cavernas e portões abandonados",
+      "tamanho": "3,2 m de altura",
+      "peso": "Cerca de 650 kg",
+      "alimentacao": "Carne, arroz, bebida forte e, nas histórias mais antigas, gente descuidada",
+      "comportamento": "Orgulhoso e explosivo. Respeita quem o enfrenta sem fugir e despreza quem implora.",
+      "perigo": "Extremo — 5 de 5",
+      "habilidades": [
+        "Força sobre-humana com o kanabo de ferro",
+        "Pele dura como couro curtido",
+        "Fúria que o faz ignorar ferimentos"
+      ],
+      "fraqueza": "Soja torrada, cheiro de sardinha e promessas bem-feitas — um Oni não quebra a palavra dada.",
+      "sinais": "Pegadas fundas, ossos roídos em círculo e tambores distantes onde não há aldeia.",
+      "nota": "Se ele rir, ria junto. Se ele parar de rir, corra."
+    }
+  }
+]
