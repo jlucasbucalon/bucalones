@@ -1,5 +1,5 @@
 <style>
-  .loja-pagina { color: var(--color-theme); text-align: left; }
+  .loja-pagina { color: var(--color-theme); text-align: left; background: radial-gradient(ellipse 70% 320px at 50% 0, color-mix(in srgb, var(--color-theme) 9%, transparent), transparent 70%); border-radius: 18px; padding: 6px 10px 2px; }
   .loja-pagina button, .loja-pagina input { font: inherit; color: var(--color-theme); }
   .loja-pagina button:focus-visible, .loja-pagina input:focus-visible, .loja-pagina a:focus-visible { outline: 3px dashed var(--color-theme); outline-offset: 3px; }
   .loja-cabecalho { margin: 50px auto 10px; text-align: center; }
@@ -23,12 +23,22 @@
   .loja-secao[hidden], .loja-card[hidden] { display: none !important; }
   .loja-secao > h2 { margin: 0 0 6px; font-size: 1.9rem; text-align: center; }
   .loja-secao-descricao { margin: 0 auto 26px; max-width: 640px; text-align: center; line-height: 1.6; }
-  .loja-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
-  .loja-card { border: 2.5px solid var(--color-theme); border-radius: 8px 18px 18px 8px; padding: 14px; box-sizing: border-box; background: var(--bg-color); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme); display: flex; flex-direction: column; }
+  /* Carrossel por seção: 2 cards + espiada dos vizinhos no desktop,
+     1 central + espiada dos dois lados no celular. Rolagem nativa com
+     snap: o deslize horizontal não prende a rolagem vertical da página. */
+  .loja-carrossel { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 12px 2px 20px; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+  .loja-carrossel::-webkit-scrollbar { display: none; }
+  .loja-trilho { display: flex; gap: 22px; width: max-content; align-items: stretch; }
+  .loja-card { flex: 0 0 42cqw; scroll-snap-align: center; border: 2.5px solid var(--color-theme); border-radius: 8px 18px 18px 8px; padding: 14px; box-sizing: border-box; background: linear-gradient(165deg, color-mix(in srgb, var(--color-theme) 7%, var(--bg-color)), var(--bg-color) 55%); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme), 0 10px 24px color-mix(in srgb, var(--color-theme) 22%, transparent); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+  @media (hover: hover) { .loja-card:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme), 0 16px 32px color-mix(in srgb, var(--color-theme) 30%, transparent); } }
+  .loja-controles { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px auto 8px; }
+  .loja-seta { appearance: none; cursor: pointer; background: transparent; border: 2px solid var(--color-theme); border-radius: 999px; padding: 8px 20px; min-height: 42px; font-weight: 700; transition: background-color .18s ease, color .18s ease; }
+  .loja-seta:hover { background: var(--color-theme); color: var(--bg-color); }
+  .loja-quantidade { font-style: italic; opacity: .85; min-width: 86px; text-align: center; }
   .loja-card-imagem { border: 1.5px solid var(--color-theme); border-radius: 6px; overflow: hidden; aspect-ratio: 1; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-theme) 6%, transparent); }
   .loja-card-imagem img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .loja-card-imagem .loja-sem-imagem { font-size: 3rem; opacity: .6; }
-  .loja-card-categoria { align-self: flex-start; border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 1px 12px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+  .loja-card-categoria { align-self: flex-start; background: var(--color-theme); color: var(--bg-color); border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 1px 12px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
   .loja-card h3 { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.3; }
   .loja-card-descricao { margin: 0 0 14px; line-height: 1.55; font-size: .98rem; flex: 1; }
   .loja-preco-antigo { text-decoration: line-through; opacity: .65; font-size: .95rem; margin-right: 8px; }
@@ -40,8 +50,8 @@
   .loja-vazia[hidden] { display: none; }
   .loja-aviso { max-width: 720px; margin: 44px auto 40px; text-align: center; font-size: .95rem; line-height: 1.65; opacity: .85; }
   @media (max-width: 640px) {
-    .loja-grade { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
-    .loja-card { padding: 10px; }
+    .loja-trilho { gap: 14px; }
+    .loja-card { flex-basis: 72cqw; padding: 10px; }
     .loja-card h3 { font-size: 1.05rem; }
     .loja-preco { font-size: 1.3rem; }
   }
@@ -136,7 +146,14 @@
         return `<section class="loja-secao" data-secao="${escapar(c.id)}" aria-labelledby="loja-${escapar(c.id)}">
           <h2 id="loja-${escapar(c.id)}">${escapar(c.nome)}</h2>
           <p class="loja-secao-descricao">${escapar(c.descricao || '')}</p>
-          <div class="loja-grade">${itens.map((p) => cardHTML(p, nomes[p.categoria] || '')).join('')}</div>
+          <div class="loja-carrossel" data-carrossel="${escapar(c.id)}" aria-label="Produtos de ${escapar(c.nome)}">
+            <div class="loja-trilho">${itens.map((p) => cardHTML(p, nomes[p.categoria] || '')).join('')}</div>
+          </div>
+          <div class="loja-controles">
+            <button type="button" class="loja-seta" data-anterior="${escapar(c.id)}" aria-label="Produtos anteriores de ${escapar(c.nome)}">← Anterior</button>
+            <span class="loja-quantidade" data-quantidade="${escapar(c.id)}"></span>
+            <button type="button" class="loja-seta" data-proximo="${escapar(c.id)}" aria-label="Próximos produtos de ${escapar(c.nome)}">Próximo →</button>
+          </div>
         </section>
         <div class="loja-divisor" data-divisor="${escapar(c.id)}" aria-hidden="true"><hr /><svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg><hr /></div>`
       }).join('')
@@ -147,7 +164,67 @@
         filtrosEl.querySelectorAll('[data-filtro]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
         aplicar()
       }))
+      iniciarCarrosseis()
       aplicar()
+    }
+
+    // Loop infinito igual aos outros carrosséis do site: clones dos
+    // extremos e salto silencioso ao entrar na zona clonada.
+    function iniciarCarrosseis() {
+      pagina.querySelectorAll('[data-carrossel]').forEach((janela) => {
+        const trilho = janela.querySelector('.loja-trilho')
+        const reais = [...trilho.children]
+        const total = reais.length
+        if (!total) return
+        const clones = Math.min(2, total)
+        reais.slice(-clones).forEach((card) => {
+          const copia = card.cloneNode(true); copia.dataset.clone = '1'; copia.setAttribute('aria-hidden', 'true')
+          trilho.insertBefore(copia, trilho.firstChild)
+        })
+        reais.slice(0, clones).forEach((card) => {
+          const copia = card.cloneNode(true); copia.dataset.clone = '1'; copia.setAttribute('aria-hidden', 'true')
+          trilho.appendChild(copia)
+        })
+        const cards = [...trilho.children]
+        const passo = () => cards[0].offsetWidth + parseFloat(getComputedStyle(trilho).gap || 0)
+        const centrar = (indice, suave) => {
+          const card = cards[indice]
+          if (!card) return
+          janela.scrollTo({ left: card.offsetLeft - (janela.clientWidth - card.offsetWidth) / 2, behavior: suave ? 'smooth' : 'auto' })
+        }
+        const indiceAtual = () => {
+          const centro = janela.scrollLeft + janela.clientWidth / 2
+          let melhor = clones, distancia = Infinity
+          cards.forEach((card, i) => {
+            if (card.hidden) return
+            const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centro)
+            if (d < distancia) { distancia = d; melhor = i }
+          })
+          return melhor
+        }
+        const quantidadeEl = pagina.querySelector(`[data-quantidade="${janela.dataset.carrossel}"]`)
+        const atualizarQuantidade = () => {
+          if (!quantidadeEl) return
+          const real = ((indiceAtual() - clones) % total + total) % total
+          quantidadeEl.textContent = `${real + 1} de ${total}`
+        }
+        let temporizador
+        janela.addEventListener('scroll', () => {
+          atualizarQuantidade()
+          clearTimeout(temporizador)
+          temporizador = setTimeout(() => {
+            if (normalizar(buscaEl.value)) return // buscando: sem salto de loop
+            const i = indiceAtual()
+            if (i < clones) janela.scrollLeft += total * passo()
+            else if (i >= clones + total) janela.scrollLeft -= total * passo()
+            atualizarQuantidade()
+          }, 140)
+        }, { passive: true })
+        const secao = janela.closest('[data-secao]')
+        secao.querySelector('[data-anterior]').addEventListener('click', () => centrar(indiceAtual() - 1, true))
+        secao.querySelector('[data-proximo]').addEventListener('click', () => centrar(indiceAtual() + 1, true))
+        requestAnimationFrame(() => { centrar(clones, false); atualizarQuantidade() })
+      })
     }
 
     function aplicar() {
@@ -155,9 +232,9 @@
       let visiveis = 0
       pagina.querySelectorAll('.loja-card').forEach((card) => {
         const ok = (categoriaAtiva === 'todas' || card.dataset.categoria === categoriaAtiva)
-          && (!termo || card.dataset.busca.includes(termo))
+          && (!termo || (card.dataset.busca.includes(termo) && !card.dataset.clone))
         card.hidden = !ok
-        if (ok) visiveis++
+        if (ok && !card.dataset.clone) visiveis++
       })
       pagina.querySelectorAll('[data-secao]').forEach((secao) => {
         const tem = secao.querySelector('.loja-card:not([hidden])')
@@ -167,6 +244,7 @@
       })
       vaziaEl.hidden = visiveis > 0
       resultadoEl.textContent = visiveis === 1 ? '1 item na banca' : `${visiveis} itens na banca`
+      if (termo) pagina.querySelectorAll('[data-carrossel]').forEach((j) => { j.scrollLeft = 0 })
     }
 
     buscaEl.addEventListener('input', aplicar)

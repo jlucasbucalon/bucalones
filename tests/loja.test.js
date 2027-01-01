@@ -30,6 +30,16 @@ test('card limita a descrição a 80 caracteres com reticências', async () => {
   assert.match(pagina, /limitarDescricao\(p\.descricao\)/)
 })
 
+test('seções são carrosséis com loop: 2 visíveis no desktop, 1 no celular', async () => {
+  const pagina = await readFile(new URL('../pages/shop.html', import.meta.url), 'utf8')
+  assert.match(pagina, /\.loja-card \{ flex: 0 0 42cqw/)
+  assert.match(pagina, /\.loja-card \{ flex-basis: 72cqw/)
+  assert.match(pagina, /data-carrossel/)
+  assert.match(pagina, /data-anterior/)
+  assert.match(pagina, /data-proximo/)
+  assert.match(pagina, /scroll-snap-type: x mandatory/)
+})
+
 test('extrai título, imagem e preço do HTML', () => {
   const html = `<meta property="og:title" content="Livro X">
     <meta property="og:image" content="https://img.example/x.jpg">
