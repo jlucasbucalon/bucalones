@@ -1153,7 +1153,6 @@
      dos ancestrais até o elemento que rola). */
   .roleta-area {
     display: flex;
-    max-width: 680px;
     height: 430px;
     margin: 0 auto;
     position: relative;
@@ -1165,7 +1164,6 @@
     overflow: hidden;
     flex: 1;
     min-width: 0;
-    max-width: 680px;
     height: 430px;
     margin: 0 auto;
     position: relative;
@@ -1221,11 +1219,7 @@
       repeating-linear-gradient(
         to bottom,
         transparent 0 14px,
-        color-mix(
-            in srgb,
-            var(--bg-color) 16%,
-            transparent
-          )
+        color-mix(in srgb, var(--bg-color) 16%, transparent)
           14px 15px
       ),
       linear-gradient(
@@ -1249,11 +1243,9 @@
   }
 
   .pass span {
-    display: none;
     writing-mode: vertical-rl;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
+    font-size: 3rem;
+    font-weight: 900;
     text-transform: uppercase;
     user-select: none;
     -webkit-user-select: none;
@@ -1401,7 +1393,6 @@
 
   .galeria-janela {
     overflow: hidden;
-    max-width: 860px;
     margin: 0 auto;
     touch-action: pan-y;
   }
@@ -1941,7 +1932,7 @@
         <div class="roleta-trilho" id="roletaTrilho"></div>
       </div>
       <div class="pass" aria-hidden="true">
-        <span>↑ role aqui ↓</span>
+        <span> - • - </span>
       </div>
     </div>
     <div class="roleta-controles">
@@ -3234,8 +3225,7 @@
        segura a propagação do toque dela por garantia.
        Não chama preventDefault: a rolagem nativa da
        página (touch-action: pan-y) tem que acontecer. */
-    const faixaPassagem =
-      document.querySelector('.pass')
+    const faixaPassagem = document.querySelector('.pass')
     if (faixaPassagem) {
       ;['touchstart', 'touchend'].forEach((tipo) => {
         faixaPassagem.addEventListener(
