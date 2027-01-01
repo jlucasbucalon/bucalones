@@ -88,11 +88,7 @@
   }
 
   .menu-rotulo {
-    color: var(--color-theme);
-    display: block;
-    font-size: 0.85rem;
-    line-height: 1.1;
-    text-align: center;
+    display: none;
   }
 
   /* Responsivo corrigido para as novas classes de menu */
@@ -117,6 +113,29 @@
     .box_menu1 a,
     .box_menu2 a {
       padding: 7px;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .menu-rotulo {
+      color: var(--color-theme);
+      display: block;
+      font-size: 1rem;
+      line-height: 1.1;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .box_menu1 {
+      min-width: 32%;
+
+      .toggle_thumb my-icon {
+        width: 3.5rem;
+      }
+    }
+
+    .box_menu2 {
+      min-width: 68%;
     }
   }
 
