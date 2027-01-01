@@ -43,9 +43,18 @@
   .loja-card-descricao { margin: 0 0 14px; line-height: 1.55; font-size: .98rem; flex: 1; }
   .loja-preco-antigo { text-decoration: line-through; opacity: .65; font-size: .95rem; margin-right: 8px; }
   .loja-desconto { border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 0 10px; font-size: .82rem; font-weight: 700; }
-  .loja-preco { display: block; font-size: 1.55rem; font-weight: 700; margin: 4px 0 14px; }
-  .loja-comprar { display: block; text-align: center; border: 2px solid var(--color-theme); border-radius: 999px; padding: 11px 22px; min-height: 44px; box-sizing: border-box; font-weight: 700; color: var(--color-theme); transition: background-color .18s ease, color .18s ease; }
-  .loja-comprar:hover { background: var(--color-theme); color: var(--bg-color); }
+  .loja-preco { display: block; font-size: 2.05rem; font-weight: 800; letter-spacing: .01em; line-height: 1.15; margin: 6px 0 16px; text-shadow: 0 2px 0 color-mix(in srgb, var(--color-theme) 18%, transparent); }
+  .loja-comprar { position: relative; overflow: hidden; display: block; text-align: center; border: 2px solid var(--color-theme); border-radius: 999px; padding: 13px 22px; min-height: 50px; box-sizing: border-box; font-size: 1.05rem; font-weight: 800; letter-spacing: .02em; background: var(--color-theme); color: var(--bg-color); box-shadow: 0 8px 18px color-mix(in srgb, var(--color-theme) 35%, transparent); transition: transform .18s ease, box-shadow .18s ease; }
+  .loja-comprar::after { content: ''; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; background: linear-gradient(105deg, transparent, color-mix(in srgb, var(--bg-color) 45%, transparent), transparent); transform: skewX(-20deg); animation: loja-brilho 3.6s ease-in-out infinite; pointer-events: none; }
+  .loja-comprar:hover, .loja-comprar:focus-visible { transform: translateY(-2px) scale(1.02); box-shadow: 0 12px 24px color-mix(in srgb, var(--color-theme) 45%, transparent); }
+  .loja-comprar:active { transform: scale(.98); }
+  @keyframes loja-brilho { 0%, 55% { left: -70%; } 85%, 100% { left: 130%; } }
+  @keyframes loja-entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .loja-secao { animation: loja-entrar .7s ease both; }
+  .loja-divisor svg { animation: loja-espiral 26s linear infinite; }
+  @keyframes loja-espiral { to { transform: rotate(360deg); } }
+  .loja-card-imagem img { transition: transform .45s ease; }
+  @media (hover: hover) { .loja-card:hover .loja-card-imagem img { transform: scale(1.06); } }
   .loja-vazia { border: 2px dashed var(--color-theme); border-radius: 10px; padding: 26px 22px; text-align: center; font-style: italic; line-height: 1.6; max-width: 640px; margin: 0 auto; }
   .loja-vazia[hidden] { display: none; }
   .loja-aviso { max-width: 720px; margin: 44px auto 40px; text-align: center; font-size: .95rem; line-height: 1.65; opacity: .85; }
@@ -53,7 +62,7 @@
     .loja-trilho { gap: 14px; }
     .loja-card { flex-basis: 72cqw; padding: 10px; }
     .loja-card h3 { font-size: 1.05rem; }
-    .loja-preco { font-size: 1.3rem; }
+    .loja-preco { font-size: 1.7rem; }
   }
 </style>
 
@@ -134,7 +143,7 @@
         <p class="loja-card-descricao" title="${escapar(p.descricao)}">${escapar(limitarDescricao(p.descricao))}</p>
         <div>${desconto ? `<span class="loja-preco-antigo">${formatar(p.precoOriginal, p.moeda)}</span><span class="loja-desconto">${desconto}% OFF</span>` : ''}
         <span class="loja-preco">${formatar(p.preco, p.moeda)}</span></div>
-        <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">Ver no Mercado Livre</a>
+        <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">🛒 Comprar no Mercado Livre</a>
       </article>`
     }
 
