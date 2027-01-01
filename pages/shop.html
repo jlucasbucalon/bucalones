@@ -35,7 +35,12 @@
   .loja-seta { appearance: none; cursor: pointer; background: transparent; border: 2px solid var(--color-theme); border-radius: 999px; padding: 8px 20px; min-height: 42px; font-weight: 700; transition: background-color .18s ease, color .18s ease; }
   .loja-seta:hover { background: var(--color-theme); color: var(--bg-color); }
   .loja-quantidade { font-style: italic; opacity: .85; min-width: 86px; text-align: center; }
-  .loja-card-imagem { border: 1.5px solid var(--color-theme); border-radius: 6px; overflow: hidden; aspect-ratio: 1; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-theme) 6%, transparent); }
+  .loja-card-imagem { position: relative; border: 1.5px solid var(--color-theme); border-radius: 6px; overflow: hidden; aspect-ratio: 1; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-theme) 6%, transparent); }
+  .loja-selo-oferta { position: absolute; top: 12px; right: -6px; z-index: 2; background: var(--color-theme); color: var(--bg-color); border: 2px dashed var(--bg-color); outline: 2px solid var(--color-theme); border-radius: 999px; padding: 5px 16px; font-weight: 800; font-size: 1rem; letter-spacing: .03em; transform: rotate(6deg); box-shadow: 0 8px 18px color-mix(in srgb, var(--color-theme) 40%, transparent); animation: loja-selo-pulso 2.2s ease-in-out infinite; }
+  @keyframes loja-selo-pulso { 0%, 100% { transform: rotate(6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+  .loja-em-oferta .loja-preco { font-size: 2.35rem; }
+  .loja-em-oferta .loja-preco-antigo { font-size: 1.05rem; }
+  @media (max-width: 640px) { .loja-em-oferta .loja-preco { font-size: 1.95rem; } .loja-selo-oferta { font-size: .9rem; padding: 4px 13px; } }
   .loja-card-imagem img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .loja-card-imagem .loja-sem-imagem { font-size: 3rem; opacity: .6; }
   .loja-card-categoria { align-self: flex-start; background: var(--color-theme); color: var(--bg-color); border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 1px 12px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
@@ -136,12 +141,12 @@
       const imagem = p.imagem
         ? `<img src="${escapar(p.imagem)}" alt="${escapar(p.titulo)}" loading="lazy" onerror="this.outerHTML='<span class=loja-sem-imagem aria-hidden=true>✦</span>'" />`
         : '<span class="loja-sem-imagem" aria-hidden="true">✦</span>'
-      return `<article class="loja-card" data-categoria="${escapar(p.categoria)}" data-busca="${escapar(normalizar(p.titulo + ' ' + p.descricao + ' ' + nomeCategoria))}">
-        <div class="loja-card-imagem">${imagem}</div>
+      return `<article class="loja-card${desconto ? ' loja-em-oferta' : ''}" data-categoria="${escapar(p.categoria)}" data-busca="${escapar(normalizar(p.titulo + ' ' + p.descricao + ' ' + nomeCategoria))}">
+        <div class="loja-card-imagem">${imagem}${desconto ? `<span class="loja-selo-oferta">✦ ${desconto}% OFF</span>` : ''}</div>
         <span class="loja-card-categoria">${escapar(nomeCategoria)}</span>
         <h3>${escapar(p.titulo)}</h3>
         <p class="loja-card-descricao" title="${escapar(p.descricao)}">${escapar(limitarDescricao(p.descricao))}</p>
-        <div>${desconto ? `<span class="loja-preco-antigo">${formatar(p.precoOriginal, p.moeda)}</span><span class="loja-desconto">${desconto}% OFF</span>` : ''}
+        <div>${desconto ? `<span class="loja-preco-antigo">de ${formatar(p.precoOriginal, p.moeda)} por</span>` : ''}
         <span class="loja-preco">${formatar(p.preco, p.moeda)}</span></div>
         <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">🛒 Comprar no Mercado Livre</a>
       </article>`
