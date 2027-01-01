@@ -31,6 +31,15 @@ export function dominioPermitido(url) {
   } catch { return false }
 }
 
+// Link curto oficial gerado na conta de afiliado (meli.la). Só vale como
+// linkAfiliado; linkProduto continua tendo que ser mercadolivre.com.br.
+export function dominioAfiliadoPermitido(url) {
+  try {
+    const u = new URL(url)
+    return u.protocol === 'https:' && u.hostname === 'meli.la'
+  } catch { return false }
+}
+
 export function normalizarPreco(valor) {
   if (typeof valor !== 'string' && typeof valor !== 'number') return null
   let limpo = String(valor).replace(/[^\d.,]/g, '').trim()
@@ -129,7 +138,7 @@ export function extrairProduto(html) {
 }
 
 async function buscar(url) {
-  if (!dominioPermitido(url)) throw new Error(`domínio não permitido: ${url}`)
+  if (!dominioPermitido(url) && !dominioAfiliadoPermitido(url)) throw new Error(`domínio não permitido: ${url}`)
   const resposta = await fetch(url, {
     redirect: 'follow',
     headers: { 'user-agent': 'Mozilla/5.0 (compatible; BucalonesLoja/1.0)', 'accept-language': 'pt-BR' },
@@ -150,6 +159,9 @@ async function principal() {
     if (!url || !categoria) throw new Error('uso: --add <url> <categoria> [linkAfiliado]')
     if (!dados.categorias.some((c) => c.id === categoria)) {
       throw new Error(`categoria desconhecida: ${categoria} (existem: ${dados.categorias.map((c) => c.id).join(', ')})`)
+    }
+    if (linkAfiliado && !dominioAfiliadoPermitido(linkAfiliado) && !dominioPermitido(linkAfiliado)) {
+      throw new Error(`link de afiliado com domínio não permitido: ${linkAfiliado}`)
     }
     const achado = await buscar(url)
     const id = (achado.titulo || 'produto').toLowerCase().normalize('NFD')

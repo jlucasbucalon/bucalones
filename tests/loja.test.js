@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { dominioPermitido, normalizarPreco, normalizarAvaliacao, extrairProduto } from '../scripts/atualizar-loja.mjs'
+import { dominioPermitido, dominioAfiliadoPermitido, normalizarPreco, normalizarAvaliacao, extrairProduto } from '../scripts/atualizar-loja.mjs'
 
 test('loja.json tem produtos válidos nas categorias', async () => {
   const dados = JSON.parse(await readFile(new URL('../constant/loja.json', import.meta.url), 'utf8'))
@@ -11,7 +11,8 @@ test('loja.json tem produtos válidos nas categorias', async () => {
     assert.ok(categorias.has(p.categoria), p.id)
     assert.ok(p.titulo && p.descricao && p.preco > 0, p.id)
     assert.ok(dominioPermitido(p.linkProduto), p.id)
-    if (p.linkAfiliado) assert.ok(dominioPermitido(p.linkAfiliado), p.id)
+    if (p.linkAfiliado) assert.ok(dominioAfiliadoPermitido(p.linkAfiliado) || dominioPermitido(p.linkAfiliado), p.id)
+    assert.equal(p.afiliadoConfirmado, Boolean(p.linkAfiliado), p.id)
     if (p.avaliacao) assert.ok(p.avaliacao.nota > 0 && p.avaliacao.nota <= 5, p.id)
   }
 })
@@ -20,6 +21,10 @@ test('script só aceita Mercado Livre e normaliza preço', () => {
   assert.equal(dominioPermitido('https://www.mercadolivre.com.br/x/p/MLB1'), true)
   assert.equal(dominioPermitido('https://mercadolivre.com.br.evil.example/x'), false)
   assert.equal(dominioPermitido('http://www.mercadolivre.com.br/x'), false)
+  assert.equal(dominioPermitido('https://meli.la/abc'), false)
+  assert.equal(dominioAfiliadoPermitido('https://meli.la/abc'), true)
+  assert.equal(dominioAfiliadoPermitido('https://meli.la.evil.example/abc'), false)
+  assert.equal(dominioAfiliadoPermitido('http://meli.la/abc'), false)
   assert.equal(normalizarPreco('R$ 1.234,56'), 1234.56)
   assert.equal(normalizarPreco('50.15'), 50.15)
   assert.equal(normalizarPreco(''), null)
