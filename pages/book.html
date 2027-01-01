@@ -1147,9 +1147,24 @@
   }
 
   /* ===== Extensão: roleta vertical de textos curtos ===== */
+  /* Área externa: NÃO pode ter touch-action: pan-x, senão o
+     navegador bloqueia a rolagem vertical da página também
+     sobre a faixa .pass (o touch-action vale pela interseção
+     dos ancestrais até o elemento que rola). */
+  .roleta-area {
+    display: flex;
+    max-width: 680px;
+    height: 430px;
+    margin: 0 auto;
+    position: relative;
+    touch-action: pan-y;
+  }
+
   .roleta-janela {
     display: flex;
     overflow: hidden;
+    flex: 1;
+    min-width: 0;
     max-width: 680px;
     height: 430px;
     margin: 0 auto;
@@ -1183,14 +1198,65 @@
     width: 89%;
   }
 
+  /* Faixa de passagem: área para o dedo rolar a PÁGINA sem
+     girar a roleta. touch-action: pan-y libera a rolagem
+     vertical nativa aqui; ela fica fora da .roleta-janela,
+     então o toque nela não chega ao handler da roleta.
+     Visual de lombada/marcador de couro do livro. */
   .pass {
     z-index: 10;
     right: 0;
     position: absolute;
     height: 100%;
     width: 10%;
-    background-color: var(--color-theme);
+    touch-action: pan-y;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid var(--color-theme);
     border-radius: 10px;
+    background-color: var(--color-theme);
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 14px,
+        color-mix(
+            in srgb,
+            var(--bg-color) 16%,
+            transparent
+          )
+          14px 15px
+      ),
+      linear-gradient(
+        to right,
+        color-mix(
+          in srgb,
+          var(--color-theme) 78%,
+          var(--bg-color)
+        ),
+        var(--color-theme) 45%,
+        color-mix(
+          in srgb,
+          var(--color-theme) 78%,
+          var(--bg-color)
+        )
+      );
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+    color: var(--bg-color);
+  }
+
+  .pass span {
+    display: none;
+    writing-mode: vertical-rl;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .roleta-item {
@@ -1308,8 +1374,20 @@
   }
 
   @media (max-width: 640px) {
+    .roleta-area {
+      height: 400px;
+    }
     .roleta-janela {
       height: 400px;
+    }
+    .roleta-trilho {
+      width: calc(100% - 50px);
+    }
+    .pass {
+      width: 42px;
+    }
+    .pass span {
+      display: block;
     }
     .extensao-conteudo {
       padding: 24px 22px 28px;
@@ -1851,7 +1929,7 @@
       toque num texto para ler por inteiro.
     </p>
 
-    <div class="roleta-janela">
+    <div class="roleta-area">
       <div
         class="roleta-janela"
         id="roletaJanela"
@@ -1862,7 +1940,9 @@
       >
         <div class="roleta-trilho" id="roletaTrilho"></div>
       </div>
-      <div class="pass"></div>
+      <div class="pass" aria-hidden="true">
+        <span>↑ role aqui ↓</span>
+      </div>
     </div>
     <div class="roleta-controles">
       <button
@@ -3130,10 +3210,41 @@
     roletaJanela.addEventListener(
       'touchstart',
       (evento) => {
+        /* Toque que começa na faixa .pass é para rolar a
+           página, nunca para girar a roleta. */
+        if (
+          evento.target.closest &&
+          evento.target.closest('.pass')
+        ) {
+          roletaToqueY = null
+          return
+        }
         roletaToqueY = evento.changedTouches[0].clientY
       },
       { passive: true }
     )
+    roletaJanela.addEventListener(
+      'touchcancel',
+      () => {
+        roletaToqueY = null
+      },
+      { passive: true }
+    )
+    /* A faixa fica fora da janela da roleta; mesmo assim,
+       segura a propagação do toque dela por garantia.
+       Não chama preventDefault: a rolagem nativa da
+       página (touch-action: pan-y) tem que acontecer. */
+    const faixaPassagem =
+      document.querySelector('.pass')
+    if (faixaPassagem) {
+      ;['touchstart', 'touchend'].forEach((tipo) => {
+        faixaPassagem.addEventListener(
+          tipo,
+          (evento) => evento.stopPropagation(),
+          { passive: true }
+        )
+      })
+    }
     roletaJanela.addEventListener(
       'touchend',
       (evento) => {
