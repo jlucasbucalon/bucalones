@@ -19,32 +19,39 @@
   .loja-filtro { appearance: none; cursor: pointer; background: transparent; border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 8px 18px; min-height: 40px; font-weight: 600; transition: background-color .18s ease, color .18s ease; }
   .loja-filtro:hover, .loja-filtro[aria-pressed="true"] { background: var(--color-theme); color: var(--bg-color); }
   .loja-resultado { font-style: italic; opacity: .85; min-height: 1.4em; margin: 0 auto 6px; text-align: center; }
-  .loja-secao { max-width: 900px; margin: 0 auto 10px; }
+  .loja-secao { max-width: 760px; margin: 0 auto 10px; }
   .loja-secao[hidden], .loja-card[hidden] { display: none !important; }
   .loja-secao > h2 { margin: 0 0 6px; font-size: 1.9rem; text-align: center; }
   .loja-secao-descricao { margin: 0 auto 26px; max-width: 640px; text-align: center; line-height: 1.6; }
   /* Carrossel por seção: 2 cards + espiada dos vizinhos no desktop,
      1 central + espiada dos dois lados no celular. Rolagem nativa com
      snap: o deslize horizontal não prende a rolagem vertical da página. */
-  .loja-carrossel { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 12px 2px 20px; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
+  .loja-carrossel { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: calc(10% - 9px); scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; padding: 12px 2px 20px; mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); }
   .loja-carrossel::-webkit-scrollbar { display: none; }
-  .loja-trilho { display: flex; gap: 22px; width: max-content; align-items: stretch; }
-  .loja-card { flex: 0 0 42cqw; scroll-snap-align: center; border: 2.5px solid var(--color-theme); border-radius: 8px 18px 18px 8px; padding: 14px; box-sizing: border-box; background: linear-gradient(165deg, color-mix(in srgb, var(--color-theme) 7%, var(--bg-color)), var(--bg-color) 55%); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme), 0 10px 24px color-mix(in srgb, var(--color-theme) 22%, transparent); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+  .loja-trilho { display: flex; gap: 18px; width: max-content; align-items: stretch; }
+  .loja-card { flex: 0 0 40cqw; scroll-snap-align: start; border: 2.5px solid var(--color-theme); border-radius: 8px 18px 18px 8px; padding: 0; overflow: hidden; box-sizing: border-box; background: linear-gradient(165deg, color-mix(in srgb, var(--color-theme) 7%, var(--bg-color)), var(--bg-color) 55%); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme), 0 10px 24px color-mix(in srgb, var(--color-theme) 22%, transparent); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
   @media (hover: hover) { .loja-card:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme), 0 16px 32px color-mix(in srgb, var(--color-theme) 30%, transparent); } }
   .loja-controles { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px auto 8px; }
   .loja-seta { appearance: none; cursor: pointer; background: transparent; border: 2px solid var(--color-theme); border-radius: 999px; padding: 8px 20px; min-height: 42px; font-weight: 700; transition: background-color .18s ease, color .18s ease; }
   .loja-seta:hover { background: var(--color-theme); color: var(--bg-color); }
   .loja-quantidade { font-style: italic; opacity: .85; min-width: 86px; text-align: center; }
-  .loja-card-imagem { position: relative; border: 1.5px solid var(--color-theme); border-radius: 6px; overflow: hidden; aspect-ratio: 1; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--color-theme) 6%, transparent); }
-  .loja-selo-oferta { position: absolute; top: 12px; right: -6px; z-index: 2; background: var(--color-theme); color: var(--bg-color); border: 2px dashed var(--bg-color); outline: 2px solid var(--color-theme); border-radius: 999px; padding: 5px 16px; font-weight: 800; font-size: 1rem; letter-spacing: .03em; transform: rotate(6deg); box-shadow: 0 8px 18px color-mix(in srgb, var(--color-theme) 40%, transparent); animation: loja-selo-pulso 2.2s ease-in-out infinite; }
-  @keyframes loja-selo-pulso { 0%, 100% { transform: rotate(6deg) scale(1); } 50% { transform: rotate(6deg) scale(1.08); } }
+  /* Imagem full-bleed: encosta no topo e nas laterais do card, sem
+     margem nem moldura própria; só o respiro fica no conteúdo abaixo. */
+  .loja-card-imagem { position: relative; flex: none; width: 100%; border: 0; border-radius: 5px 15px 0 0; overflow: hidden; aspect-ratio: 1; margin: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--color-theme) 14%, var(--bg-color)), color-mix(in srgb, var(--color-theme) 5%, var(--bg-color)) 72%); }
+  .loja-card-conteudo { display: flex; flex-direction: column; flex: 1; padding: 14px 14px 16px; }
+  .loja-selo-oferta { position: absolute; top: 0; right: 0; z-index: 2; background: var(--color-theme); color: var(--bg-color); border: 0; border-left: 2px dashed var(--bg-color); border-bottom: 2px dashed var(--bg-color); border-radius: 0 15px 0 14px; padding: 7px 14px 8px 16px; font-weight: 800; font-size: 1rem; letter-spacing: .03em; line-height: 1; transform-origin: top right; box-shadow: 0 8px 18px color-mix(in srgb, var(--color-theme) 40%, transparent); animation: loja-selo-pulso 2.2s ease-in-out infinite; }
+  @keyframes loja-selo-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   .loja-em-oferta .loja-preco { font-size: 2.35rem; }
   .loja-em-oferta .loja-preco-antigo { font-size: 1.05rem; }
-  @media (max-width: 640px) { .loja-em-oferta .loja-preco { font-size: 1.95rem; } .loja-selo-oferta { font-size: .9rem; padding: 4px 13px; } }
-  .loja-card-imagem img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  @media (max-width: 600px) { .loja-em-oferta .loja-preco { font-size: 1.95rem; } .loja-selo-oferta { font-size: .9rem; padding: 6px 12px 7px 14px; } }
+  .loja-card-imagem img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; pointer-events: none; }
   .loja-card-imagem .loja-sem-imagem { font-size: 3rem; opacity: .6; }
-  .loja-card-categoria { align-self: flex-start; background: var(--color-theme); color: var(--bg-color); border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 1px 12px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
   .loja-card h3 { margin: 0 0 8px; font-size: 1.18rem; line-height: 1.3; }
+  .loja-avaliacao { display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; font-size: .9rem; line-height: 1; }
+  .loja-estrelas { position: relative; display: inline-block; font-size: 1.05rem; letter-spacing: .08em; line-height: 1; color: color-mix(in srgb, var(--color-theme) 28%, transparent); }
+  .loja-estrelas-preenchidas { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: var(--color-theme); }
+  .loja-avaliacao-nota { font-weight: 800; }
+  .loja-avaliacao-quantidade { opacity: .72; }
   .loja-card-descricao { margin: 0 0 14px; line-height: 1.55; font-size: .98rem; flex: 1; }
   .loja-preco-antigo { text-decoration: line-through; opacity: .65; font-size: .95rem; margin-right: 8px; }
   .loja-desconto { border: 1.5px solid var(--color-theme); border-radius: 999px; padding: 0 10px; font-size: .82rem; font-weight: 700; }
@@ -63,9 +70,11 @@
   .loja-vazia { border: 2px dashed var(--color-theme); border-radius: 10px; padding: 26px 22px; text-align: center; font-style: italic; line-height: 1.6; max-width: 640px; margin: 0 auto; }
   .loja-vazia[hidden] { display: none; }
   .loja-aviso { max-width: 720px; margin: 44px auto 40px; text-align: center; font-size: .95rem; line-height: 1.65; opacity: .85; }
-  @media (max-width: 640px) {
+  @media (max-width: 600px) {
+    .loja-carrossel { scroll-padding-inline: 0; }
     .loja-trilho { gap: 14px; }
-    .loja-card { flex-basis: 72cqw; padding: 10px; }
+    .loja-card { flex-basis: 72cqw; scroll-snap-align: center; }
+    .loja-card-conteudo { padding: 12px 12px 14px; }
     .loja-card h3 { font-size: 1.05rem; }
     .loja-preco { font-size: 1.7rem; }
   }
@@ -134,6 +143,21 @@
       return corte.trimEnd().replace(/[,;:]+$/, '') + '…'
     }
 
+    // Estrelas só aparecem com avaliação real salva pelo script em
+    // p.avaliacao. Sem esse dado, nada é inventado e o card fica sem nota.
+    function avaliacaoHTML(p) {
+      const nota = Number(p.avaliacao?.nota)
+      if (!Number.isFinite(nota) || nota <= 0 || nota > 5) return ''
+      const quantidade = Number(p.avaliacao?.quantidade)
+      const temQuantidade = Number.isFinite(quantidade) && quantidade > 0
+      const notaTexto = nota.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
+      const rotulo = `Avaliação ${notaTexto} de 5${temQuantidade ? `, ${Math.round(quantidade)} avaliações` : ''}`
+      return `<div class="loja-avaliacao" role="img" aria-label="${rotulo}">
+          <span class="loja-estrelas" aria-hidden="true">★★★★★<span class="loja-estrelas-preenchidas" style="width:${(nota / 5) * 100}%">★★★★★</span></span>
+          <span class="loja-avaliacao-nota">${notaTexto}</span>${temQuantidade ? `<span class="loja-avaliacao-quantidade">(${Math.round(quantidade)})</span>` : ''}
+        </div>`
+    }
+
     function cardHTML(p, nomeCategoria) {
       const link = p.linkAfiliado || p.linkProduto
       const desconto = p.precoOriginal && p.precoOriginal > p.preco
@@ -142,13 +166,15 @@
         ? `<img src="${escapar(p.imagem)}" alt="${escapar(p.titulo)}" loading="lazy" onerror="this.outerHTML='<span class=loja-sem-imagem aria-hidden=true>✦</span>'" />`
         : '<span class="loja-sem-imagem" aria-hidden="true">✦</span>'
       return `<article class="loja-card${desconto ? ' loja-em-oferta' : ''}" data-categoria="${escapar(p.categoria)}" data-busca="${escapar(normalizar(p.titulo + ' ' + p.descricao + ' ' + nomeCategoria))}">
-        <div class="loja-card-imagem">${imagem}${desconto ? `<span class="loja-selo-oferta">✦ ${desconto}% OFF</span>` : ''}</div>
-        <span class="loja-card-categoria">${escapar(nomeCategoria)}</span>
-        <h3>${escapar(p.titulo)}</h3>
-        <p class="loja-card-descricao" title="${escapar(p.descricao)}">${escapar(limitarDescricao(p.descricao))}</p>
-        <div>${desconto ? `<span class="loja-preco-antigo">de ${formatar(p.precoOriginal, p.moeda)} por</span>` : ''}
-        <span class="loja-preco">${formatar(p.preco, p.moeda)}</span></div>
-        <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">🛒 Comprar no Mercado Livre</a>
+        <div class="loja-card-imagem">${imagem}${desconto ? `<span class="loja-selo-oferta">${desconto}% OFF</span>` : ''}</div>
+        <div class="loja-card-conteudo">
+          <h3>${escapar(p.titulo)}</h3>
+          ${avaliacaoHTML(p)}
+          <p class="loja-card-descricao" title="${escapar(p.descricao)}">${escapar(limitarDescricao(p.descricao))}</p>
+          <div>${desconto ? `<span class="loja-preco-antigo">de ${formatar(p.precoOriginal, p.moeda)} por</span>` : ''}
+          <span class="loja-preco">${formatar(p.preco, p.moeda)}</span></div>
+          <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">Comprar</a>
+        </div>
       </article>`
     }
 
@@ -201,17 +227,29 @@
         })
         const cards = [...trilho.children]
         const passo = () => cards[0].offsetWidth + parseFloat(getComputedStyle(trilho).gap || 0)
-        const centrar = (indice, suave) => {
+        const modoCelular = () => window.matchMedia('(max-width: 600px)').matches
+        // Desktop: o par de cards fica inteiro e centralizado, com só a
+        // partezinha dos vizinhos nas laterais. Celular: 1 card no centro.
+        const margemEsquerda = (card) => modoCelular()
+          ? (janela.clientWidth - card.offsetWidth) / 2
+          : (janela.clientWidth - (card.offsetWidth * 2 + parseFloat(getComputedStyle(trilho).gap || 0))) / 2
+        const posicionar = (indice, suave) => {
           const card = cards[indice]
           if (!card) return
-          janela.scrollTo({ left: card.offsetLeft - (janela.clientWidth - card.offsetWidth) / 2, behavior: suave ? 'smooth' : 'auto' })
+          const janelaRect = janela.getBoundingClientRect()
+          const cardRect = card.getBoundingClientRect()
+          janela.scrollTo({
+            left: janela.scrollLeft + (cardRect.left - janelaRect.left) - margemEsquerda(card),
+            behavior: suave ? 'smooth' : 'auto',
+          })
         }
         const indiceAtual = () => {
-          const centro = janela.scrollLeft + janela.clientWidth / 2
+          const janelaRect = janela.getBoundingClientRect()
           let melhor = clones, distancia = Infinity
           cards.forEach((card, i) => {
             if (card.hidden) return
-            const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - centro)
+            const esquerda = card.getBoundingClientRect().left - janelaRect.left
+            const d = Math.abs(esquerda - margemEsquerda(card))
             if (d < distancia) { distancia = d; melhor = i }
           })
           return melhor
@@ -235,9 +273,14 @@
           }, 140)
         }, { passive: true })
         const secao = janela.closest('[data-secao]')
-        secao.querySelector('[data-anterior]').addEventListener('click', () => centrar(indiceAtual() - 1, true))
-        secao.querySelector('[data-proximo]').addEventListener('click', () => centrar(indiceAtual() + 1, true))
-        requestAnimationFrame(() => { centrar(clones, false); atualizarQuantidade() })
+        secao.querySelector('[data-anterior]').addEventListener('click', () => posicionar(indiceAtual() - 1, true))
+        secao.querySelector('[data-proximo]').addEventListener('click', () => posicionar(indiceAtual() + 1, true))
+        let temporizadorResize
+        window.addEventListener('resize', () => {
+          clearTimeout(temporizadorResize)
+          temporizadorResize = setTimeout(() => posicionar(indiceAtual(), false), 120)
+        }, { passive: true })
+        requestAnimationFrame(() => { posicionar(clones, false); atualizarQuantidade() })
       })
     }
 

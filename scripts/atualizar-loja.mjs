@@ -3,7 +3,8 @@
 // Refinamento do "Meu Gerador de Links" do Lucas: em vez de abrir um
 // navegador para cada visita, este script roda manualmente, revisita
 // cada link do Mercado Livre e atualiza título, imagem, preço, preço
-// original e desconto no arquivo de dados. Categoria, descrição
+// original, desconto e avaliação real (quando a página expõe) no
+// arquivo de dados. Categoria, descrição
 // temática e link de afiliado são preservados.
 //
 // Como rodar (na raiz do projeto, Node 20+):
@@ -51,6 +52,17 @@ export function normalizarPreco(valor) {
   return Number.isFinite(numero) && numero > 0 ? numero : null
 }
 
+export function normalizarAvaliacao(nota, quantidade) {
+  const notaNumero = Number(String(nota ?? '').replace(',', '.'))
+  if (!Number.isFinite(notaNumero) || notaNumero <= 0 || notaNumero > 5) return null
+  const quantidadeNumero = Number(String(quantidade ?? '').replace(/[^\d]/g, ''))
+  return {
+    nota: Math.round(notaNumero * 10) / 10,
+    ...(Number.isFinite(quantidadeNumero) && quantidadeNumero > 0
+      ? { quantidade: Math.round(quantidadeNumero) } : {}),
+  }
+}
+
 function meta(html, propriedade) {
   const padroes = [
     new RegExp(`<meta[^>]+property=["']${propriedade}["'][^>]+content=["']([^"']+)["']`, 'i'),
@@ -64,6 +76,10 @@ export function extrairProduto(html) {
   let preco = normalizarPreco(meta(html, 'product:price:amount') || meta(html, 'og:price:amount'))
   let precoOriginal = normalizarPreco(meta(html, 'product:original_price:amount'))
   let moeda = meta(html, 'product:price:currency') || 'BRL'
+  let avaliacao = normalizarAvaliacao(
+    meta(html, 'product:rating') || meta(html, 'og:rating'),
+    meta(html, 'product:rating:count') || meta(html, 'og:rating:count'),
+  )
   for (const bloco of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       const fila = [JSON.parse(bloco[1])]
@@ -76,6 +92,16 @@ export function extrairProduto(html) {
           if (!precoOriginal) precoOriginal = normalizarPreco(oferta?.originalPrice || oferta?.highPrice)
           if (oferta?.priceCurrency) moeda = oferta.priceCurrency
         }
+        if (!avaliacao) {
+          const agregadas = Array.isArray(no.aggregateRating) ? no.aggregateRating : [no.aggregateRating]
+          for (const agregada of agregadas) {
+            avaliacao = normalizarAvaliacao(
+              agregada?.ratingValue,
+              agregada?.ratingCount ?? agregada?.reviewCount,
+            )
+            if (avaliacao) break
+          }
+        }
         fila.push(...Object.values(no).filter((v) => v && typeof v === 'object'))
       }
     } catch { /* bloco inválido: segue para o próximo */ }
@@ -85,12 +111,20 @@ export function extrairProduto(html) {
     const centavos = html.match(/andes-money-amount__cents[^>]*>(\d+)</)?.[1]
     if (fracao) preco = normalizarPreco(centavos ? `${fracao},${centavos}` : fracao)
   }
+  if (!avaliacao) {
+    // Reserva para páginas sem JSON-LD: nota visível do bloco de
+    // avaliações do produto e quantidade ao lado dela.
+    const notaVisivel = html.match(/ui-pdp-review__rating[^>]*>\s*([\d]+[,.][\d]+|[\d]+)\s*</i)?.[1]
+      || html.match(/aria-label=["'][^"']*?([\d]+[,.][\d]+|[\d]+)\s+de\s+5[^"']*["']/i)?.[1]
+    const quantidadeVisivel = html.match(/ui-pdp-review__amount[^>]*>\s*\(?\s*([\d.]+)\s*\)?\s*</i)?.[1]
+    avaliacao = normalizarAvaliacao(notaVisivel, quantidadeVisivel)
+  }
   return {
     titulo: meta(html, 'og:title'),
     imagem: meta(html, 'og:image'),
     descricaoLoja: meta(html, 'og:description'),
     preco, precoOriginal: precoOriginal && preco && precoOriginal > preco ? precoOriginal : null,
-    moeda,
+    moeda, avaliacao,
   }
 }
 
@@ -123,6 +157,7 @@ async function principal() {
     dados.produtos.push({
       id, titulo: achado.titulo || 'Produto sem título', categoria,
       descricao: '', preco: achado.preco, precoOriginal: achado.precoOriginal,
+      ...(achado.avaliacao ? { avaliacao: achado.avaliacao } : {}),
       moeda: achado.moeda, imagem: achado.imagem, linkProduto: url,
       linkAfiliado, afiliadoConfirmado: Boolean(linkAfiliado),
     })
@@ -131,14 +166,17 @@ async function principal() {
     for (const produto of dados.produtos) {
       try {
         const achado = await buscar(produto.linkAfiliado || produto.linkProduto)
-        const antes = JSON.stringify([produto.titulo, produto.imagem, produto.preco, produto.precoOriginal])
+        const antes = JSON.stringify([produto.titulo, produto.imagem, produto.preco, produto.precoOriginal, produto.avaliacao])
         if (achado.titulo) produto.titulo = achado.titulo
         if (achado.imagem) produto.imagem = achado.imagem
         if (achado.preco) produto.preco = achado.preco
         produto.precoOriginal = achado.precoOriginal
+        if (achado.avaliacao) produto.avaliacao = achado.avaliacao
+        else delete produto.avaliacao
         if (achado.moeda) produto.moeda = achado.moeda
-        const depois = JSON.stringify([produto.titulo, produto.imagem, produto.preco, produto.precoOriginal])
-        console.log(`${antes === depois ? 'sem mudança' : 'atualizado'}: ${produto.id} — R$ ${produto.preco}`)
+        const depois = JSON.stringify([produto.titulo, produto.imagem, produto.preco, produto.precoOriginal, produto.avaliacao])
+        const nota = produto.avaliacao ? ` — avaliação ${produto.avaliacao.nota}` : ' — sem avaliação capturada'
+        console.log(`${antes === depois ? 'sem mudança' : 'atualizado'}: ${produto.id} — R$ ${produto.preco}${nota}`)
       } catch (erro) {
         console.warn(`não atualizou ${produto.id}: ${erro.message} (mantidos os dados salvos)`)
       }
