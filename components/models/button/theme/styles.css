@@ -64,7 +64,7 @@ html[data-theme='dark'] [data-icon='sun'] {
 }
 
 [data-tooltip='Trocar Tema'] {
-  --tooltip-offset: -35px;
+  --tooltip-offset: -45px;
 }
 
 [data-icon='sun'] {
