@@ -55,8 +55,10 @@ test('card não tem selo de categoria e botão é só COMPRAR', async () => {
   assert.doesNotMatch(pagina, /loja-card-categoria/)
   assert.match(pagina, /class="loja-comprar"[^>]*>COMPRAR<\/a>/)
   assert.doesNotMatch(pagina, /🛒/)
-  assert.match(pagina, /\.loja-comprar \{[^}]*border-radius: 10px;[^}]*text-transform: uppercase;[^}]*color: var\(--white-black, #ffffff\);/)
-  assert.match(pagina, /html\[data-theme='dark'\] \.loja-comprar \{ color: #000000; \}/)
+  // Seletor reforçado para vencer a regra global :root a, que pintava
+  // o texto de preto sobre o botão preto no modo claro.
+  assert.match(pagina, /\.loja-pagina a\.loja-comprar \{[^}]*border-radius: 10px;[^}]*text-transform: uppercase;[^}]*background: var\(--color-theme\); color: #ffffff;/)
+  assert.match(pagina, /html\[data-theme='dark'\] \.loja-pagina a\.loja-comprar \{ color: #000000; \}/)
 })
 
 test('busca tem versão desktop e botão Procurar com popup até tablet', async () => {
