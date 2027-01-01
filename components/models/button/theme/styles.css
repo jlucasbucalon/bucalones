@@ -9,17 +9,6 @@
   margin: 0 auto;
 }
 
-.toggle_track {
-  /* width: 45px;
-  height: 45px; */
-  /* background: var(--white-black); */
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  padding: 8px;
-  transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 .toggle_thumb {
   width: 40px;
   height: 40px;
@@ -47,8 +36,8 @@
 
 .button-theme [data-icon='moon'] {
   position: absolute;
-  width: 4rem;
-  height: 4rem;
+  width: 3.8rem;
+  height: 3.8rem;
   fill: currentColor;
   transition:
     opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
@@ -57,8 +46,8 @@
 
 .button-theme [data-icon='sun'] {
   position: absolute;
-  width: 5rem;
-  height: 5rem;
+  width: 3.8rem;
+  height: 3.8rem;
   fill: currentColor;
   transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   transform: 0.35s cubic-bezier(0.4, 0, 0.2, 1);

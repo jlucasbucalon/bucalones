@@ -4,7 +4,7 @@
     width: 98%;
     border-left: 2px solid var(--color-theme);
     border-right: 2px solid var(--color-theme);
-    padding: 40px 0;
+    padding: 40px 20px;
 
     p {
       margin-top: 20px;
@@ -317,17 +317,17 @@
 
   /* Janela acesa no tema escuro, como vela lá dentro */
   html[data-theme='dark'] .janela-torre {
-    background:
-      radial-gradient(
-        ellipse at 50% 62%,
-        rgba(255, 196, 96, 0.75) 0%,
-        rgba(255, 150, 48, 0.38) 55%,
-        rgba(255, 120, 20, 0.1) 100%
-      );
+    background: radial-gradient(
+      ellipse at 50% 62%,
+      rgba(255, 196, 96, 0.75) 0%,
+      rgba(255, 150, 48, 0.38) 55%,
+      rgba(255, 120, 20, 0.1) 100%
+    );
     box-shadow:
       0 4px 0 -1px var(--color-theme),
       0 0 22px 4px rgba(255, 170, 60, 0.35);
-    animation: vela-tremula 2.8s ease-in-out infinite alternate;
+    animation: vela-tremula 2.8s ease-in-out infinite
+      alternate;
   }
 
   @keyframes vela-tremula {
@@ -350,16 +350,12 @@
     outline-offset: 5px;
   }
 
-
   .porta-folha {
     position: absolute;
     inset: 0;
     border-radius: 62px 62px 0 0;
     pointer-events: none;
   }
-
-
-
 
   /* Pegadas de tinta na parede, conforme desce a torre */
   .pegadas-trilha {
@@ -481,174 +477,245 @@
   <div class="pegadas-trilha" aria-hidden="true"></div>
   <div class="poeira-tinta" aria-hidden="true"></div>
 
-<div class="torre">
-  <div class="bandeira-container">
-    <div class="mastro"></div>
+  <div class="torre">
+    <div class="bandeira-container">
+      <div class="mastro"></div>
 
-    <canvas
-      id="bandeiraCanvas"
-      width="180"
-      height="80"
-    ></canvas>
+      <canvas
+        id="bandeiraCanvas"
+        width="180"
+        height="80"
+      ></canvas>
+    </div>
+
+    <!-- Ameias -->
+    <div class="ameias">
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+      <div class="cova"></div>
+      <div class="merlao"></div>
+    </div>
+
+    <!-- Borda -->
+    <div class="cornija"></div>
   </div>
 
-  <!-- Ameias -->
-  <div class="ameias">
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
-    <div class="cova"></div>
-    <div class="merlao"></div>
+  <section class="title_home">
+    <h1 class="titulo-escrito">Bem-vindo à Torre</h1>
+    <p>
+      Você chegou à primeira página.
+      <br class="cel" />Daqui, cada caminho leva a um lugar
+      <br class="desk" />onde este universo já chegou.
+    </p>
+  </section>
+
+  <section class="link_home">
+    <div class="mask_title">
+      <hr />
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <h2>Mensageiros do universo</h2>
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <hr />
+    </div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Instagram", "icon":"instagram", "url":"https://instagram.com/bucalones", "tooltip":"Instagram", "sinal":"⇗"}'
+    ></div>
+    <div
+      data-component="Link"
+      data-props='{"text":"TikTok", "icon":"tiktok", "url":"https://tiktok.com/@bucalones", "tooltip":"TikTok", "sinal":"⇗"}'
+    ></div>
+    <div
+      data-component="Link"
+      data-props='{"text":"Youtube", "icon":"youtube", "url":"https://youtube.com/@bucalones", "tooltip":"Youtube", "sinal":"⇗"}'
+    ></div>
+  </section>
+
+  <section class="link_home">
+    <div class="mask_title">
+      <hr />
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <h2>O escriba</h2>
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <hr />
+    </div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}'
+    ></div>
+  </section>
+
+  <section class="link_home">
+    <div class="mask_title">
+      <hr />
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <h2>Cômodos da torre</h2>
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <hr />
+    </div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Mais sobre o Bucalonês", "icon":"about2", "url":"/perfil", "tooltip":"Perfil", "sinal":"⇌"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Explore o universo", "icon":"book2", "url":"/livro", "tooltip":"Livro", "sinal":"⇌"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Visitar o mercador", "icon":"shop2", "url":"/mercador", "tooltip":"Loja", "sinal":"⇌"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Ler o quadro de avisos", "icon":"blog2", "url":"/quadro", "tooltip":"Novidades", "sinal":"⇌"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Entrar no jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
+    ></div>
+  </section>
+
+  <section class="link_home">
+    <div class="mask_title">
+      <hr />
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <h2>Antes de partir</h2>
+      <svg
+        class="espiral-divisor"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6"
+        />
+      </svg>
+      <hr />
+    </div>
+
+    <div
+      data-component="Link2"
+      data-props='{"text":"Espalhar a palavra", "icon":"share", "tooltip":"Compartilhar", "sinal":"⇎"}'
+    ></div>
+
+    <div
+      data-component="Link"
+      data-props='{"text":"Apoiar a jornada", "icon":"help", "url":"https://livepix.gg/bucalones", "tooltip":"Doar", "sinal":"⇎"}'
+    ></div>
+  </section>
+
+  <div class="base-torre">
+    <div class="janela-torre" aria-hidden="true">
+      <span class="janela-torre__divisao"></span>
+    </div>
+    <a
+      class="porta-torre"
+      href="/livro"
+      page
+      aria-label="Entrar pela porta da torre e explorar o universo do livro"
+    >
+      <span class="porta-folha" aria-hidden="true">
+        <span class="porta-torre__puxador"></span>
+      </span>
+    </a>
   </div>
-
-  <!-- Borda -->
-  <div class="cornija"></div>
-</div>
-
-<section class="title_home">
-  <h1 class="titulo-escrito">Bem-vindo à Torre</h1>
-
-  <p>
-    Você chegou à primeira página. Daqui, cada caminho
-    leva a um lugar onde este universo já chegou — e a
-    outros que ainda estão sendo escritos.
-  </p>
-</section>
-
-<section class="link_home">
-  <div class="mask_title">
-    <hr />
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <h2>Mensageiros do universo</h2>
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <hr />
-  </div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Instagram", "icon":"instagram", "url":"https://instagram.com/bucalones", "tooltip":"Instagram", "sinal":"⇗"}'
-  ></div>
-  <div
-    data-component="Link"
-    data-props='{"text":"TikTok", "icon":"tiktok", "url":"https://tiktok.com/@bucalones", "tooltip":"TikTok", "sinal":"⇗"}'
-  ></div>
-  <div
-    data-component="Link"
-    data-props='{"text":"Youtube", "icon":"youtube", "url":"https://youtube.com/@bucalones", "tooltip":"Youtube", "sinal":"⇗"}'
-  ></div>
-</section>
-
-<section class="link_home">
-  <div class="mask_title">
-    <hr />
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <h2>O escriba</h2>
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <hr />
-  </div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Instagram do autor", "icon":"instagram", "url":"https://instagram.com/jlucasbucalon", "tooltip":"Instagram", "sinal":"⇗"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Facebook do autor", "icon":"face", "url":"https://facebook.com/jlucasbucalon", "tooltip":"Facebook", "sinal":"⇗"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"GitHub do autor", "icon":"git", "url":"https://github.com/jlucasbucalon", "tooltip":"GitHub", "sinal":"⇗"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"LinkedIn do autor", "icon":"in", "url":"https://linkedin.com/in/jlucasbucalon", "tooltip":"LinkedIn", "sinal":"⇗"}'
-  ></div>
-</section>
-
-<section class="link_home">
-  <div class="mask_title">
-    <hr />
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <h2>Cômodos da torre</h2>
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <hr />
-  </div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Mais sobre o Bucalonês", "icon":"about2", "url":"/perfil", "tooltip":"Perfil", "sinal":"⇌"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Explore o universo", "icon":"book2", "url":"/livro", "tooltip":"Livro", "sinal":"⇌"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Visitar o mercador", "icon":"shop2", "url":"/mercador", "tooltip":"Loja", "sinal":"⇌"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Ler o quadro de avisos", "icon":"blog2", "url":"/quadro", "tooltip":"Novidades", "sinal":"⇌"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Entrar no jogo", "icon":"game2", "url":"/jogo", "tooltip":"Jogo", "sinal":"⇌"}'
-  ></div>
-</section>
-
-<section class="link_home">
-  <div class="mask_title">
-    <hr />
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <h2>Antes de partir</h2>
-    <svg class="espiral-divisor" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20.0 20.0 L20.2 20.0 L20.3 20.1 L20.4 20.2 L20.5 20.4 L20.6 20.6 L20.6 20.8 L20.5 21.1 L20.4 21.3 L20.2 21.5 L20.0 21.7 L19.7 21.8 L19.3 21.9 L18.9 21.9 L18.5 21.8 L18.1 21.7 L17.8 21.5 L17.4 21.2 L17.1 20.8 L16.8 20.3 L16.6 19.8 L16.6 19.2 L16.6 18.6 L16.7 18.0 L16.9 17.4 L17.3 16.8 L17.7 16.3 L18.3 15.8 L18.9 15.4 L19.6 15.1 L20.4 15.0 L21.3 15.0 L22.1 15.1 L23.0 15.3 L23.8 15.7 L24.6 16.3 L25.2 17.0 L25.8 17.8 L26.3 18.7 L26.5 19.7 L26.7 20.8 L26.6 21.9 L26.4 23.0 L26.0 24.1 L25.4 25.1 L24.6 26.0 L23.7 26.8 L22.6 27.5 L21.4 27.9 L20.1 28.2 L18.8 28.3 L17.4 28.2 L16.1 27.8 L14.8 27.2 L13.6 26.4 L12.5 25.4 L11.6 24.2 L10.9 22.9 L10.4 21.4 L10.1 19.8 L10.1 18.2 L10.3 16.6 L10.8 15.1 L11.6 13.6 L12.6 12.2 L13.9 11.0 L15.3 9.9 L16.9 9.2 L18.7 8.7 L20.5 8.4 L22.4 8.5 L24.3 8.9 L26.1 9.5 L27.8 10.5 L29.3 11.7 L30.6 13.2 L31.7 15.0 L32.5 16.8 L33.1 18.9 L33.2 21.0 L33.1 23.1 L32.6 25.2 L31.7 27.2 L30.5 29.1 L29.1 30.8 L27.3 32.3 L25.3 33.4 L23.1 34.3 L20.8 34.8 L18.5 34.9 L16.1 34.6" /></svg>
-    <hr />
-  </div>
-
-  <div
-    data-component="Link2"
-    data-props='{"text":"Espalhar a palavra", "icon":"share", "tooltip":"Compartilhar", "sinal":"⇎"}'
-  ></div>
-
-  <div
-    data-component="Link"
-    data-props='{"text":"Apoiar a jornada", "icon":"help", "url":"https://livepix.gg/bucalones", "tooltip":"Doar", "sinal":"⇎"}'
-  ></div>
-</section>
-
-<div class="base-torre">
-  <div class="janela-torre" aria-hidden="true">
-    <span class="janela-torre__divisao"></span>
-  </div>
-  <a
-    class="porta-torre"
-    href="/livro"
-    page
-    aria-label="Entrar pela porta da torre e explorar o universo do livro"
-  >
-    <span class="porta-folha" aria-hidden="true">
-      <span class="porta-torre__puxador"></span>
-    </span>
-  </a>
-</div>
-<div class="borda_baixo"></div>
+  <div class="borda_baixo"></div>
 </div>
 
 <script>
@@ -855,7 +922,6 @@
 
     desenharBandeira()
   })()
-
   ;(() => {
     window.__bucalonesHomeMagic?.destroy()
 
@@ -905,7 +971,9 @@
         { threshold: 0.6 }
       )
     } else {
-      espirais.forEach((svg) => svg.classList.add('desenhada'))
+      espirais.forEach((svg) =>
+        svg.classList.add('desenhada')
+      )
     }
 
     // Pegadas de tinta surgindo conforme desce a torre
@@ -960,7 +1028,8 @@
         grao.style.top = 5 + Math.random() * 90 + '%'
         grao.style.animationDuration =
           9 + Math.random() * 7 + 's'
-        grao.style.animationDelay = -Math.random() * 12 + 's'
+        grao.style.animationDelay =
+          -Math.random() * 12 + 's'
         poeira.appendChild(grao)
         criados.push(grao)
       }
@@ -981,7 +1050,6 @@
         pausarPoeira
       )
     }
-
 
     const controller = {
       destroy() {

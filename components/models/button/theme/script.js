@@ -36,17 +36,20 @@ function initTheme() {
 function bindThemeToggle(root = document) {
   if (!root || !root.querySelectorAll) return
 
-  root.querySelectorAll('.button-theme').forEach((toggle) => {
-    if (toggle.dataset.themeBound === 'true') return
+  root
+    .querySelectorAll('.button-theme')
+    .forEach((toggle) => {
+      if (toggle.dataset.themeBound === 'true') return
 
-    toggle.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme || 'light'
-      const next = current === 'dark' ? 'light' : 'dark'
-      applyTheme(next)
+      toggle.addEventListener('click', () => {
+        const current =
+          document.documentElement.dataset.theme || 'light'
+        const next = current === 'dark' ? 'light' : 'dark'
+        applyTheme(next)
+      })
+
+      toggle.dataset.themeBound = 'true'
     })
-
-    toggle.dataset.themeBound = 'true'
-  })
 }
 
 if (isBrowser) {

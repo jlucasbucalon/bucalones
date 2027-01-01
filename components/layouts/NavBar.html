@@ -13,6 +13,10 @@
     padding: 10px 0;
     border: 2px solid var(--color-theme);
     width: 30%;
+
+    button my-icon {
+      width: 4.6rem !important;
+    }
   }
 
   .box_menu2 {
@@ -62,8 +66,7 @@
   }
 
   .box_menu1 a,
-  .box_menu2 a,
-  .box_menu1 .button-theme {
+  .box_menu2 a {
     flex-direction: column;
     gap: 4px;
     justify-content: flex-end;
@@ -130,7 +133,7 @@
       min-width: 32%;
 
       .toggle_thumb my-icon {
-        width: 3.5rem;
+        width: 3.5rem !important;
       }
     }
 
@@ -163,22 +166,23 @@
 <section class="container_box">
   <ul class="box_menu1">
     <li>
-      <button
-        class="button-theme"
-        data-model="button-theme"
-        aria-label="Alternar tema"
-      >
-        <span
-          class="toggle_track"
-          data-tooltip="Trocar Tema"
+      <a>
+        <button
+          class="button-theme"
+          data-model="button-theme"
         >
-          <span class="toggle_thumb">
-            <my-icon data-icon="sun"></my-icon>
-            <my-icon data-icon="moon"></my-icon>
+          <span
+            class="toggle_track"
+            data-tooltip="Trocar Tema"
+          >
+            <span class="toggle_thumb">
+              <my-icon data-icon="sun"></my-icon>
+              <my-icon data-icon="moon"></my-icon>
+            </span>
           </span>
-        </span>
+        </button>
         <span class="menu-rotulo">Tema</span>
-      </button>
+      </a>
     </li>
     <li>
       <a data-tooltip="Suporte" id="open">
@@ -188,7 +192,12 @@
       </a>
     </li>
     <li>
-      <a href="#footer" move data-tooltip="Descer">
+      <a
+        href="#footer"
+        move
+        data-tooltip="Descer"
+        class="top"
+      >
         <my-icon class="claro" data-icon="baixo"></my-icon>
         <my-icon
           class="escuro"

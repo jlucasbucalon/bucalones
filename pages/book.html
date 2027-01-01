@@ -215,7 +215,9 @@
     border: 1.5px solid var(--color-theme);
     border-radius: 4px 14px 14px 4px;
     min-height: 470px;
-    box-shadow: inset 0 0 0 5px var(--bg-color), inset 0 0 0 6px var(--color-theme);
+    box-shadow:
+      inset 0 0 0 5px var(--bg-color),
+      inset 0 0 0 6px var(--color-theme);
   }
 
   .besta-pagina[hidden] {
@@ -234,7 +236,12 @@
     background: linear-gradient(
       to right,
       transparent,
-      color-mix(in srgb, var(--color-theme) 22%, transparent) 50%,
+      color-mix(
+          in srgb,
+          var(--color-theme) 22%,
+          transparent
+        )
+        50%,
       transparent
     );
     pointer-events: none;
@@ -350,17 +357,30 @@
     background: linear-gradient(
       to right,
       transparent 18%,
-      color-mix(in srgb, var(--color-theme) 34%, transparent) 50%,
+      color-mix(
+          in srgb,
+          var(--color-theme) 34%,
+          transparent
+        )
+        50%,
       transparent 82%
     );
     animation: sombra-do-folhear 0.85s ease-in-out forwards;
   }
 
   @keyframes sombra-do-folhear {
-    0% { opacity: 0; }
-    35% { opacity: 0.55; }
-    55% { opacity: 0.8; }
-    100% { opacity: 0; }
+    0% {
+      opacity: 0;
+    }
+    35% {
+      opacity: 0.55;
+    }
+    55% {
+      opacity: 0.8;
+    }
+    100% {
+      opacity: 0;
+    }
   }
 
   .folha-virando {
@@ -377,13 +397,15 @@
   .folha-virando.para-frente {
     right: 18px;
     transform-origin: left center;
-    animation: folhear-frente 0.85s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
+    animation: folhear-frente 0.85s
+      cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
   }
 
   .folha-virando.para-tras {
     left: 18px;
     transform-origin: right center;
-    animation: folhear-tras 0.85s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
+    animation: folhear-tras 0.85s
+      cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
   }
 
   .folha-face {
@@ -395,8 +417,18 @@
     background-color: var(--bg-color);
     overflow: hidden;
     box-shadow:
-      inset 0 0 46px color-mix(in srgb, var(--color-theme) 14%, transparent),
-      0 18px 34px color-mix(in srgb, var(--color-theme) 30%, transparent);
+      inset 0 0 46px
+        color-mix(
+          in srgb,
+          var(--color-theme) 14%,
+          transparent
+        ),
+      0 18px 34px
+        color-mix(
+          in srgb,
+          var(--color-theme) 30%,
+          transparent
+        );
   }
 
   /* Sombra que corre pela folha conforme o ângulo do giro */
@@ -414,7 +446,12 @@
     background: linear-gradient(
       to left,
       transparent 30%,
-      color-mix(in srgb, var(--color-theme) 42%, transparent) 100%
+      color-mix(
+          in srgb,
+          var(--color-theme) 42%,
+          transparent
+        )
+        100%
     );
   }
 
@@ -423,14 +460,25 @@
     background: linear-gradient(
       to right,
       transparent 30%,
-      color-mix(in srgb, var(--color-theme) 42%, transparent) 100%
+      color-mix(
+          in srgb,
+          var(--color-theme) 42%,
+          transparent
+        )
+        100%
     );
   }
 
   @keyframes sombra-na-folha {
-    0% { opacity: 0; }
-    45% { opacity: 1; }
-    100% { opacity: 0.12; }
+    0% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.12;
+    }
   }
 
   .folha-virando.para-frente .folha-face {
@@ -465,19 +513,45 @@
 
   /* Giro sobre o vinco, com leve arqueamento no meio do caminho */
   @keyframes folhear-frente {
-    0% { transform: rotateY(0deg); }
-    18% { transform: rotateY(-34deg) rotateX(1.2deg) skewY(-0.8deg); }
-    50% { transform: rotateY(-92deg) rotateX(2.4deg) skewY(-1.8deg); }
-    82% { transform: rotateY(-152deg) rotateX(1.2deg) skewY(-0.8deg); }
-    100% { transform: rotateY(-180deg); }
+    0% {
+      transform: rotateY(0deg);
+    }
+    18% {
+      transform: rotateY(-34deg) rotateX(1.2deg)
+        skewY(-0.8deg);
+    }
+    50% {
+      transform: rotateY(-92deg) rotateX(2.4deg)
+        skewY(-1.8deg);
+    }
+    82% {
+      transform: rotateY(-152deg) rotateX(1.2deg)
+        skewY(-0.8deg);
+    }
+    100% {
+      transform: rotateY(-180deg);
+    }
   }
 
   @keyframes folhear-tras {
-    0% { transform: rotateY(0deg); }
-    18% { transform: rotateY(34deg) rotateX(1.2deg) skewY(0.8deg); }
-    50% { transform: rotateY(92deg) rotateX(2.4deg) skewY(1.8deg); }
-    82% { transform: rotateY(152deg) rotateX(1.2deg) skewY(0.8deg); }
-    100% { transform: rotateY(180deg); }
+    0% {
+      transform: rotateY(0deg);
+    }
+    18% {
+      transform: rotateY(34deg) rotateX(1.2deg)
+        skewY(0.8deg);
+    }
+    50% {
+      transform: rotateY(92deg) rotateX(2.4deg)
+        skewY(1.8deg);
+    }
+    82% {
+      transform: rotateY(152deg) rotateX(1.2deg)
+        skewY(0.8deg);
+    }
+    100% {
+      transform: rotateY(180deg);
+    }
   }
 
   .bestiario-controles,
@@ -522,7 +596,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .bestiario-botao:hover:not(:disabled) {
@@ -541,7 +617,6 @@
     text-align: center;
   }
 
-
   .besta-descricao {
     flex-direction: column;
   }
@@ -558,7 +633,9 @@
     min-height: 44px;
     font-weight: 600;
     color: inherit;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .besta-saber-mais:hover {
@@ -578,8 +655,10 @@
     max-width: min(680px, calc(100vw - 32px));
     max-height: calc(100dvh - 48px);
     padding: 0;
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
-      overflow: hidden;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+    overflow: hidden;
   }
 
   .ficha-popup::backdrop {
@@ -673,8 +752,6 @@
     line-height: 1.65;
   }
 
-
-
   .popup-x {
     position: sticky;
     top: 0;
@@ -731,21 +808,41 @@
     }
   }
 
-
-
   @media (max-width: 640px) {
-    .bestiario-livro { padding: 10px; }
+    .bestiario-livro {
+      padding: 10px;
+    }
     .besta-pagina {
       grid-template-columns: 1fr;
       min-height: 0;
     }
-    .besta-pagina::before, .besta-pagina::after { display: none; }
-    .besta-imagem, .besta-descricao { padding: 20px 20px 26px; }
-    .besta-imagem { padding-bottom: 6px; }
-    .besta-nome { font-size: 1.4rem; margin-bottom: 12px; }
-    .besta-retrato { max-width: 240px; }
-    .bestiario-controles { flex-wrap: wrap; gap: 10px; }
-    .bestiario-indicador { min-width: 0; order: 3; width: 100%; }
+    .besta-pagina::before,
+    .besta-pagina::after {
+      display: none;
+    }
+    .besta-imagem,
+    .besta-descricao {
+      padding: 20px 20px 26px;
+    }
+    .besta-imagem {
+      padding-bottom: 6px;
+    }
+    .besta-nome {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .besta-retrato {
+      max-width: 240px;
+    }
+    .bestiario-controles {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bestiario-indicador {
+      min-width: 0;
+      order: 3;
+      width: 100%;
+    }
     .folha-virando {
       top: 10px;
       bottom: 10px;
@@ -777,7 +874,9 @@
     justify-content: center;
     color: inherit;
     flex: 0 0 auto;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .bestiario-busca-botao:hover {
@@ -802,8 +901,10 @@
     width: min(560px, calc(100vw - 32px));
     max-height: calc(100dvh - 48px);
     padding: 0;
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
-      overflow: hidden;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+    overflow: hidden;
   }
 
   .busca-popup::backdrop {
@@ -836,7 +937,6 @@
     margin-bottom: 18px;
   }
 
-
   .busca-filtros {
     display: flex;
     flex-wrap: wrap;
@@ -856,7 +956,9 @@
     font-size: 0.92rem;
     font-weight: 600;
     color: inherit;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .busca-filtro:hover {
@@ -892,7 +994,9 @@
     padding: 10px 14px;
     color: inherit;
     font: inherit;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .busca-item:hover {
@@ -920,7 +1024,6 @@
     margin: 0 0 18px;
   }
 
-
   /* ===== Personagens: cartas colecionáveis estilo Yu-Gi-Oh ===== */
   .cartas-janela {
     overflow: hidden;
@@ -933,7 +1036,8 @@
   .cartas-trilho {
     display: flex;
     gap: 26px;
-    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    transition: transform 0.55s
+      cubic-bezier(0.32, 0.72, 0.28, 1);
     will-change: transform;
   }
 
@@ -944,10 +1048,14 @@
     padding: 14px;
     box-sizing: border-box;
     background-color: var(--bg-color);
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
     opacity: 0.45;
     transform: scale(0.9);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease;
     cursor: pointer;
   }
 
@@ -1012,7 +1120,9 @@
     box-sizing: border-box;
   }
 
-  .carta-descricao p { margin: 0; }
+  .carta-descricao p {
+    margin: 0;
+  }
 
   .carta-saber-mais {
     appearance: none;
@@ -1026,7 +1136,9 @@
     min-height: 44px;
     font-weight: 600;
     color: inherit;
-    transition: background-color 0.18s ease, color 0.18s ease;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
   }
 
   .carta-saber-mais:hover {
@@ -1034,26 +1146,51 @@
     color: var(--bg-color);
   }
 
-
-
   /* ===== Extensão: roleta vertical de textos curtos ===== */
   .roleta-janela {
+    display: flex;
     overflow: hidden;
     max-width: 680px;
     height: 430px;
     margin: 0 auto;
     position: relative;
     touch-action: pan-x;
-    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 18%,
+      black 82%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 18%,
+      black 82%,
+      transparent
+    );
   }
+
+  /* ponto */
 
   .roleta-trilho {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    transition: transform 0.55s
+      cubic-bezier(0.32, 0.72, 0.28, 1);
     will-change: transform;
+    width: 89%;
+  }
+
+  .pass {
+    z-index: 10;
+    right: 0;
+    position: absolute;
+    height: 100%;
+    width: 10%;
+    background-color: var(--color-theme);
+    border-radius: 10px;
   }
 
   .roleta-item {
@@ -1065,7 +1202,9 @@
     background-color: var(--bg-color);
     opacity: 0.4;
     transform: scale(0.94);
-    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s ease;
     cursor: pointer;
     overflow: hidden;
   }
@@ -1073,7 +1212,9 @@
   .roleta-item.ativo {
     opacity: 1;
     transform: scale(1);
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
   }
 
   .roleta-tipo {
@@ -1135,8 +1276,10 @@
     width: min(620px, calc(100vw - 32px));
     max-height: calc(100dvh - 48px);
     padding: 0;
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
-      overflow: hidden;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+    overflow: hidden;
   }
 
   .extensao-popup::backdrop {
@@ -1165,13 +1308,18 @@
   }
 
   @media (max-width: 640px) {
-    .roleta-janela { height: 400px; }
-    .extensao-conteudo { padding: 24px 22px 28px; }
+    .roleta-janela {
+      height: 400px;
+    }
+    .extensao-conteudo {
+      padding: 24px 22px 28px;
+    }
   }
 
-
   /* ===== Artes: galeria de mapas, ilustrações e registros ===== */
-  .secao-artes-final { margin-bottom: 120px; }
+  .secao-artes-final {
+    margin-bottom: 40px;
+  }
 
   .galeria-janela {
     overflow: hidden;
@@ -1185,7 +1333,8 @@
     grid-template-rows: repeat(2, auto);
     grid-auto-flow: column;
     gap: 18px;
-    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0.28, 1);
+    transition: transform 0.55s
+      cubic-bezier(0.32, 0.72, 0.28, 1);
     will-change: transform;
   }
 
@@ -1200,7 +1349,6 @@
     color: inherit;
     text-align: left;
   }
-
 
   .galeria-card img {
     width: 100%;
@@ -1253,8 +1401,10 @@
     width: min(860px, calc(100vw - 24px));
     max-height: calc(100dvh - 32px);
     padding: 0;
-    box-shadow: inset 0 0 0 2px var(--bg-color), inset 0 0 0 3px var(--color-theme);
-      overflow: hidden;
+    box-shadow:
+      inset 0 0 0 2px var(--bg-color),
+      inset 0 0 0 3px var(--color-theme);
+    overflow: hidden;
   }
 
   .arte-popup::backdrop {
@@ -1287,102 +1437,239 @@
   }
 
   @media (max-width: 640px) {
-    .galeria { gap: 12px; }
-    .arte-conteudo { padding: 22px 20px 26px; }
+    .galeria {
+      gap: 12px;
+    }
+    .arte-conteudo {
+      padding: 22px 20px 26px;
+    }
   }
-
-
 </style>
 
 <div class="livro-pagina" id="livroPagina">
   <header class="livro-cabecalho">
     <h1>Por dentro da história</h1>
     <p class="livro-subtitulo">
-      Os elementos da construção do meu universo, revelados aos poucos.
+      Os elementos da construção do meu universo, revelados
+      aos poucos.
     </p>
   </header>
 
   <div class="livro-divisor" aria-hidden="true">
     <hr />
-    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <svg viewBox="0 0 40 40" focusable="false">
+      <path
+        d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8"
+      />
+    </svg>
     <hr />
   </div>
 
   <!-- ===== Bestiário: livro aberto que vira a folha ===== -->
-  <section class="livro-secao" id="secao-bestiario" aria-labelledby="secao-bestiario-titulo">
+  <section
+    class="livro-secao"
+    id="secao-bestiario"
+    aria-labelledby="secao-bestiario-titulo"
+  >
     <h2 id="secao-bestiario-titulo">Bestiário</h2>
-    <p class="secao-descricao">As bestas deste universo, folha a folha.</p>
+    <p class="secao-descricao">
+      As bestas deste universo, folha a folha.
+    </p>
 
-    <div class="bestiario-livro" id="bestiarioLivro" tabindex="0" role="region" aria-roledescription="livro" aria-label="Bestiário. Deslize para o lado ou use as setas do teclado para virar a folha.">
+    <div
+      class="bestiario-livro"
+      id="bestiarioLivro"
+      tabindex="0"
+      role="region"
+      aria-roledescription="livro"
+      aria-label="Bestiário. Deslize para o lado ou use as setas do teclado para virar a folha."
+    >
       <article class="besta-pagina">
         <div class="besta-imagem">
           <h3 class="besta-nome">Ainda não revelada</h3>
-          <div class="besta-retrato" aria-hidden="true">?</div>
+          <div class="besta-retrato" aria-hidden="true">
+            ?
+          </div>
         </div>
         <div class="besta-descricao">
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
+          <p>
+            Esta folha ainda está em branco. A besta que
+            mora nela espera a hora certa de ser apresentada
+            — quando o escriba a revelar, o nome, a imagem e
+            a descrição dela ocupam esta página do
+            bestiário.
+          </p>
         </div>
-        <span class="besta-folio" aria-hidden="true">— 1 —</span>
+        <span class="besta-folio" aria-hidden="true"
+          >— 1 —</span
+        >
       </article>
       <article class="besta-pagina" hidden>
         <div class="besta-imagem">
           <h3 class="besta-nome">Ainda não revelada</h3>
-          <div class="besta-retrato" aria-hidden="true">?</div>
+          <div class="besta-retrato" aria-hidden="true">
+            ?
+          </div>
         </div>
         <div class="besta-descricao">
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
+          <p>
+            Esta folha ainda está em branco. A besta que
+            mora nela espera a hora certa de ser apresentada
+            — quando o escriba a revelar, o nome, a imagem e
+            a descrição dela ocupam esta página do
+            bestiário.
+          </p>
         </div>
-        <span class="besta-folio" aria-hidden="true">— 2 —</span>
+        <span class="besta-folio" aria-hidden="true"
+          >— 2 —</span
+        >
       </article>
       <article class="besta-pagina" hidden>
         <div class="besta-imagem">
           <h3 class="besta-nome">Ainda não revelada</h3>
-          <div class="besta-retrato" aria-hidden="true">?</div>
+          <div class="besta-retrato" aria-hidden="true">
+            ?
+          </div>
         </div>
         <div class="besta-descricao">
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
+          <p>
+            Esta folha ainda está em branco. A besta que
+            mora nela espera a hora certa de ser apresentada
+            — quando o escriba a revelar, o nome, a imagem e
+            a descrição dela ocupam esta página do
+            bestiário.
+          </p>
         </div>
-        <span class="besta-folio" aria-hidden="true">— 3 —</span>
+        <span class="besta-folio" aria-hidden="true"
+          >— 3 —</span
+        >
       </article>
       <article class="besta-pagina" hidden>
         <div class="besta-imagem">
           <h3 class="besta-nome">Ainda não revelada</h3>
-          <div class="besta-retrato" aria-hidden="true">?</div>
+          <div class="besta-retrato" aria-hidden="true">
+            ?
+          </div>
         </div>
         <div class="besta-descricao">
-          <p>Esta folha ainda está em branco. A besta que mora nela espera a hora certa de ser apresentada — quando o escriba a revelar, o nome, a imagem e a descrição dela ocupam esta página do bestiário.</p>
+          <p>
+            Esta folha ainda está em branco. A besta que
+            mora nela espera a hora certa de ser apresentada
+            — quando o escriba a revelar, o nome, a imagem e
+            a descrição dela ocupam esta página do
+            bestiário.
+          </p>
         </div>
-        <span class="besta-folio" aria-hidden="true">— 4 —</span>
+        <span class="besta-folio" aria-hidden="true"
+          >— 4 —</span
+        >
       </article>
     </div>
     <div class="bestiario-controles">
-      <button type="button" class="bestiario-botao" id="bestaAnterior">‹ Folha anterior</button>
-      <button type="button" class="bestiario-busca-botao" id="bestaBuscar" aria-label="Buscar besta no bestiário">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="bestaAnterior"
+      >
+        ‹ Folha anterior
       </button>
-      <span class="bestiario-indicador" id="bestaIndicador" aria-live="polite">Folha 1 de 4</span>
-      <button type="button" class="bestiario-botao" id="bestaProxima">Virar a folha ›</button>
+      <button
+        type="button"
+        class="bestiario-busca-botao"
+        id="bestaBuscar"
+        aria-label="Buscar besta no bestiário"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 L21 21" />
+        </svg>
+      </button>
+      <span
+        class="bestiario-indicador"
+        id="bestaIndicador"
+        aria-live="polite"
+        >Folha 1 de 4</span
+      >
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="bestaProxima"
+      >
+        Virar a folha ›
+      </button>
     </div>
 
-    <dialog class="busca-popup" id="buscaPopup" aria-labelledby="buscaTitulo">
+    <dialog
+      class="busca-popup"
+      id="buscaPopup"
+      aria-labelledby="buscaTitulo"
+    >
       <div class="busca-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
         <h3 id="buscaTitulo">Buscar no bestiário</h3>
-        <input type="search" class="busca-campo" id="buscaCampo" placeholder="nome da besta…" autocomplete="off" aria-label="Nome da besta" />
+        <input
+          type="search"
+          class="busca-campo"
+          id="buscaCampo"
+          placeholder="nome da besta…"
+          autocomplete="off"
+          aria-label="Nome da besta"
+        />
         <ul class="busca-lista" id="buscaLista"></ul>
-        <p class="busca-vazia-bestiario" id="buscaVazia" hidden>Nenhuma besta com esse nome… ainda.</p>
-        <button type="button" class="ficha-fechar" id="buscaFechar">Fechar</button>
+        <p
+          class="busca-vazia-bestiario"
+          id="buscaVazia"
+          hidden
+        >
+          Nenhuma besta com esse nome… ainda.
+        </p>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="buscaFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
-    <dialog class="ficha-popup" id="fichaPopup" aria-labelledby="fichaNome">
+    <dialog
+      class="ficha-popup"
+      id="fichaPopup"
+      aria-labelledby="fichaNome"
+    >
       <div class="ficha-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
         <div class="ficha-cabecalho">
           <img id="fichaImagem" alt="" />
           <div>
             <h3 id="fichaNome"></h3>
             <p class="ficha-classe" id="fichaClasse"></p>
-            <span class="ficha-perigo" id="fichaPerigo"></span>
+            <span
+              class="ficha-perigo"
+              id="fichaPerigo"
+            ></span>
           </div>
         </div>
         <dl class="ficha-campos" id="fichaCampos"></dl>
@@ -1399,145 +1686,452 @@
           <p id="fichaSinais"></p>
         </div>
         <p class="ficha-nota" id="fichaNota"></p>
-        <button type="button" class="ficha-fechar" id="fichaFechar">Fechar a ficha</button>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="fichaFechar"
+        >
+          Fechar a ficha
+        </button>
       </div>
     </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
     <hr />
-    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <svg viewBox="0 0 40 40" focusable="false">
+      <path
+        d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8"
+      />
+    </svg>
     <hr />
   </div>
 
   <!-- ===== Personagens: cartas colecionáveis ===== -->
-  <section class="livro-secao" id="secao-personagens" aria-labelledby="secao-personagens-titulo">
-    <h2 id="secao-personagens-titulo">Personagens e Objetos</h2>
+  <section
+    class="livro-secao"
+    id="secao-personagens"
+    aria-labelledby="secao-personagens-titulo"
+  >
+    <h2 id="secao-personagens-titulo">
+      Personagens e Objetos
+    </h2>
     <p class="secao-descricao">
-      Quem habita este universo — e os objetos mágicos e armas que o
-      acompanham — carta a carta. Deslize ou use os botões para passar
-      as cartas e toque em "Saber mais" para abrir a ficha completa.
+      Quem habita este universo — e os objetos mágicos e
+      armas que o acompanham — carta a carta. Deslize ou use
+      os botões para passar as cartas e toque em "Saber
+      mais" para abrir a ficha completa.
     </p>
 
-    <div class="cartas-janela" id="cartasJanela" tabindex="0" role="region" aria-roledescription="carrossel de cartas" aria-label="Cartas de personagens e objetos. Deslize para o lado ou use as setas do teclado.">
+    <div
+      class="cartas-janela"
+      id="cartasJanela"
+      tabindex="0"
+      role="region"
+      aria-roledescription="carrossel de cartas"
+      aria-label="Cartas de personagens e objetos. Deslize para o lado ou use as setas do teclado."
+    >
       <div class="cartas-trilho" id="cartasTrilho"></div>
     </div>
     <div class="cartas-controles">
-      <button type="button" class="bestiario-botao" id="cartaAnterior">‹ Carta anterior</button>
-      <button type="button" class="bestiario-busca-botao" id="personagemBuscar" aria-label="Buscar personagem">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="cartaAnterior"
+      >
+        ‹ Carta anterior
       </button>
-      <span class="bestiario-indicador" id="cartaIndicador" aria-live="polite"></span>
-      <button type="button" class="bestiario-botao" id="cartaProxima">Próxima carta ›</button>
+      <button
+        type="button"
+        class="bestiario-busca-botao"
+        id="personagemBuscar"
+        aria-label="Buscar personagem"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 L21 21" />
+        </svg>
+      </button>
+      <span
+        class="bestiario-indicador"
+        id="cartaIndicador"
+        aria-live="polite"
+      ></span>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="cartaProxima"
+      >
+        Próxima carta ›
+      </button>
     </div>
 
-    <dialog class="busca-popup" id="buscaPersonagemPopup" aria-labelledby="buscaPersonagemTitulo">
+    <dialog
+      class="busca-popup"
+      id="buscaPersonagemPopup"
+      aria-labelledby="buscaPersonagemTitulo"
+    >
       <div class="busca-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
-        <h3 id="buscaPersonagemTitulo">Buscar personagem ou objeto</h3>
-        <input type="search" class="busca-campo" id="buscaPersonagemCampo" placeholder="nome do personagem…" autocomplete="off" aria-label="Nome do personagem" />
-        <div class="busca-filtros" id="buscaPersonagemFiltros" role="group" aria-label="Filtrar por personagens ou objetos"></div>
-        <ul class="busca-lista" id="buscaPersonagemLista"></ul>
-        <p class="busca-vazia-bestiario" id="buscaPersonagemVazia" hidden>Nenhum personagem com esse nome… ainda.</p>
-        <button type="button" class="ficha-fechar" id="buscaPersonagemFechar">Fechar</button>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
+        <h3 id="buscaPersonagemTitulo">
+          Buscar personagem ou objeto
+        </h3>
+        <input
+          type="search"
+          class="busca-campo"
+          id="buscaPersonagemCampo"
+          placeholder="nome do personagem…"
+          autocomplete="off"
+          aria-label="Nome do personagem"
+        />
+        <div
+          class="busca-filtros"
+          id="buscaPersonagemFiltros"
+          role="group"
+          aria-label="Filtrar por personagens ou objetos"
+        ></div>
+        <ul
+          class="busca-lista"
+          id="buscaPersonagemLista"
+        ></ul>
+        <p
+          class="busca-vazia-bestiario"
+          id="buscaPersonagemVazia"
+          hidden
+        >
+          Nenhum personagem com esse nome… ainda.
+        </p>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="buscaPersonagemFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
     <hr />
-    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <svg viewBox="0 0 40 40" focusable="false">
+      <path
+        d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8"
+      />
+    </svg>
     <hr />
   </div>
 
   <!-- ===== Extensão: roleta de textos curtos do universo ===== -->
-  <section class="livro-secao" id="secao-extensao" aria-labelledby="secao-extensao-titulo">
+  <section
+    class="livro-secao"
+    id="secao-extensao"
+    aria-labelledby="secao-extensao-titulo"
+  >
     <h2 id="secao-extensao-titulo">Extensão</h2>
     <p class="secao-descricao">
-      Pedaços curtos do universo: cartas, notas, lendas, contos,
-      poesias, profecias, receitas, músicas, páginas de grimório e as línguas do mundo. Gire a roleta e toque
-      num texto para ler por inteiro.
+      Pedaços curtos do universo: cartas, notas, lendas,
+      contos, poesias, profecias, receitas, músicas, páginas
+      de grimório e as línguas do mundo. Gire a roleta e
+      toque num texto para ler por inteiro.
     </p>
 
-    <div class="roleta-janela" id="roletaJanela" tabindex="0" role="region" aria-roledescription="roleta de textos" aria-label="Roleta de textos da Extensão. Deslize para cima ou para baixo, ou use as setas do teclado.">
+    <div
+      class="roleta-janela"
+      id="roletaJanela"
+      tabindex="0"
+      role="region"
+      aria-roledescription="roleta de textos"
+      aria-label="Roleta de textos da Extensão. Deslize para cima ou para baixo, ou use as setas do teclado."
+    >
       <div class="roleta-trilho" id="roletaTrilho"></div>
+      <div class="pass">
+        <div>
+          <span></span>
+        </div>
+      </div>
     </div>
     <div class="roleta-controles">
-      <button type="button" class="bestiario-botao" id="extensaoAnterior">↑ Anterior</button>
-      <button type="button" class="bestiario-busca-botao" id="extensaoBuscar" aria-label="Buscar na Extensão">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="extensaoAnterior"
+      >
+        ↑ Anterior
       </button>
-      <span class="bestiario-indicador" id="extensaoIndicador" aria-live="polite"></span>
-      <button type="button" class="bestiario-botao" id="extensaoProximo">Próximo ↓</button>
+      <button
+        type="button"
+        class="bestiario-busca-botao"
+        id="extensaoBuscar"
+        aria-label="Buscar na Extensão"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 L21 21" />
+        </svg>
+      </button>
+      <span
+        class="bestiario-indicador"
+        id="extensaoIndicador"
+        aria-live="polite"
+      ></span>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="extensaoProximo"
+      >
+        Próximo ↓
+      </button>
     </div>
 
-    <dialog class="busca-popup" id="buscaExtensaoPopup" aria-labelledby="buscaExtensaoTitulo">
+    <dialog
+      class="busca-popup"
+      id="buscaExtensaoPopup"
+      aria-labelledby="buscaExtensaoTitulo"
+    >
       <div class="busca-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
         <h3 id="buscaExtensaoTitulo">Buscar na Extensão</h3>
-        <input type="search" class="busca-campo" id="buscaExtensaoCampo" placeholder="título do texto…" autocomplete="off" aria-label="Título do texto" />
-        <div class="busca-filtros" id="buscaExtensaoFiltros" role="group" aria-label="Filtrar por tipo de texto"></div>
-        <ul class="busca-lista" id="buscaExtensaoLista"></ul>
-        <p class="busca-vazia-bestiario" id="buscaExtensaoVazia" hidden>Nenhum texto com esse nome… ainda.</p>
-        <button type="button" class="ficha-fechar" id="buscaExtensaoFechar">Fechar</button>
+        <input
+          type="search"
+          class="busca-campo"
+          id="buscaExtensaoCampo"
+          placeholder="título do texto…"
+          autocomplete="off"
+          aria-label="Título do texto"
+        />
+        <div
+          class="busca-filtros"
+          id="buscaExtensaoFiltros"
+          role="group"
+          aria-label="Filtrar por tipo de texto"
+        ></div>
+        <ul
+          class="busca-lista"
+          id="buscaExtensaoLista"
+        ></ul>
+        <p
+          class="busca-vazia-bestiario"
+          id="buscaExtensaoVazia"
+          hidden
+        >
+          Nenhum texto com esse nome… ainda.
+        </p>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="buscaExtensaoFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
 
-    <dialog class="extensao-popup" id="extensaoPopup" aria-labelledby="extensaoPopupTitulo">
+    <dialog
+      class="extensao-popup"
+      id="extensaoPopup"
+      aria-labelledby="extensaoPopupTitulo"
+    >
       <div class="extensao-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
-        <span class="roleta-tipo" id="extensaoPopupTipo"></span>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
+        <span
+          class="roleta-tipo"
+          id="extensaoPopupTipo"
+        ></span>
         <h3 id="extensaoPopupTitulo"></h3>
-        <p class="extensao-texto" id="extensaoPopupTexto"></p>
-        <button type="button" class="ficha-fechar" id="extensaoPopupFechar">Fechar</button>
+        <p
+          class="extensao-texto"
+          id="extensaoPopupTexto"
+        ></p>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="extensaoPopupFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
   </section>
 
   <div class="livro-divisor" aria-hidden="true">
     <hr />
-    <svg viewBox="0 0 40 40" focusable="false"><path d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8" /></svg>
+    <svg viewBox="0 0 40 40" focusable="false">
+      <path
+        d="M20.0 20.0 L20.4 20.2 L20.4 20.8 L19.9 21.4 L18.9 21.5 L17.9 20.9 L17.2 19.6 L17.4 18.0 L18.7 16.5 L20.8 15.9 L23.1 16.5 L24.9 18.5 L25.4 21.4 L24.2 24.3 L21.5 26.4 L17.8 26.7 L14.3 24.9 L12.2 21.3 L12.2 16.9 L14.6 12.9 L19.0 10.7 L24.2 11.1 L28.6 14.3 L30.7 19.6 L29.8 25.4 L25.8 30.1 L19.7 32.1 L13.2 30.6 L8.3 25.8 L6.5 18.9 L8.7 11.8"
+      />
+    </svg>
     <hr />
   </div>
 
   <!-- ===== Artes: galeria de mapas, ilustrações e registros ===== -->
-  <section class="livro-secao secao-artes-final" id="secao-artes" aria-labelledby="secao-artes-titulo">
+  <section
+    class="livro-secao secao-artes-final"
+    id="secao-artes"
+    aria-labelledby="secao-artes-titulo"
+  >
     <h2 id="secao-artes-titulo">Artes</h2>
     <p class="secao-descricao">
-      Mapas das regiões, ilustrações que vão para o livro e registros do
-      universo — como uma língua antiga escrita na parede. Toque numa
-      foto para ver de perto.
+      Mapas das regiões, ilustrações que vão para o livro e
+      registros do universo — como uma língua antiga escrita
+      na parede. Toque numa foto para ver de perto.
     </p>
 
-    <div class="galeria-janela" id="galeriaJanela"><div class="galeria" id="galeriaArtes"></div></div>
+    <div class="galeria-janela" id="galeriaJanela">
+      <div class="galeria" id="galeriaArtes"></div>
+    </div>
     <div class="galeria-controles">
-      <button type="button" class="bestiario-botao" id="artesAnterior">‹ Voltar</button>
-      <button type="button" class="bestiario-busca-botao" id="artesBuscar" aria-label="Buscar nas Artes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="artesAnterior"
+      >
+        ‹ Voltar
       </button>
-      <span class="bestiario-indicador" id="artesIndicador" aria-live="polite"></span>
-      <button type="button" class="bestiario-botao" id="artesProxima">Passar ›</button>
+      <button
+        type="button"
+        class="bestiario-busca-botao"
+        id="artesBuscar"
+        aria-label="Buscar nas Artes"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 L21 21" />
+        </svg>
+      </button>
+      <span
+        class="bestiario-indicador"
+        id="artesIndicador"
+        aria-live="polite"
+      ></span>
+      <button
+        type="button"
+        class="bestiario-botao"
+        id="artesProxima"
+      >
+        Passar ›
+      </button>
     </div>
 
-    <dialog class="busca-popup" id="buscaArtesPopup" aria-labelledby="buscaArtesTitulo">
+    <dialog
+      class="busca-popup"
+      id="buscaArtesPopup"
+      aria-labelledby="buscaArtesTitulo"
+    >
       <div class="busca-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
         <h3 id="buscaArtesTitulo">Buscar nas Artes</h3>
-        <input type="search" class="busca-campo" id="buscaArtesCampo" placeholder="título da foto…" autocomplete="off" aria-label="Título da foto" />
-        <div class="busca-filtros" id="buscaArtesFiltros" role="group" aria-label="Filtrar por mapa, ilustração ou registro"></div>
+        <input
+          type="search"
+          class="busca-campo"
+          id="buscaArtesCampo"
+          placeholder="título da foto…"
+          autocomplete="off"
+          aria-label="Título da foto"
+        />
+        <div
+          class="busca-filtros"
+          id="buscaArtesFiltros"
+          role="group"
+          aria-label="Filtrar por mapa, ilustração ou registro"
+        ></div>
         <ul class="busca-lista" id="buscaArtesLista"></ul>
-        <p class="busca-vazia-bestiario" id="buscaArtesVazia" hidden>Nenhuma arte com esse nome… ainda.</p>
-        <button type="button" class="ficha-fechar" id="buscaArtesFechar">Fechar</button>
+        <p
+          class="busca-vazia-bestiario"
+          id="buscaArtesVazia"
+          hidden
+        >
+          Nenhuma arte com esse nome… ainda.
+        </p>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="buscaArtesFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
 
-    <dialog class="arte-popup" id="artePopup" aria-labelledby="artePopupTitulo">
+    <dialog
+      class="arte-popup"
+      id="artePopup"
+      aria-labelledby="artePopupTitulo"
+    >
       <div class="arte-conteudo">
-        <button type="button" class="popup-x" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">✕</button>
-        <span class="galeria-tipo" id="artePopupTipo"></span>
+        <button
+          type="button"
+          class="popup-x"
+          aria-label="Fechar"
+          onclick="this.closest(\'dialog\').close()"
+        >
+          ✕
+        </button>
+        <span
+          class="galeria-tipo"
+          id="artePopupTipo"
+        ></span>
         <h3 id="artePopupTitulo"></h3>
         <img id="artePopupImagem" alt="" />
-        <button type="button" class="ficha-fechar" id="artePopupFechar">Fechar</button>
+        <button
+          type="button"
+          class="ficha-fechar"
+          id="artePopupFechar"
+        >
+          Fechar
+        </button>
       </div>
     </dialog>
   </section>
@@ -1567,11 +2161,19 @@
     /* Bestiário: livro aberto, virar a folha muda a besta.
        As folhas em branco do HTML são a reserva: se houver bestas
        publicadas em /constant/bestiario.json, elas ocupam o livro. */
-    let bestas = Array.from(pagina.querySelectorAll('.besta-pagina'))
-    const bestaIndicador = document.getElementById('bestaIndicador')
-    const bestaAnterior = document.getElementById('bestaAnterior')
-    const bestaProxima = document.getElementById('bestaProxima')
-    const bestiarioLivro = document.getElementById('bestiarioLivro')
+    let bestas = Array.from(
+      pagina.querySelectorAll('.besta-pagina')
+    )
+    const bestaIndicador = document.getElementById(
+      'bestaIndicador'
+    )
+    const bestaAnterior =
+      document.getElementById('bestaAnterior')
+    const bestaProxima =
+      document.getElementById('bestaProxima')
+    const bestiarioLivro = document.getElementById(
+      'bestiarioLivro'
+    )
     const semMovimento = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     )
@@ -1581,7 +2183,8 @@
 
     function aplicarBesta(indice) {
       bestaAtual =
-        ((indice % bestas.length) + bestas.length) % bestas.length
+        ((indice % bestas.length) + bestas.length) %
+        bestas.length
       bestas.forEach((besta, i) => {
         besta.hidden = i !== bestaAtual
       })
@@ -1593,21 +2196,28 @@
 
     function clonarMetade(besta, seletor) {
       const metade = besta.querySelector(seletor)
-      return metade ? metade.cloneNode(true) : document.createElement('div')
+      return metade
+        ? metade.cloneNode(true)
+        : document.createElement('div')
     }
 
     function clonarPaginaInteira(besta) {
       const paginaInteira = document.createElement('div')
       paginaInteira.className = 'folha-pagina-inteira'
-      paginaInteira.appendChild(clonarMetade(besta, '.besta-imagem'))
-      paginaInteira.appendChild(clonarMetade(besta, '.besta-descricao'))
+      paginaInteira.appendChild(
+        clonarMetade(besta, '.besta-imagem')
+      )
+      paginaInteira.appendChild(
+        clonarMetade(besta, '.besta-descricao')
+      )
       return paginaInteira
     }
 
     function mostrarBesta(indice, direcao) {
       if (!bestas.length || virandoFolha) return
       const destino =
-        ((indice % bestas.length) + bestas.length) % bestas.length
+        ((indice % bestas.length) + bestas.length) %
+        bestas.length
       if (!direcao || destino === bestaAtual) {
         aplicarBesta(destino)
         return
@@ -1616,11 +2226,16 @@
       bestiarioLivro.setAttribute('aria-busy', 'true')
       const atual = bestas[bestaAtual]
       const proxima = bestas[destino]
-      const celular = window.matchMedia('(max-width: 640px)').matches
+      const celular = window.matchMedia(
+        '(max-width: 640px)'
+      ).matches
 
       /* Altura travada durante o giro: a folha não encolhe nem pula */
       proxima.hidden = false
-      const alturaFolha = Math.max(atual.offsetHeight, proxima.offsetHeight)
+      const alturaFolha = Math.max(
+        atual.offsetHeight,
+        proxima.offsetHeight
+      )
       bestiarioLivro.style.minHeight =
         alturaFolha + (celular ? 24 : 32) + 'px'
 
@@ -1638,11 +2253,19 @@
         base.className = 'besta-pagina'
         base.setAttribute('aria-hidden', 'true')
         if (direcao > 0) {
-          base.appendChild(clonarMetade(atual, '.besta-imagem'))
-          base.appendChild(clonarMetade(proxima, '.besta-descricao'))
+          base.appendChild(
+            clonarMetade(atual, '.besta-imagem')
+          )
+          base.appendChild(
+            clonarMetade(proxima, '.besta-descricao')
+          )
         } else {
-          base.appendChild(clonarMetade(proxima, '.besta-imagem'))
-          base.appendChild(clonarMetade(atual, '.besta-descricao'))
+          base.appendChild(
+            clonarMetade(proxima, '.besta-imagem')
+          )
+          base.appendChild(
+            clonarMetade(atual, '.besta-descricao')
+          )
         }
         const folio = atual.querySelector('.besta-folio')
         if (folio) base.appendChild(folio.cloneNode(true))
@@ -1655,7 +2278,8 @@
       /* A folha que gira carrega o conteúdo real dos dois lados */
       const folha = document.createElement('div')
       folha.className =
-        'folha-virando ' + (direcao > 0 ? 'para-frente' : 'para-tras')
+        'folha-virando ' +
+        (direcao > 0 ? 'para-frente' : 'para-tras')
       folha.setAttribute('aria-hidden', 'true')
       const frente = document.createElement('div')
       frente.className = 'folha-face folha-frente'
@@ -1665,11 +2289,19 @@
         frente.appendChild(clonarPaginaInteira(atual))
         verso.appendChild(clonarPaginaInteira(proxima))
       } else if (direcao > 0) {
-        frente.appendChild(clonarMetade(atual, '.besta-descricao'))
-        verso.appendChild(clonarMetade(proxima, '.besta-imagem'))
+        frente.appendChild(
+          clonarMetade(atual, '.besta-descricao')
+        )
+        verso.appendChild(
+          clonarMetade(proxima, '.besta-imagem')
+        )
       } else {
-        frente.appendChild(clonarMetade(atual, '.besta-imagem'))
-        verso.appendChild(clonarMetade(proxima, '.besta-descricao'))
+        frente.appendChild(
+          clonarMetade(atual, '.besta-imagem')
+        )
+        verso.appendChild(
+          clonarMetade(proxima, '.besta-descricao')
+        )
       }
       folha.appendChild(frente)
       folha.appendChild(verso)
@@ -1692,7 +2324,10 @@
         virandoFolha = false
         aplicarBesta(destino)
       }
-      folha.addEventListener('animationend', concluirFolhear)
+      folha.addEventListener(
+        'animationend',
+        concluirFolhear
+      )
       window.setTimeout(concluirFolhear, 950)
     }
 
@@ -1748,15 +2383,23 @@
     function abrirFicha(besta) {
       if (!fichaPopup || !besta.ficha) return
       const ficha = besta.ficha
-      document.getElementById('fichaNome').textContent = besta.nome
-      document.getElementById('fichaClasse').textContent = ficha.classe || ''
+      document.getElementById('fichaNome').textContent =
+        besta.nome
+      document.getElementById('fichaClasse').textContent =
+        ficha.classe || ''
       const perigo = document.getElementById('fichaPerigo')
-      perigo.textContent = ficha.perigo ? (ficha.perigo.startsWith('Poder') ? ficha.perigo : 'Perigo: ' + ficha.perigo) : ''
+      perigo.textContent = ficha.perigo
+        ? ficha.perigo.startsWith('Poder')
+          ? ficha.perigo
+          : 'Perigo: ' + ficha.perigo
+        : ''
       perigo.hidden = !ficha.perigo
       const imagem = document.getElementById('fichaImagem')
       if (
         typeof besta.imagem === 'string' &&
-        /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+        /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
+          besta.imagem
+        )
       ) {
         imagem.src = besta.imagem
         imagem.alt = besta.nome
@@ -1787,10 +2430,13 @@
         lista.appendChild(div)
       })
       const habilidades = Array.isArray(ficha.habilidades)
-        ? ficha.habilidades.filter((h) => typeof h === 'string' && h.trim())
+        ? ficha.habilidades.filter(
+            (h) => typeof h === 'string' && h.trim()
+          )
         : []
-      document.getElementById('fichaHabilidadesBloco').hidden =
-        !habilidades.length
+      document.getElementById(
+        'fichaHabilidadesBloco'
+      ).hidden = !habilidades.length
       const ul = document.getElementById('fichaHabilidades')
       ul.replaceChildren()
       habilidades.forEach((habilidade) => {
@@ -1798,11 +2444,14 @@
         li.textContent = habilidade
         ul.appendChild(li)
       })
-      document.getElementById('fichaFraquezaBloco').hidden = !ficha.fraqueza
+      document.getElementById('fichaFraquezaBloco').hidden =
+        !ficha.fraqueza
       document.getElementById('fichaFraqueza').textContent =
         ficha.fraqueza || ''
-      document.getElementById('fichaSinaisBloco').hidden = !ficha.sinais
-      document.getElementById('fichaSinais').textContent = ficha.sinais || ''
+      document.getElementById('fichaSinaisBloco').hidden =
+        !ficha.sinais
+      document.getElementById('fichaSinais').textContent =
+        ficha.sinais || ''
       const nota = document.getElementById('fichaNota')
       nota.hidden = !ficha.nota
       nota.textContent = ficha.nota
@@ -1823,7 +2472,6 @@
       })
     }
 
-
     /* Busca do bestiário: lupa abre popup com campo e lista de bestas;
        tocar numa besta troca para o popup da ficha completa dela */
     const buscaPopup = document.getElementById('buscaPopup')
@@ -1834,7 +2482,8 @@
     function montarListaBusca(termo) {
       const filtro = normalizar(termo)
       const encontradas = dadosBestas.filter(
-        (besta) => !filtro || normalizar(besta.nome).includes(filtro)
+        (besta) =>
+          !filtro || normalizar(besta.nome).includes(filtro)
       )
       buscaLista.replaceChildren()
       encontradas.forEach((besta) => {
@@ -1848,7 +2497,9 @@
         )
         if (
           typeof besta.imagem === 'string' &&
-          /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(besta.imagem)
+          /^\/constant\/(bestiario|personagens)\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
+            besta.imagem
+          )
         ) {
           const foto = document.createElement('img')
           foto.src = besta.imagem
@@ -1928,7 +2579,10 @@
       const ladoDescricao = document.createElement('div')
       ladoDescricao.className = 'besta-descricao'
       const descricao = document.createElement('p')
-      descricao.textContent = limitarDescricao(besta.descricao, 230)
+      descricao.textContent = limitarDescricao(
+        besta.descricao,
+        230
+      )
       ladoDescricao.appendChild(descricao)
       if (besta.ficha && typeof besta.ficha === 'object') {
         const saberMais = document.createElement('button')
@@ -1937,9 +2591,13 @@
         saberMais.textContent = 'Saber mais'
         saberMais.setAttribute(
           'aria-label',
-          'Saber mais sobre ' + besta.nome + ': abrir a ficha completa'
+          'Saber mais sobre ' +
+            besta.nome +
+            ': abrir a ficha completa'
         )
-        saberMais.addEventListener('click', () => abrirFicha(besta))
+        saberMais.addEventListener('click', () =>
+          abrirFicha(besta)
+        )
         ladoDescricao.appendChild(saberMais)
       }
       folha.appendChild(ladoDescricao)
@@ -1954,7 +2612,9 @@
     }
 
     fetch('/constant/bestiario.json', { cache: 'no-cache' })
-      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((resposta) =>
+        resposta.ok ? resposta.json() : null
+      )
       .then((publicadas) => {
         if (!Array.isArray(publicadas)) return
         const validas = publicadas.filter(
@@ -1982,11 +2642,15 @@
         /* Sem JSON ou com erro, ficam as folhas em branco. */
       })
 
-/* Personagens: cartas colecionáveis em carrossel, carta do meio
+    /* Personagens: cartas colecionáveis em carrossel, carta do meio
        em destaque e as vizinhas aparecendo nas laterais */
-    const cartasTrilho = document.getElementById('cartasTrilho')
-    const cartasJanela = document.getElementById('cartasJanela')
-    const cartaIndicador = document.getElementById('cartaIndicador')
+    const cartasTrilho =
+      document.getElementById('cartasTrilho')
+    const cartasJanela =
+      document.getElementById('cartasJanela')
+    const cartaIndicador = document.getElementById(
+      'cartaIndicador'
+    )
     let dadosPersonagens = []
     let cartaAtual = 0
     let posicaoCarta = 0
@@ -1994,9 +2658,14 @@
     function nivelDaCarta(personagem) {
       const poder =
         personagem.ficha && personagem.ficha.perigo
-          ? parseInt(personagem.ficha.perigo.replace(/\D/g, ''), 10)
+          ? parseInt(
+              personagem.ficha.perigo.replace(/\D/g, ''),
+              10
+            )
           : 0
-      return '✦'.repeat(Math.min(Math.max(poder || 0, 0), 5))
+      return '✦'.repeat(
+        Math.min(Math.max(poder || 0, 0), 5)
+      )
     }
 
     function criarCarta(personagem, indice) {
@@ -2021,7 +2690,9 @@
       caixaImagem.className = 'carta-imagem'
       if (
         typeof personagem.imagem === 'string' &&
-        /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(personagem.imagem)
+        /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
+          personagem.imagem
+        )
       ) {
         const imagem = document.createElement('img')
         imagem.src = personagem.imagem
@@ -2033,7 +2704,10 @@
       const caixaDescricao = document.createElement('div')
       caixaDescricao.className = 'carta-descricao'
       const descricao = document.createElement('p')
-      descricao.textContent = limitarDescricao(personagem.descricao, 110)
+      descricao.textContent = limitarDescricao(
+        personagem.descricao,
+        110
+      )
       caixaDescricao.appendChild(descricao)
       carta.appendChild(caixaDescricao)
       if (personagem.ficha) {
@@ -2043,7 +2717,9 @@
         saberMais.textContent = 'Saber mais'
         saberMais.setAttribute(
           'aria-label',
-          'Saber mais sobre ' + personagem.nome + ': abrir a ficha completa'
+          'Saber mais sobre ' +
+            personagem.nome +
+            ': abrir a ficha completa'
         )
         saberMais.addEventListener('click', (evento) => {
           evento.stopPropagation()
@@ -2067,7 +2743,9 @@
       cartas.forEach((carta, i) =>
         carta.classList.toggle('ativa', i === posicaoCarta)
       )
-      const larguraCarta = cartas[0] ? cartas[0].offsetWidth : 300
+      const larguraCarta = cartas[0]
+        ? cartas[0].offsetWidth
+        : 300
       const deslocamento =
         cartasJanela.clientWidth / 2 -
         larguraCarta / 2 -
@@ -2082,7 +2760,10 @@
         cartasTrilho.style.transition = ''
       }
       cartaIndicador.textContent =
-        'Carta ' + (cartaAtual + 1) + ' de ' + dadosPersonagens.length
+        'Carta ' +
+        (cartaAtual + 1) +
+        ' de ' +
+        dadosPersonagens.length
     }
 
     function mostrarCarta(indice) {
@@ -2100,7 +2781,10 @@
       cartaAtual = ((posicaoCarta % total) + total) % total
       posicionarTrilho(false)
       window.setTimeout(() => {
-        if (posicaoCarta >= total * 2 || posicaoCarta < total) {
+        if (
+          posicaoCarta >= total * 2 ||
+          posicaoCarta < total
+        ) {
           posicaoCarta = total + cartaAtual
           posicionarTrilho(true)
         }
@@ -2143,7 +2827,9 @@
       },
       { passive: true }
     )
-    window.addEventListener('resize', () => posicionarTrilho(true))
+    window.addEventListener('resize', () =>
+      posicionarTrilho(true)
+    )
 
     /* Busca de personagens: mesma ideia da lupa do bestiário */
     const buscaPersonagemPopup = document.getElementById(
@@ -2160,7 +2846,9 @@
     )
     let filtroCategoriaCarta = ''
     function montarFiltrosPersonagens() {
-      const caixa = document.getElementById('buscaPersonagemFiltros')
+      const caixa = document.getElementById(
+        'buscaPersonagemFiltros'
+      )
       caixa.replaceChildren()
       ;['', 'Personagem', 'Objeto'].forEach((categoria) => {
         const chip = document.createElement('button')
@@ -2174,7 +2862,9 @@
               : 'Todos'
         chip.setAttribute(
           'aria-pressed',
-          filtroCategoriaCarta === categoria ? 'true' : 'false'
+          filtroCategoriaCarta === categoria
+            ? 'true'
+            : 'false'
         )
         chip.addEventListener('click', () => {
           filtroCategoriaCarta =
@@ -2194,7 +2884,8 @@
           (!filtroCategoriaCarta ||
             (personagem.categoria || 'Personagem') ===
               filtroCategoriaCarta) &&
-          (!filtro || normalizar(personagem.nome).includes(filtro))
+          (!filtro ||
+            normalizar(personagem.nome).includes(filtro))
       )
       buscaPersonagemLista.replaceChildren()
       encontrados.forEach((personagem) => {
@@ -2204,7 +2895,9 @@
         item.className = 'busca-item'
         if (
           typeof personagem.imagem === 'string' &&
-          /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(personagem.imagem)
+          /^\/constant\/personagens\/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g|svg)$/.test(
+            personagem.imagem
+          )
         ) {
           const foto = document.createElement('img')
           foto.src = personagem.imagem
@@ -2236,7 +2929,10 @@
           filtroCategoriaCarta = ''
           montarFiltrosPersonagens()
           montarListaPersonagens('')
-          if (typeof buscaPersonagemPopup.showModal === 'function') {
+          if (
+            typeof buscaPersonagemPopup.showModal ===
+            'function'
+          ) {
             buscaPersonagemPopup.showModal()
           } else {
             buscaPersonagemPopup.setAttribute('open', '')
@@ -2248,16 +2944,25 @@
       )
       document
         .getElementById('buscaPersonagemFechar')
-        .addEventListener('click', () => buscaPersonagemPopup.close())
-      buscaPersonagemPopup.addEventListener('click', (evento) => {
-        if (evento.target === buscaPersonagemPopup) {
+        .addEventListener('click', () =>
           buscaPersonagemPopup.close()
+        )
+      buscaPersonagemPopup.addEventListener(
+        'click',
+        (evento) => {
+          if (evento.target === buscaPersonagemPopup) {
+            buscaPersonagemPopup.close()
+          }
         }
-      })
+      )
     }
 
-    fetch('/constant/personagens.json', { cache: 'no-cache' })
-      .then((resposta) => (resposta.ok ? resposta.json() : null))
+    fetch('/constant/personagens.json', {
+      cache: 'no-cache',
+    })
+      .then((resposta) =>
+        resposta.ok ? resposta.json() : null
+      )
       .then((publicados) => {
         if (!Array.isArray(publicados)) return
         dadosPersonagens = publicados.filter(
@@ -2283,22 +2988,31 @@
       })
       .catch(() => {})
 
-/* Extensão: roleta vertical em loop de textos curtos */
-    const roletaTrilho = document.getElementById('roletaTrilho')
-    const roletaJanela = document.getElementById('roletaJanela')
-    const extensaoIndicador = document.getElementById('extensaoIndicador')
-    const extensaoPopup = document.getElementById('extensaoPopup')
+    /* Extensão: roleta vertical em loop de textos curtos */
+    const roletaTrilho =
+      document.getElementById('roletaTrilho')
+    const roletaJanela =
+      document.getElementById('roletaJanela')
+    const extensaoIndicador = document.getElementById(
+      'extensaoIndicador'
+    )
+    const extensaoPopup =
+      document.getElementById('extensaoPopup')
     let dadosExtensao = []
     let extensaoAtual = 0
     let posicaoRoleta = 0
     const LIMITE_TRECHO = 110
 
     function abrirExtensao(item) {
-      document.getElementById('extensaoPopupTipo').textContent = item.tipo
-      document.getElementById('extensaoPopupTitulo').textContent =
-        item.titulo
-      document.getElementById('extensaoPopupTexto').textContent =
-        item.conteudo
+      document.getElementById(
+        'extensaoPopupTipo'
+      ).textContent = item.tipo
+      document.getElementById(
+        'extensaoPopupTitulo'
+      ).textContent = item.titulo
+      document.getElementById(
+        'extensaoPopupTexto'
+      ).textContent = item.conteudo
       if (typeof extensaoPopup.showModal === 'function') {
         extensaoPopup.showModal()
       } else {
@@ -2308,9 +3022,12 @@
     if (extensaoPopup) {
       document
         .getElementById('extensaoPopupFechar')
-        .addEventListener('click', () => extensaoPopup.close())
+        .addEventListener('click', () =>
+          extensaoPopup.close()
+        )
       extensaoPopup.addEventListener('click', (evento) => {
-        if (evento.target === extensaoPopup) extensaoPopup.close()
+        if (evento.target === extensaoPopup)
+          extensaoPopup.close()
       })
     }
 
@@ -2326,10 +3043,13 @@
       caixa.appendChild(titulo)
       const trecho = document.createElement('p')
       trecho.className = 'roleta-trecho'
-      const textoLimpo = item.conteudo.replace(/\s+/g, ' ').trim()
+      const textoLimpo = item.conteudo
+        .replace(/\s+/g, ' ')
+        .trim()
       trecho.textContent =
         textoLimpo.length > LIMITE_TRECHO
-          ? textoLimpo.slice(0, LIMITE_TRECHO).trimEnd() + '…'
+          ? textoLimpo.slice(0, LIMITE_TRECHO).trimEnd() +
+            '…'
           : textoLimpo
       caixa.appendChild(trecho)
       caixa.addEventListener('click', () => {
@@ -2347,12 +3067,15 @@
       itens.forEach((item, i) =>
         item.classList.toggle('ativo', i === posicaoRoleta)
       )
-      const alturaItem = itens[0] ? itens[0].offsetHeight : 132
+      const alturaItem = itens[0]
+        ? itens[0].offsetHeight
+        : 132
       const deslocamento =
         roletaJanela.clientHeight / 2 -
         alturaItem / 2 -
         posicaoRoleta * (alturaItem + 18)
-      if (semAnimacao) roletaTrilho.style.transition = 'none'
+      if (semAnimacao)
+        roletaTrilho.style.transition = 'none'
       roletaTrilho.style.transform =
         'translateY(' + deslocamento + 'px)'
       if (semAnimacao) {
@@ -2371,10 +3094,14 @@
       if (!dadosExtensao.length) return
       const total = dadosExtensao.length
       posicaoRoleta += direcao
-      extensaoAtual = ((posicaoRoleta % total) + total) % total
+      extensaoAtual =
+        ((posicaoRoleta % total) + total) % total
       posicionarRoleta(false)
       window.setTimeout(() => {
-        if (posicaoRoleta >= total * 2 || posicaoRoleta < total) {
+        if (
+          posicaoRoleta >= total * 2 ||
+          posicaoRoleta < total
+        ) {
           posicaoRoleta = total + extensaoAtual
           posicionarRoleta(true)
         }
@@ -2394,7 +3121,10 @@
       } else if (evento.key === 'ArrowDown') {
         evento.preventDefault()
         passarRoleta(1)
-      } else if (evento.key === 'Enter' && dadosExtensao.length) {
+      } else if (
+        evento.key === 'Enter' &&
+        dadosExtensao.length
+      ) {
         abrirExtensao(dadosExtensao[extensaoAtual])
       }
     })
@@ -2424,14 +3154,26 @@
     })
 
     /* Busca da Extensão: lupa, lista e popup do conteúdo completo */
-    const buscaExtensaoPopup = document.getElementById('buscaExtensaoPopup')
-    const buscaExtensaoCampo = document.getElementById('buscaExtensaoCampo')
-    const buscaExtensaoLista = document.getElementById('buscaExtensaoLista')
-    const buscaExtensaoVazia = document.getElementById('buscaExtensaoVazia')
+    const buscaExtensaoPopup = document.getElementById(
+      'buscaExtensaoPopup'
+    )
+    const buscaExtensaoCampo = document.getElementById(
+      'buscaExtensaoCampo'
+    )
+    const buscaExtensaoLista = document.getElementById(
+      'buscaExtensaoLista'
+    )
+    const buscaExtensaoVazia = document.getElementById(
+      'buscaExtensaoVazia'
+    )
     let filtroTipoExtensao = ''
     function montarFiltrosExtensao() {
-      const caixa = document.getElementById('buscaExtensaoFiltros')
-      const tipos = [...new Set(dadosExtensao.map((item) => item.tipo))]
+      const caixa = document.getElementById(
+        'buscaExtensaoFiltros'
+      )
+      const tipos = [
+        ...new Set(dadosExtensao.map((item) => item.tipo)),
+      ]
       caixa.replaceChildren()
       ;['', ...tipos].forEach((tipo) => {
         const chip = document.createElement('button')
@@ -2455,8 +3197,10 @@
       const filtro = normalizar(termo)
       const encontrados = dadosExtensao.filter(
         (item) =>
-          (!filtroTipoExtensao || item.tipo === filtroTipoExtensao) &&
-          (!filtro || normalizar(item.titulo).includes(filtro))
+          (!filtroTipoExtensao ||
+            item.tipo === filtroTipoExtensao) &&
+          (!filtro ||
+            normalizar(item.titulo).includes(filtro))
       )
       buscaExtensaoLista.replaceChildren()
       encontrados.forEach((item) => {
@@ -2471,7 +3215,8 @@
         botao.addEventListener('click', () => {
           buscaExtensaoPopup.close()
           extensaoAtual = dadosExtensao.indexOf(item)
-          posicaoRoleta = dadosExtensao.length + extensaoAtual
+          posicaoRoleta =
+            dadosExtensao.length + extensaoAtual
           posicionarRoleta(true)
           abrirExtensao(item)
         })
@@ -2488,7 +3233,10 @@
           filtroTipoExtensao = ''
           montarFiltrosExtensao()
           montarListaExtensao('')
-          if (typeof buscaExtensaoPopup.showModal === 'function') {
+          if (
+            typeof buscaExtensaoPopup.showModal ===
+            'function'
+          ) {
             buscaExtensaoPopup.showModal()
           } else {
             buscaExtensaoPopup.setAttribute('open', '')
@@ -2500,16 +3248,23 @@
       )
       document
         .getElementById('buscaExtensaoFechar')
-        .addEventListener('click', () => buscaExtensaoPopup.close())
-      buscaExtensaoPopup.addEventListener('click', (evento) => {
-        if (evento.target === buscaExtensaoPopup) {
+        .addEventListener('click', () =>
           buscaExtensaoPopup.close()
+        )
+      buscaExtensaoPopup.addEventListener(
+        'click',
+        (evento) => {
+          if (evento.target === buscaExtensaoPopup) {
+            buscaExtensaoPopup.close()
+          }
         }
-      })
+      )
     }
 
     fetch('/constant/extensao.json', { cache: 'no-cache' })
-      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((resposta) =>
+        resposta.ok ? resposta.json() : null
+      )
       .then((publicados) => {
         if (!Array.isArray(publicados)) return
         dadosExtensao = publicados.filter(
@@ -2522,7 +3277,10 @@
         )
         const copias = [0, 1, 2].flatMap((copia) =>
           dadosExtensao.map((item, indice) =>
-            criarItemRoleta(item, copia * dadosExtensao.length + indice)
+            criarItemRoleta(
+              item,
+              copia * dadosExtensao.length + indice
+            )
           )
         )
         roletaTrilho.replaceChildren(...copias)
@@ -2532,22 +3290,30 @@
       })
       .catch(() => {})
 
-/* Artes: galeria paginada de mapas, ilustrações e registros */
+    /* Artes: galeria paginada de mapas, ilustrações e registros */
     document.addEventListener('click', (evento) => {
       const x = evento.target.closest('.popup-x')
       if (x) x.closest('dialog')?.close()
     })
 
-    const galeriaArtes = document.getElementById('galeriaArtes')
-    const artesIndicador = document.getElementById('artesIndicador')
+    const galeriaArtes =
+      document.getElementById('galeriaArtes')
+    const artesIndicador = document.getElementById(
+      'artesIndicador'
+    )
     const artePopup = document.getElementById('artePopup')
     let dadosArtes = []
     let paginaArtes = 0
 
     function abrirArte(arte) {
-      document.getElementById('artePopupTipo').textContent = arte.tipo
-      document.getElementById('artePopupTitulo').textContent = arte.titulo
-      const imagem = document.getElementById('artePopupImagem')
+      document.getElementById('artePopupTipo').textContent =
+        arte.tipo
+      document.getElementById(
+        'artePopupTitulo'
+      ).textContent = arte.titulo
+      const imagem = document.getElementById(
+        'artePopupImagem'
+      )
       imagem.src = arte.imagem
       imagem.alt = arte.titulo
       if (typeof artePopup.showModal === 'function') {
@@ -2564,11 +3330,14 @@
         if (evento.target === artePopup) artePopup.close()
       })
     }
-    const galeriaJanela = document.getElementById('galeriaJanela')
+    const galeriaJanela =
+      document.getElementById('galeriaJanela')
     let colunaArtes = 0
     let posicaoArtes = 0
     function colunasVisiveisArtes() {
-      return window.matchMedia('(max-width: 640px)').matches ? 2 : 3
+      return window.matchMedia('(max-width: 640px)').matches
+        ? 2
+        : 3
     }
     function totalColunasArtes() {
       return Math.ceil(dadosArtes.length / 2)
@@ -2594,15 +3363,22 @@
     }
     function posicionarGaleria(semAnimacao) {
       const visiveis = colunasVisiveisArtes()
-      const gap = window.matchMedia('(max-width: 640px)').matches ? 12 : 18
+      const gap = window.matchMedia('(max-width: 640px)')
+        .matches
+        ? 12
+        : 18
       const larguraColuna =
-        (galeriaJanela.clientWidth - gap * (visiveis - 1)) / visiveis
+        (galeriaJanela.clientWidth - gap * (visiveis - 1)) /
+        visiveis
       Array.from(galeriaArtes.children).forEach((card) => {
         card.style.width = larguraColuna + 'px'
       })
-      if (semAnimacao) galeriaArtes.style.transition = 'none'
+      if (semAnimacao)
+        galeriaArtes.style.transition = 'none'
       galeriaArtes.style.transform =
-        'translateX(' + -posicaoArtes * (larguraColuna + gap) + 'px)'
+        'translateX(' +
+        -posicaoArtes * (larguraColuna + gap) +
+        'px)'
       if (semAnimacao) {
         void galeriaArtes.offsetWidth
         galeriaArtes.style.transition = ''
@@ -2620,7 +3396,10 @@
       colunaArtes = ((posicaoArtes % total) + total) % total
       posicionarGaleria(false)
       window.setTimeout(() => {
-        if (posicaoArtes >= total * 2 || posicaoArtes < total) {
+        if (
+          posicaoArtes >= total * 2 ||
+          posicaoArtes < total
+        ) {
           posicaoArtes = total + colunaArtes
           posicionarGaleria(true)
         }
@@ -2667,14 +3446,26 @@
     })
 
     /* Busca das Artes: lupa com filtros Mapa / Ilustração / Registro */
-    const buscaArtesPopup = document.getElementById('buscaArtesPopup')
-    const buscaArtesCampo = document.getElementById('buscaArtesCampo')
-    const buscaArtesLista = document.getElementById('buscaArtesLista')
-    const buscaArtesVazia = document.getElementById('buscaArtesVazia')
+    const buscaArtesPopup = document.getElementById(
+      'buscaArtesPopup'
+    )
+    const buscaArtesCampo = document.getElementById(
+      'buscaArtesCampo'
+    )
+    const buscaArtesLista = document.getElementById(
+      'buscaArtesLista'
+    )
+    const buscaArtesVazia = document.getElementById(
+      'buscaArtesVazia'
+    )
     let filtroTipoArte = ''
     function montarFiltrosArtes() {
-      const caixa = document.getElementById('buscaArtesFiltros')
-      const tipos = [...new Set(dadosArtes.map((arte) => arte.tipo))]
+      const caixa = document.getElementById(
+        'buscaArtesFiltros'
+      )
+      const tipos = [
+        ...new Set(dadosArtes.map((arte) => arte.tipo)),
+      ]
       caixa.replaceChildren()
       ;['', ...tipos].forEach((tipo) => {
         const chip = document.createElement('button')
@@ -2698,8 +3489,10 @@
       const filtro = normalizar(termo)
       const encontrados = dadosArtes.filter(
         (arte) =>
-          (!filtroTipoArte || arte.tipo === filtroTipoArte) &&
-          (!filtro || normalizar(arte.titulo).includes(filtro))
+          (!filtroTipoArte ||
+            arte.tipo === filtroTipoArte) &&
+          (!filtro ||
+            normalizar(arte.titulo).includes(filtro))
       )
       buscaArtesLista.replaceChildren()
       encontrados.forEach((arte) => {
@@ -2734,7 +3527,9 @@
           filtroTipoArte = ''
           montarFiltrosArtes()
           montarListaArtes('')
-          if (typeof buscaArtesPopup.showModal === 'function') {
+          if (
+            typeof buscaArtesPopup.showModal === 'function'
+          ) {
             buscaArtesPopup.showModal()
           } else {
             buscaArtesPopup.setAttribute('open', '')
@@ -2746,14 +3541,22 @@
       )
       document
         .getElementById('buscaArtesFechar')
-        .addEventListener('click', () => buscaArtesPopup.close())
-      buscaArtesPopup.addEventListener('click', (evento) => {
-        if (evento.target === buscaArtesPopup) buscaArtesPopup.close()
-      })
+        .addEventListener('click', () =>
+          buscaArtesPopup.close()
+        )
+      buscaArtesPopup.addEventListener(
+        'click',
+        (evento) => {
+          if (evento.target === buscaArtesPopup)
+            buscaArtesPopup.close()
+        }
+      )
     }
 
     fetch('/constant/artes.json', { cache: 'no-cache' })
-      .then((resposta) => (resposta.ok ? resposta.json() : null))
+      .then((resposta) =>
+        resposta.ok ? resposta.json() : null
+      )
       .then((publicadas) => {
         if (!Array.isArray(publicadas)) return
         dadosArtes = publicadas.filter(
@@ -2769,6 +3572,5 @@
         montarGaleria()
       })
       .catch(() => {})
-
   })()
 </script>
