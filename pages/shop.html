@@ -97,6 +97,18 @@
       catch { return 'R$ ' + Number(v).toFixed(2).replace('.', ',') }
     }
     const escapar = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+    // Mesmo padrão da aba Livro: descrição do card tem teto de caracteres
+    // (contando espaços) e o corte entra dentro do limite, com "…".
+    // O texto completo continua em constant/loja.json; aqui é só exibição.
+    const LIMITE_DESCRICAO = 80
+    const limitarDescricao = (texto, limite = LIMITE_DESCRICAO) => {
+      const limpo = String(texto || '').trim()
+      if (limpo.length <= limite) return limpo
+      let corte = limpo.slice(0, limite - 1)
+      const ultimoEspaco = corte.lastIndexOf(' ')
+      if (ultimoEspaco > limite * 0.6) corte = corte.slice(0, ultimoEspaco)
+      return corte.trimEnd().replace(/[,;:]+$/, '') + '…'
+    }
 
     function cardHTML(p, nomeCategoria) {
       const link = p.linkAfiliado || p.linkProduto
@@ -109,7 +121,7 @@
         <div class="loja-card-imagem">${imagem}</div>
         <span class="loja-card-categoria">${escapar(nomeCategoria)}</span>
         <h3>${escapar(p.titulo)}</h3>
-        <p class="loja-card-descricao">${escapar(p.descricao)}</p>
+        <p class="loja-card-descricao" title="${escapar(p.descricao)}">${escapar(limitarDescricao(p.descricao))}</p>
         <div>${desconto ? `<span class="loja-preco-antigo">${formatar(p.precoOriginal, p.moeda)}</span><span class="loja-desconto">${desconto}% OFF</span>` : ''}
         <span class="loja-preco">${formatar(p.preco, p.moeda)}</span></div>
         <a class="loja-comprar" href="${escapar(link)}" target="_blank" rel="noopener noreferrer sponsored">Ver no Mercado Livre</a>

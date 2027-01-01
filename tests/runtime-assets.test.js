@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const runtimeFiles = [
   ['pages/home.html', 'Bem-vindo'],
-  ['components/layouts/NavBar.html', 'Alternar tema'],
+  ['components/layouts/NavBar.html', 'Trocar Tema'],
   ['components/models/button/theme/script.js', 'initTheme'],
   ['constant/icons/sun.svg', '<svg'],
 ]

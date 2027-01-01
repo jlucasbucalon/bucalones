@@ -24,6 +24,12 @@ test('script só aceita Mercado Livre e normaliza preço', () => {
   assert.equal(normalizarPreco(''), null)
 })
 
+test('card limita a descrição a 80 caracteres com reticências', async () => {
+  const pagina = await readFile(new URL('../pages/shop.html', import.meta.url), 'utf8')
+  assert.match(pagina, /LIMITE_DESCRICAO = 80/)
+  assert.match(pagina, /limitarDescricao\(p\.descricao\)/)
+})
+
 test('extrai título, imagem e preço do HTML', () => {
   const html = `<meta property="og:title" content="Livro X">
     <meta property="og:image" content="https://img.example/x.jpg">
